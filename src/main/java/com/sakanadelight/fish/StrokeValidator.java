@@ -1,0 +1,93 @@
+package com.sakanadelight.fish;
+
+/**
+ * Pure directional stroke validation shared by client visual feedback and server-side action checks.
+ * Board local coordinates: +X points to the cook's left (HEAD end), -X points to the cook's right (TAIL end),
+ * +Z points away from the cook (DORSAL / back side), -Z points toward the cook (VENTRAL / belly side).
+ */
+public final class StrokeValidator {
+    /** Minimum stroke travel in board-local scene pixels to register as a deliberate cut or scrape. */
+    public static final float MIN_LENGTH = 2.6F;
+    /** Minimum cosine similarity with the required direction (~49 degrees cone). */
+    public static final float MIN_ALIGNMENT = 0.65F;
+
+    private StrokeValidator() {
+    }
+
+    public enum Result {
+        VALID,
+        TOO_SHORT,
+        WRONG_DIRECTION
+    }
+
+    public static Result validate(float startX, float startZ, float endX, float endZ, float expectedDirX, float expectedDirZ) {
+        return validate(startX, startZ, endX, endZ, expectedDirX, expectedDirZ, MIN_LENGTH, MIN_ALIGNMENT);
+    }
+
+    public static Result validate(
+            float startX, float startZ,
+            float endX, float endZ,
+            float expectedDirX, float expectedDirZ,
+            float minLength, float minAlignment
+    ) {
+        float dx = endX - startX;
+        float dz = endZ - startZ;
+        float lenSq = dx * dx + dz * dz;
+        if (lenSq < minLength * minLength) {
+            return Result.TOO_SHORT;
+        }
+        float expLen = (float) Math.hypot(expectedDirX, expectedDirZ);
+        if (expLen < 1.0e-5F) {
+            return Result.VALID;
+        }
+        float len = (float) Math.sqrt(lenSq);
+        float cos = (dx * expectedDirX + dz * expectedDirZ) / (len * expLen);
+        return cos >= minAlignment ? Result.VALID : Result.WRONG_DIRECTION;
+    }
+
+    /**
+     * Required stroke direction vector {dirX, dirZ} for directional stages, in fish-local scene pixels:
+     * Fish lies horizontally with HEAD on +X (cook's left), TAIL on -X (cook's right),
+     * DORSAL (back) on +Z (far side), VENTRAL (belly) on -Z (near side).
+     */
+    public static float[] requiredDirection(PrepStage stage) {
+        return switch (stage) {
+            // Belly incision: from vent (tail side, -X) toward gills (head side, +X)
+            case OPEN_BELLY -> new float[] {1.0F, 0.0F};
+            // Descaling / peeling: strictly TAIL (-X) toward HEAD (+X) against the scales
+            case DESCALE -> new float[] {1.0F, 0.0F};
+            // Sanmai-oroshi cut 1 (upper dorsal fillet): HEAD (+X) toward TAIL (-X)
+            case FILLET_DORSAL -> new float[] {-1.0F, 0.0F};
+            // Sanmai-oroshi cut 2 (lower ventral fillet): TAIL (-X) toward HEAD (+X)
+            case FILLET_VENTRAL -> new float[] {1.0F, 0.0F};
+            // Collar chop: straight across the neck from dorsal (+Z) toward ventral (-Z)
+            case SEPARATE_HEAD -> new float[] {0.0F, -1.0F};
+            default -> new float[] {0.0F, 0.0F};
+        };
+    }
+
+    /**
+     * Guide segment {startX, startZ, endX, endZ} relative to fish center (0, 0) for rendering arrows and hit feedback.
+     */
+    public static float[] guideSegment(PrepStage stage, FishSpecies species) {
+        boolean pufferfish = species.isPufferfish();
+        float halfX = pufferfish ? 3.1F : 4.2F;
+        float bellyZ = pufferfish ? -1.8F : -1.45F;
+        float backZ = pufferfish ? 1.8F : 1.45F;
+        return switch (stage) {
+            case OPEN_BELLY -> new float[] {-halfX * 0.72F, bellyZ, halfX * 0.55F, bellyZ};
+            case DESCALE -> new float[] {-halfX * 0.85F, 0.0F, halfX * 0.65F, 0.0F};
+            case FILLET_DORSAL -> new float[] {halfX * 0.52F, backZ * 0.78F, -halfX * 0.85F, backZ * 0.78F};
+            case FILLET_VENTRAL -> new float[] {-halfX * 0.85F, bellyZ * 0.78F, halfX * 0.52F, bellyZ * 0.78F};
+            case SEPARATE_HEAD -> {
+                float collarX = species.collarX();
+                yield new float[] {collarX, 2.8F, collarX, -2.8F};
+            }
+            default -> new float[] {0.0F, 0.0F, 0.0F, 0.0F};
+        };
+    }
+
+    public static float[] guideSegment(PrepStage stage, boolean pufferfish) {
+        return guideSegment(stage, pufferfish ? FishSpecies.PUFFERFISH : FishSpecies.COD);
+    }
+}

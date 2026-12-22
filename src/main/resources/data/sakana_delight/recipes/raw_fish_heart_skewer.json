@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "sakana_delight:fish_hearts"
+    },
+    {
+      "tag": "sakana_delight:fish_hearts"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "item": "sakana_delight:raw_fish_heart_skewer",
+    "count": 1
+  }
+}

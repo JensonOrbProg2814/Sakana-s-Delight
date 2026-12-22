@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "fish_prep",
+      "prefix": "fish_prep/"
+    },
+    {
+      "type": "directory",
+      "source": "entity/fish",
+      "prefix": "entity/fish/"
+    }
+  ]
+}

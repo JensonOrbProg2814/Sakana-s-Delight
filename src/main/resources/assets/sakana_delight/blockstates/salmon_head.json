@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sakana_delight:block/salmon_head"
+    },
+    "facing=east": {
+      "model": "sakana_delight:block/salmon_head",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sakana_delight:block/salmon_head",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sakana_delight:block/salmon_head",
+      "y": 270
+    }
+  }
+}

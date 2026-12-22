@@ -1,0 +1,706 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/pufferfish",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/fugu_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/pufferfish_head_cut",
+    "particle": "minecraft:entity/fish/pufferfish"
+  },
+  "elements": [
+    {
+      "from": [
+        9.5,
+        0.62,
+        5.52
+      ],
+      "to": [
+        12.6,
+        5.58,
+        10.48
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            12,
+            0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      },
+      "name": "body"
+    },
+    {
+      "from": [
+        3.4,
+        2.42,
+        7.6
+      ],
+      "to": [
+        9.5,
+        3.12,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "skel_spine"
+    },
+    {
+      "from": [
+        4.2,
+        2.27,
+        5.9
+      ],
+      "to": [
+        4.6,
+        2.87,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "srib_0"
+    },
+    {
+      "from": [
+        5.4,
+        2.27,
+        5.9
+      ],
+      "to": [
+        5.8,
+        2.87,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "srib_1"
+    },
+    {
+      "from": [
+        6.6,
+        2.27,
+        5.9
+      ],
+      "to": [
+        7.0,
+        2.87,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "srib_2"
+    },
+    {
+      "from": [
+        7.8,
+        2.27,
+        5.9
+      ],
+      "to": [
+        8.2,
+        2.87,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "srib_3"
+    },
+    {
+      "from": [
+        10.734,
+        4.96,
+        4.28
+      ],
+      "to": [
+        11.974,
+        4.96,
+        5.52
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            2.5
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            13,
+            2.5,
+            14,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      },
+      "name": "fin_left"
+    },
+    {
+      "from": [
+        10.734,
+        4.96,
+        10.48
+      ],
+      "to": [
+        11.974,
+        4.96,
+        11.72
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            1.5,
+            13,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15,
+            1.5,
+            16,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            14,
+            1.5,
+            15,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            14,
+            1
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            14,
+            0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      },
+      "name": "fin_right"
+    },
+    {
+      "from": [
+        12.6,
+        5.58,
+        5.52
+      ],
+      "to": [
+        12.6,
+        6.2,
+        10.48
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            8.5,
+            11.5,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            9,
+            11.5,
+            8.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "top_front_spikes",
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          12.6,
+          5.58,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        12.6,
+        0.62,
+        4.9
+      ],
+      "to": [
+        12.6,
+        5.58,
+        5.52
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5,
+            8.5,
+            1,
+            12.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            12.5,
+            1,
+            8.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "left_front_spikes",
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          12.6,
+          3.1,
+          5.52
+        ]
+      }
+    },
+    {
+      "from": [
+        12.6,
+        0.62,
+        10.48
+      ],
+      "to": [
+        12.6,
+        5.58,
+        11.1
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.5,
+            8.5,
+            3,
+            12.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            12.5,
+            3,
+            8.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "right_front_spikes",
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          12.6,
+          3.1,
+          10.48
+        ]
+      }
+    },
+    {
+      "from": [
+        12.6,
+        0.0,
+        5.52
+      ],
+      "to": [
+        12.6,
+        0.62,
+        10.48
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            10,
+            11.5,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            10.5,
+            11.5,
+            10
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "bottom_front_spikes",
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          12.6,
+          0.62,
+          8.0
+        ]
+      }
+    }
+  ]
+}

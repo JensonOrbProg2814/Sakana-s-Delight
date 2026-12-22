@@ -1,0 +1,91 @@
+package com.sakanadelight.station;
+
+import com.pockyl.diegesis.api.Diegesis;
+import com.pockyl.diegesis.api.state.SlotRules;
+import com.pockyl.diegesis.api.state.StationSchema;
+import com.pockyl.diegesis.api.station.StationType;
+import com.sakanadelight.SakanaDelight;
+import com.sakanadelight.registry.ModBlocks;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * Diegesis 3D in-world station definition for the Hinoki Fish Cutting Board (Manaita).
+ */
+public final class FishBoardStation {
+    public static final ResourceLocation ID = SakanaDelight.id("fish_board");
+
+    /** Drop-zone slot catching dragged fish/buckets; server handles placement and leaves slot empty. */
+    public static final String SLOT_HAND = "hand";
+
+    // Synced station data keys (persisted in FishCuttingBoardBlockEntity via StationHost)
+    public static final String KEY_SPECIES = "species";
+    public static final String KEY_STAGE = "stage";
+    public static final String KEY_ORGANS_MASK = "organs_mask";
+    public static final String KEY_SCALE_PROGRESS = "scale_progress";
+    public static final String KEY_TAINTED = "tainted";
+    public static final String KEY_LIVE_START_TICK = "live_start_tick";
+    public static final String KEY_LIVE_DODGE = "live_dodge";
+
+    public static final int SCALE_PASSES_REQUIRED = 3;
+
+    // Client -> Server custom actions
+    public static final String ACTION_PLACE = "place";
+    public static final String ACTION_TAKE = "take";
+    public static final String ACTION_SCOOP_LIVE = "scoop_live";
+    public static final String ACTION_IKEJIME = "ikejime";
+    public static final String ACTION_OPEN_BELLY = "open_belly";
+    public static final String ACTION_EXTRACT_ORGAN = "extract_organ";
+    public static final String ACTION_SCRAPE_SCALES = "scrape_scales";
+    public static final String ACTION_FILLET = "fillet";
+    public static final String ACTION_SEPARATE_HEAD = "separate_head";
+
+    // Action & effect payload keys
+    public static final String PAYLOAD_FROM = "from";
+    public static final String PAYLOAD_BY_USE = "by_use";
+    public static final String PAYLOAD_SX = "sx";
+    public static final String PAYLOAD_SZ = "sz";
+    public static final String PAYLOAD_EX = "ex";
+    public static final String PAYLOAD_EZ = "ez";
+    public static final String PAYLOAD_INDEX = "index";
+    public static final String PAYLOAD_CAREFUL = "careful";
+    public static final String PAYLOAD_WATER = "water";
+    public static final String PAYLOAD_REASON = "reason";
+    public static final String PAYLOAD_COLOR = "color";
+    public static final String PAYLOAD_DONE = "done";
+    public static final String PAYLOAD_PROGRESS = "progress";
+    public static final String PAYLOAD_COUNT = "count";
+    public static final String PAYLOAD_MASTERY = "mastery";
+    public static final String PAYLOAD_SKELETON = "skeleton";
+
+    // Server -> Client effects
+    public static final ResourceLocation EFFECT_PLACED = SakanaDelight.id("fish_placed");
+    public static final ResourceLocation EFFECT_TAKEN = SakanaDelight.id("fish_taken");
+    public static final ResourceLocation EFFECT_IKEJIME = SakanaDelight.id("fish_ikejime");
+    public static final ResourceLocation EFFECT_BELLY_OPENED = SakanaDelight.id("fish_belly_opened");
+    public static final ResourceLocation EFFECT_ORGAN_EXTRACTED = SakanaDelight.id("fish_organ_extracted");
+    public static final ResourceLocation EFFECT_TOXIN_RUPTURE = SakanaDelight.id("fish_toxin_rupture");
+    public static final ResourceLocation EFFECT_SCALES_SCRAPED = SakanaDelight.id("fish_scales_scraped");
+    public static final ResourceLocation EFFECT_FILLETED = SakanaDelight.id("fish_filleted");
+    public static final ResourceLocation EFFECT_HEAD_SEPARATED = SakanaDelight.id("fish_head_separated");
+    public static final ResourceLocation EFFECT_WRONG = SakanaDelight.id("fish_wrong");
+    public static final ResourceLocation EFFECT_REFUSED = SakanaDelight.id("fish_refused");
+
+    public static final StationSchema SCHEMA = StationSchema.builder()
+            .slots(SLOT_HAND, 1, SlotRules.DEFAULT.accepts(stack -> false))
+            .build();
+
+    public static StationType TYPE;
+
+    private FishBoardStation() {
+    }
+
+    public static void register() {
+        TYPE = Diegesis.station(ID)
+                .block(() -> ModBlocks.FISH_CUTTING_BOARD)
+                .schema(SCHEMA)
+                .logic(FishBoardLogic::new)
+                .orientation(StationType.Orientation.PLAYER)
+                .openWhen((player, pos, state) -> !player.isSecondaryUseActive())
+                .register();
+    }
+}

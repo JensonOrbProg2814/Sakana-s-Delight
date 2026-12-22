@@ -1,0 +1,258 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/pufferfish",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/fugu_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/pufferfish_head_cut",
+    "particle": "minecraft:entity/fish/pufferfish"
+  },
+  "elements": [
+    {
+      "from": [
+        4.96,
+        0.76,
+        4.96
+      ],
+      "to": [
+        11.04,
+        6.84,
+        11.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            12,
+            0
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "body"
+    },
+    {
+      "from": [
+        5.76,
+        1.56,
+        4.91
+      ],
+      "to": [
+        10.24,
+        2.06,
+        5.01
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "belly_seam"
+    },
+    {
+      "from": [
+        3.44,
+        6.08,
+        5.728
+      ],
+      "to": [
+        4.96,
+        6.08,
+        7.248
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            2.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            13,
+            2.5,
+            14,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "fin_left"
+    },
+    {
+      "from": [
+        11.04,
+        6.08,
+        5.728
+      ],
+      "to": [
+        12.56,
+        6.08,
+        7.248
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            1.5,
+            13,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            15,
+            1.5,
+            16,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            1.5,
+            15,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            14,
+            1
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            14,
+            0
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "fin_right"
+    }
+  ]
+}

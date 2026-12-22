@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.2,
+  "ingredients": [
+    {
+      "tag": "sakana_delight:fish_skeletons"
+    },
+    {
+      "item": "farmersdelight:tomato"
+    },
+    {
+      "item": "farmersdelight:onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "farmersdelight:fish_stew"
+  },
+  "container": {
+    "item": "minecraft:bowl"
+  }
+}

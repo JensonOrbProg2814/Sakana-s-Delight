@@ -1,0 +1,325 @@
+package com.sakanadelight.client;
+
+import com.pockyl.diegesis.api.client.StationView;
+import com.pockyl.diegesis.api.client.book.BookPage;
+import com.pockyl.diegesis.api.client.book.BookSource;
+import com.pockyl.diegesis.api.client.book.BookTab;
+import com.sakanadelight.SakanaDelight;
+import com.sakanadelight.fish.FishSpecies;
+import com.sakanadelight.fish.PrepStage;
+import com.sakanadelight.registry.ModItems;
+import com.sakanadelight.registry.ModTags;
+import com.sakanadelight.station.FishBoardStation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+/**
+ * Interactive 3D Japanese Fish Cook Book floating on the left side of the Hinoki Manaita.
+ * Lists all Cod, Salmon, and Pufferfish butchery yields (organs, fillets, heads, bones, scales)
+ * plus every authentic Japanese organ, head, bone, and knife recipe.
+ * Clicking a fish prep entry places that fish (or fish bucket) from inventory straight onto an empty Manaita!
+ */
+public final class FishCookBook implements BookSource {
+    private static final String TAB_PREP = "prep";
+    private static final String TAB_ORGANS = "organs";
+    private static final String TAB_KABUTO = "kabuto";
+
+    private static final ResourceLocation FD_COOKING_POT_ITEM = new ResourceLocation("farmersdelight", "cooking_pot");
+    private static final ResourceLocation FD_COOKING_TYPE = new ResourceLocation("farmersdelight", "cooking");
+
+    private Level cachedLevel;
+    private int cachedRecipeCount = -1;
+    private List<BookPage> cachedPages = List.of();
+    private final Map<Object, FishSpecies> prepPageSpecies = new HashMap<>();
+
+    public FishCookBook(StationView view) {
+    }
+
+    @Override
+    public boolean openByDefault() {
+        return true;
+    }
+
+    @Override
+    public String memory() {
+        return FishBoardStation.ID.toString();
+    }
+
+    @Override
+    public boolean hasFilter() {
+        return true;
+    }
+
+    @Override
+    public ItemStack filterIcon() {
+        return new ItemStack(ModItems.FISH_CUTTING_BOARD);
+    }
+
+    @Override
+    public List<BookTab> tabs(StationView view) {
+        return List.of(
+                BookTab.all(new ItemStack(Items.COMPASS), Component.translatable("sakana_delight.book.tab.all")),
+                new BookTab(TAB_PREP, new ItemStack(ModItems.DEBA_KNIFE), Component.translatable("sakana_delight.book.tab.prep")),
+                new BookTab(TAB_ORGANS, new ItemStack(ModItems.IKURA_DON), Component.translatable("sakana_delight.book.tab.organs")),
+                new BookTab(TAB_KABUTO, new ItemStack(ModItems.KABUTOYAKI), Component.translatable("sakana_delight.book.tab.kabuto"))
+        );
+    }
+
+    @Override
+    public List<BookPage> pages(StationView view) {
+        Level level = view.level();
+        int recipeCount = level.getRecipeManager().getRecipes().size();
+        if (level == cachedLevel && recipeCount == cachedRecipeCount && !cachedPages.isEmpty()) {
+            return cachedPages;
+        }
+        cachedLevel = level;
+        cachedRecipeCount = recipeCount;
+        prepPageSpecies.clear();
+
+        List<BookPage> pages = new ArrayList<>();
+        addFishPrepPages(pages);
+        addModDishPages(level, pages);
+        cachedPages = List.copyOf(pages);
+        return cachedPages;
+    }
+
+    private void addFishPrepPages(List<BookPage> pages) {
+        Ingredient knifeIng = Ingredient.of(ModTags.KNIVES);
+        ItemStack boardIcon = new ItemStack(ModItems.FISH_CUTTING_BOARD);
+
+        for (FishSpecies species : FishSpecies.values()) {
+            Ingredient fishIng = Ingredient.of(species.rawItem(), species.bucketItem());
+            List<Ingredient> prepInputs = List.of(fishIng, knifeIng);
+
+            // Primary fillet page for this fish (shows Head, Bones, Scales in the foot!)
+            ResourceLocation mainKey = SakanaDelight.id("prep/" + species.id());
+            List<ItemStack> mainFoot = List.of(
+                    new ItemStack(species.headItem()),
+                    new ItemStack(species.bonesItem()),
+                    new ItemStack(species.scalesItem())
+            );
+            pages.add(new BookPage(
+                    mainKey,
+                    new ItemStack(species.filletItem(false), 2),
+                    prepInputs,
+                    mainFoot,
+                    null,
+                    TAB_PREP,
+                    null
+            ));
+            prepPageSpecies.put(mainKey, species);
+
+            // Individual organ pages so clicking an organ inside ANY Japanese dish jumps straight to how to butcher it!
+            for (FishSpecies.OrganDef organ : species.organs()) {
+                ResourceLocation orgKey = SakanaDelight.id("prep/" + species.id() + "/" + organ.id());
+                Component note = Component.translatable(
+                        organ.toxic() ? "sakana_delight.book.note.extract_careful" : "sakana_delight.book.note.extract_knife"
+                );
+                pages.add(new BookPage(
+                        orgKey,
+                        new ItemStack(organ.item()),
+                        prepInputs,
+                        List.of(boardIcon),
+                        note,
+                        TAB_PREP,
+                        null
+                ));
+                prepPageSpecies.put(orgKey, species);
+            }
+
+            // Head, Bones, Whole Skeleton & Scales / Skin yield pages
+            addYieldPage(pages, species, "skeleton", species.skeletonItem(), prepInputs, boardIcon, "sakana_delight.book.note.keep_skeleton");
+            addYieldPage(pages, species, "head", species.headItem(), prepInputs, boardIcon, "sakana_delight.book.note.chop_collar");
+            addYieldPage(pages, species, "bones", species.bonesItem(), prepInputs, boardIcon, "sakana_delight.book.note.chop_collar");
+            addYieldPage(pages, species, "scales", species.scalesItem(), prepInputs, boardIcon,
+                    species.isPufferfish() ? "sakana_delight.book.note.peel_skin" : "sakana_delight.book.note.scrape_scales");
+        }
+    }
+
+    private void addYieldPage(
+            List<BookPage> pages,
+            FishSpecies species,
+            String suffix,
+            Item yieldItem,
+            List<Ingredient> inputs,
+            ItemStack boardIcon,
+            String noteKey
+    ) {
+        ResourceLocation key = SakanaDelight.id("prep/" + species.id() + "/" + suffix);
+        pages.add(new BookPage(
+                key,
+                new ItemStack(yieldItem),
+                inputs,
+                List.of(boardIcon),
+                Component.translatable(noteKey),
+                TAB_PREP,
+                null
+        ));
+        prepPageSpecies.put(key, species);
+    }
+
+    private void addModDishPages(Level level, List<BookPage> pages) {
+        RegistryAccess access = level.registryAccess();
+        Item fishStew = BuiltInRegistries.ITEM.get(new ResourceLocation("farmersdelight", "fish_stew"));
+        Set<Item> kabutoItems = Set.of(
+                ModItems.KABUTOYAKI,
+                ModItems.ARA_JIRU,
+                ModItems.ARA_DASHI,
+                ModItems.HONE_SENBEI,
+                ModItems.UROKO_SENBEI,
+                ModItems.DEBA_KNIFE,
+                ModItems.YANAGIBA_KNIFE,
+                ModItems.FISH_CUTTING_BOARD,
+                Items.BONE_MEAL,
+                fishStew
+        );
+
+        // Deduplicate furnace/campfire/smoker variants per output item, while keeping distinct Cooking Pot recipes!
+        Map<String, Recipe<?>> bestByKey = new LinkedHashMap<>();
+        List<Recipe<?>> modRecipes = new ArrayList<>();
+        for (Recipe<?> recipe : level.getRecipeManager().getRecipes()) {
+            if (SakanaDelight.MOD_ID.equals(recipe.getId().getNamespace())) {
+                modRecipes.add(recipe);
+            }
+        }
+        modRecipes.sort(Comparator.comparing(r -> r.getId().toString()));
+
+        for (Recipe<?> recipe : modRecipes) {
+            ItemStack out = recipe.getResultItem(access);
+            if (out.isEmpty()) {
+                continue;
+            }
+            ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+            String dedupeKey = FD_COOKING_TYPE.equals(typeId)
+                    ? recipe.getId().toString()
+                    : BuiltInRegistries.ITEM.getKey(out.getItem()).toString();
+            Recipe<?> prev = bestByKey.get(dedupeKey);
+            if (prev == null || recipePriority(recipe) > recipePriority(prev)) {
+                bestByKey.put(dedupeKey, recipe);
+            }
+        }
+
+        Item potItem = BuiltInRegistries.ITEM.get(FD_COOKING_POT_ITEM);
+        for (Recipe<?> recipe : bestByKey.values()) {
+            ItemStack result = recipe.getResultItem(access).copy();
+            List<Ingredient> ingredients = new ArrayList<>();
+            for (Ingredient ing : recipe.getIngredients()) {
+                if (!ing.isEmpty()) {
+                    ingredients.add(ing);
+                }
+            }
+            if (ingredients.isEmpty()) {
+                continue;
+            }
+            ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+            ItemStack stationIcon;
+            Component stationNote;
+            if (FD_COOKING_TYPE.equals(typeId)) {
+                stationIcon = new ItemStack(potItem == Items.AIR ? Items.CAULDRON : potItem);
+                stationNote = Component.translatable("sakana_delight.book.station.pot");
+            } else if (recipe.getType() == RecipeType.CRAFTING) {
+                stationIcon = new ItemStack(Items.CRAFTING_TABLE);
+                stationNote = Component.translatable("sakana_delight.book.station.craft");
+            } else {
+                stationIcon = new ItemStack(Items.CAMPFIRE);
+                stationNote = Component.translatable("sakana_delight.book.station.grill");
+            }
+
+            String tab = kabutoItems.contains(result.getItem()) ? TAB_KABUTO : TAB_ORGANS;
+            pages.add(new BookPage(
+                    recipe.getId(),
+                    result,
+                    ingredients,
+                    List.of(stationIcon),
+                    stationNote,
+                    tab,
+                    null
+            ));
+        }
+    }
+
+    private static int recipePriority(Recipe<?> recipe) {
+        ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+        if (FD_COOKING_TYPE.equals(typeId)) {
+            return 4;
+        }
+        if (recipe.getType() == RecipeType.CRAFTING) {
+            return 3;
+        }
+        if (recipe.getType() == RecipeType.CAMPFIRE_COOKING) {
+            return 2;
+        }
+        if (recipe.getType() == RecipeType.SMOKING) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public void picked(StationView view, BookPage page, boolean shift) {
+        FishSpecies species = prepPageSpecies.get(page.key());
+        if (species == null) {
+            return;
+        }
+        PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
+        if (stage != PrepStage.EMPTY) {
+            return;
+        }
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+        int slot = findFishSlot(player.getInventory(), species);
+        if (slot < 0) {
+            return;
+        }
+        CompoundTag payload = new CompoundTag();
+        payload.putInt(FishBoardStation.PAYLOAD_FROM, slot);
+        payload.putBoolean(FishBoardStation.PAYLOAD_BY_USE, false);
+        view.sendAction(FishBoardStation.ACTION_PLACE, payload);
+    }
+
+    private static int findFishSlot(Inventory inv, FishSpecies species) {
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack st = inv.getItem(i);
+            if (!st.isEmpty() && (st.is(species.rawItem()) || st.is(species.bucketItem()))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public Object current(StationView view) {
+        Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
+        return sp.map(s -> SakanaDelight.id("prep/" + s.id())).orElse(null);
+    }
+
+    @Override
+    public List<ItemStack> inStation(StationView view) {
+        Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
+        return sp.map(s -> List.of(new ItemStack(s.rawItem()))).orElse(List.of());
+    }
+}

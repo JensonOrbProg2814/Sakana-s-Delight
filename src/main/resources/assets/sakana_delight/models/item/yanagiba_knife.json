@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sakana_delight:item/yanagiba_knife"
+  }
+}

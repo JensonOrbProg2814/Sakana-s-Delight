@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.3,
+  "ingredient": {
+    "tag": "sakana_delight:fish_scales"
+  },
+  "result": "sakana_delight:uroko_senbei"
+}

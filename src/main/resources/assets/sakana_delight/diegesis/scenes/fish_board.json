@@ -1,0 +1,143 @@
+{
+  "$comment": "Hinoki Manaita interactive 3D fish preparation scene. Board top is at y=2 (x 1..15, z 2..14). Camera and floating Cook Book (book_open) on the left match Hands-On Delight's layout while Findrek-accurate 3D fish and 3D blocky organs rest on the Manaita.",
+  "work_plane": 4.2,
+  "idle_visible": true,
+  "camera": {
+    "position": [7.5, 36.5, -21],
+    "target": [7.5, 2.0, 8],
+    "fov": 30
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "hover_outline": true
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true,
+    "background": "#00000000",
+    "slot_color": "#8C20170E"
+  },
+  "player": {
+    "reach": {"tool": {"scale": 0.82}}
+  },
+  "nodes": [
+    {
+      "id": "mouth",
+      "drop_zone": "hand",
+      "collider": {"from": [1, 0, 1], "to": [15, 9.5, 15]}
+    },
+    {
+      "id": "surface",
+      "takes_items": true,
+      "collider": {"from": [1, 0, 1.5], "to": [15, 2.4, 14.5]}
+    },
+    {
+      "id": "work_zone",
+      "strokes": true,
+      "takes_items": true,
+      "collider": {"from": [1.0, 2.0, 1.5], "to": [15.0, 9.5, 14.5]}
+    },
+    {
+      "id": "fish",
+      "pos": [8.0, 2.02, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "scales",
+      "pos": [8.0, 2.02, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "guide",
+      "pos": [8.0, 2.04, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "trail",
+      "pos": [8.0, 2.06, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "organ_0",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+    },
+    {
+      "id": "organ_1",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+    },
+    {
+      "id": "organ_2",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+    },
+    {
+      "id": "organ_3",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+    },
+    {
+      "id": "organ_4",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+    },
+    {
+      "id": "fly_0",
+      "pos": [8.0, 2.35, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "fly_1",
+      "pos": [8.0, 2.35, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "fly_2",
+      "pos": [8.0, 2.35, 8.0],
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "knife_turn",
+      "pos": [8.0, 2.02, 8.0],
+      "pickable": false,
+      "children": [
+        {
+          "id": "knife",
+          "rotation": [20, 0, -135],
+          "scale": 0.52,
+          "pickable": false,
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "book_open",
+      "pos": [15.83, 16.72, -4],
+      "rotation": [-50, 0, 0],
+      "scale": 0.69,
+      "hidden": true,
+      "collider": {"from": [-5.3, -0.4, -3.9], "to": [5.3, 1.4, 3.9]}
+    }
+  ]
+}

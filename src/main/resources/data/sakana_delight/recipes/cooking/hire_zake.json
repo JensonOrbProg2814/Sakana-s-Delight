@@ -1,0 +1,20 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "sakana_delight:fugu_fin"
+    },
+    {
+      "item": "farmersdelight:rice"
+    }
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "item": "sakana_delight:hire_zake"
+  },
+  "container": {
+    "item": "minecraft:glass_bottle"
+  }
+}
