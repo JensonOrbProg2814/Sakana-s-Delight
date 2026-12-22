@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FOF",
+    "FKF",
+    " P "
+  ],
+  "key": {
+    "F": {
+      "item": "sakana_delight:fugu_slice"
+    },
+    "O": {
+      "item": "farmersdelight:onion"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "P": {
+      "item": "minecraft:bowl"
+    }
+  },
+  "result": {
+    "item": "sakana_delight:tessa_platter_block"
+  }
+}

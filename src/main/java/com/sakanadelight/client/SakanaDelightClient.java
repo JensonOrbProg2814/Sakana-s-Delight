@@ -25,6 +25,10 @@ public final class SakanaDelightClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_SKELETON, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALMON_SKELETON, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PUFFERFISH_SKELETON, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ARA_JIRU_POT, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ARA_DASHI_POT, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TESSA_PLATTER_BLOCK, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.IKURA_DON_DAI, RenderType.cutout());
 
         // Clear Manaita tooltips: Raw fish are already slain (ready to gut), Fish Buckets are live (Ikejime -> Haste II!)
         ItemTooltipCallback.EVENT.register((stack, flag, lines) -> {

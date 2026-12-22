@@ -1,0 +1,81 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/pufferfish",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/fugu_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/pufferfish_head_cut",
+    "particle": "minecraft:entity/fish/pufferfish"
+  },
+  "elements": [
+    {
+      "from": [
+        7.3,
+        0.0,
+        6.75
+      ],
+      "to": [
+        8.7,
+        2.478,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        }
+      },
+      "name": "puf_caudal_fin"
+    }
+  ]
+}

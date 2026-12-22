@@ -15,6 +15,7 @@ import com.sakanadelight.fish.IkejimeProgressData;
 import com.sakanadelight.fish.LiveFishMotion;
 import com.sakanadelight.fish.PrepStage;
 import com.sakanadelight.fish.StrokeValidator;
+import com.sakanadelight.registry.ModItems;
 import com.sakanadelight.station.FishBoardLogic;
 import com.sakanadelight.station.FishBoardStation;
 import net.minecraft.ChatFormatting;
@@ -39,9 +40,10 @@ import java.util.Optional;
  * Interactive 3D client behavior for the Hinoki Manaita fish preparation station.
  * Renders Findrek-accurate 3D Cod, Salmon, and Pufferfish across every preparation stage,
  * animates live bucket fish dancing across the cutting board for timed Ikejime strikes,
- * displays clickable 3D blocky organs inside hollowed 3D cavities, keeps the cook's knife
- * visibly poised in the cutting interface, tracks directional knife strokes, and lets players
- * either slice off the head or keep the entire Whole Fish Skeleton intact.
+ * displays cramped clickable 3D blocky organs inside tight ventral cavities, preserves the visible
+ * empty belly through two-sided descaling, lets players manually cut dorsal & caudal fins,
+ * tracks two-sided directional knife fillet strokes, and lets players either slice off the head
+ * or keep the entire Whole Fish Skeleton intact.
  */
 public final class FishBoardBehavior implements StationBehavior {
     private static final float BOARD_TOP = 2.02F;
@@ -65,6 +67,7 @@ public final class FishBoardBehavior implements StationBehavior {
     private FishSpecies shownSpecies;
     private PrepStage shownStage = PrepStage.EMPTY;
     private int shownOrgansMask = -1;
+    private int shownFinsMask = -1;
     private int shownScaleProgress = -1;
     private boolean shownTainted;
     private long shownLiveStartTick;
@@ -90,6 +93,7 @@ public final class FishBoardBehavior implements StationBehavior {
     private float particleAccum;
 
     private String hoveredOrgan;
+    private String hoveredFin;
     private boolean hoveringBook;
     private final List<DelayedTask> tasks = new ArrayList<>();
 
@@ -116,6 +120,7 @@ public final class FishBoardBehavior implements StationBehavior {
         shownSpecies = null;
         shownStage = PrepStage.EMPTY;
         shownOrgansMask = -1;
+        shownFinsMask = -1;
         shownScaleProgress = -1;
         shownLiveStartTick = 0L;
         shownLiveDodge = 0;
@@ -125,6 +130,7 @@ public final class FishBoardBehavior implements StationBehavior {
         dragging = false;
         carriedDrag = false;
         hoveredOrgan = null;
+        hoveredFin = null;
         hoveringBook = false;
         knifeX = KNIFE_REST_X;
         knifeZ = KNIFE_REST_Z;
@@ -163,6 +169,7 @@ public final class FishBoardBehavior implements StationBehavior {
         carriedDrag = false;
         hoveringBook = false;
         hoveredOrgan = null;
+        hoveredFin = null;
         view.node("trail").ifPresent(n -> n.setVisible(false));
         view.node("guide").ifPresent(n -> n.setVisible(false));
         view.node("knife").ifPresent(n -> n.setVisible(false));
@@ -184,6 +191,7 @@ public final class FishBoardBehavior implements StationBehavior {
         FishSpecies species = FishSpecies.byId(data.getString(FishBoardStation.KEY_SPECIES)).orElse(null);
         PrepStage stage = species == null ? PrepStage.EMPTY : PrepStage.byId(data.getString(FishBoardStation.KEY_STAGE));
         int mask = data.getInt(FishBoardStation.KEY_ORGANS_MASK);
+        int finsMask = data.getInt(FishBoardStation.KEY_FINS_MASK);
         int scaleProgress = data.getInt(FishBoardStation.KEY_SCALE_PROGRESS);
         boolean tainted = data.getBoolean(FishBoardStation.KEY_TAINTED);
         long liveStart = data.getLong(FishBoardStation.KEY_LIVE_START_TICK);
@@ -193,6 +201,7 @@ public final class FishBoardBehavior implements StationBehavior {
                 || species != shownSpecies
                 || stage != shownStage
                 || mask != shownOrgansMask
+                || finsMask != shownFinsMask
                 || scaleProgress != shownScaleProgress
                 || tainted != shownTainted
                 || liveStart != shownLiveStartTick
@@ -205,6 +214,7 @@ public final class FishBoardBehavior implements StationBehavior {
         shownSpecies = species;
         shownStage = stage;
         shownOrgansMask = mask;
+        shownFinsMask = finsMask;
         shownScaleProgress = scaleProgress;
         shownTainted = tainted;
         shownLiveStartTick = liveStart;
@@ -213,12 +223,15 @@ public final class FishBoardBehavior implements StationBehavior {
         if (stageChanged) {
             dragging = false;
             carriedDrag = false;
+            hoveredOrgan = null;
+            hoveredFin = null;
             view.node("trail").ifPresent(n -> n.setVisible(false));
         }
 
         updateFishModel(view);
         updateScaleOverlay(view);
         updateOrganNodes(view);
+        updateFinNodes(view);
         updateInteractiveZones(view);
     }
 
@@ -247,17 +260,17 @@ public final class FishBoardBehavior implements StationBehavior {
         if (scalesNode == null) {
             return;
         }
-        if (shownSpecies == null || shownStage != PrepStage.DESCALE) {
+        if (shownSpecies == null || !shownStage.isDescaling()) {
             scalesNode.setVisible(false);
             return;
         }
-        int remaining = Math.max(0, FishBoardStation.SCALE_PASSES_REQUIRED - shownScaleProgress);
+        int remaining = Math.max(0, FishBoardStation.SCALE_PASSES_PER_SIDE - shownScaleProgress);
         if (remaining <= 0) {
             scalesNode.setVisible(false);
             return;
         }
         scalesNode.setShape(null, null);
-        Visual overlay = Visual.ofModel(shownSpecies.scaleOverlayModel(remaining));
+        Visual overlay = Visual.ofModel(shownSpecies.scaleOverlayModel(shownStage, remaining));
         overlay = shownSpecies.isPufferfish() ? overlay.asDoubleSided() : overlay.asTranslucent();
         scalesNode.setVisual(overlay);
         scalesNode.setTint(0xFFFFFFFF);
@@ -294,6 +307,40 @@ public final class FishBoardBehavior implements StationBehavior {
         }
     }
 
+    private void updateFinNodes(StationView view) {
+        boolean showFins = shownSpecies != null && shownStage == PrepStage.TRIM_FINS;
+        List<FishSpecies.FinDef> fins = showFins ? shownSpecies.fins() : List.of();
+        String[] nodeIds = {"fin_dorsal", "fin_caudal"};
+        for (int i = 0; i < nodeIds.length; i++) {
+            int idx = i;
+            view.node(nodeIds[i]).ifPresent(node -> {
+                if (!showFins || idx >= fins.size() || (shownFinsMask & (1 << idx)) == 0) {
+                    node.setVisible(false);
+                    node.setEnabled(false);
+                    node.setOutlined(false);
+                    return;
+                }
+                FishSpecies.FinDef fin = fins.get(idx);
+                node.setShape(null, null);
+                node.setVisual(Visual.ofModel(shownSpecies.finModel(fin)).asDoubleSided());
+                node.moveTo(fin.offsetX(), fin.offsetY(), fin.offsetZ(), 0.0F);
+                node.scaleTo(1.0F, 0.0F);
+                node.setTint(0xFFFFFFFF);
+                node.setVisible(true);
+                node.setEnabled(true);
+                node.setOutlined(true);
+                node.setTooltip(buildFinTooltip(fin));
+            });
+        }
+    }
+
+    private static Component buildFinTooltip(FishSpecies.FinDef fin) {
+        return Component.empty()
+                .append(Component.translatable(fin.tooltipKey()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
+                .append("\n")
+                .append(Component.translatable("tooltip.sakana_delight.fin.cut_hint").withStyle(ChatFormatting.YELLOW));
+    }
+
     private static Component buildOrganTooltip(FishSpecies.OrganDef organ) {
         Component name = new ItemStack(organ.item()).getHoverName();
         if (organ.toxic()) {
@@ -315,7 +362,8 @@ public final class FishBoardBehavior implements StationBehavior {
     private void updateInteractiveZones(StationView view) {
         boolean strokeZoneActive = shownSpecies != null
                 && shownStage != PrepStage.EMPTY
-                && shownStage != PrepStage.EXTRACT_ORGANS;
+                && shownStage != PrepStage.EXTRACT_ORGANS
+                && shownStage != PrepStage.TRIM_FINS;
         view.node("work_zone").ifPresent(node -> node.setEnabled(strokeZoneActive));
     }
 
@@ -333,6 +381,7 @@ public final class FishBoardBehavior implements StationBehavior {
         runTasks();
         animateLiveFish(view);
         animateOrgans(view);
+        animateFins(view);
         updateCarriedDrag(view, dt);
         if (view.isFocused()) {
             updateGuide(view, dt);
@@ -409,12 +458,42 @@ public final class FishBoardBehavior implements StationBehavior {
         }
     }
 
+    private void animateFins(StationView view) {
+        if (shownSpecies == null || shownStage != PrepStage.TRIM_FINS) {
+            return;
+        }
+        List<FishSpecies.FinDef> fins = shownSpecies.fins();
+        for (int i = 0; i < fins.size(); i++) {
+            if ((shownFinsMask & (1 << i)) == 0) {
+                continue;
+            }
+            FishSpecies.FinDef fin = fins.get(i);
+            boolean hovered = fin.nodeId().equals(hoveredFin);
+            view.node(fin.nodeId()).ifPresent(node -> {
+                float lift = hovered ? 0.22F : 0.04F * Mth.sin(clock * 5.0F);
+                node.moveTo(fin.offsetX(), fin.offsetY() + lift, fin.offsetZ(), 0.06F);
+                node.setOutlined(true);
+                if (hovered) {
+                    node.setTint(0xFFFFF0A8);
+                } else {
+                    float pulse = 0.5F + 0.5F * Mth.sin(clock * 4.5F);
+                    int b = 255;
+                    int rg = (int) Mth.lerp(pulse, 215.0F, 255.0F);
+                    node.setTint(0xFF000000 | (rg << 16) | (rg << 8) | b);
+                }
+            });
+        }
+    }
+
     private void updateGuide(StationView view, float dt) {
         NodeView guide = view.node("guide").orElse(null);
         if (guide == null) {
             return;
         }
-        if (shownSpecies == null || shownStage == PrepStage.EMPTY || shownStage == PrepStage.EXTRACT_ORGANS) {
+        if (shownSpecies == null
+                || shownStage == PrepStage.EMPTY
+                || shownStage == PrepStage.EXTRACT_ORGANS
+                || shownStage == PrepStage.TRIM_FINS) {
             guide.setVisible(false);
             return;
         }
@@ -441,9 +520,12 @@ public final class FishBoardBehavior implements StationBehavior {
             shape = SpriteVoxels.directionalArrow(seg[0], seg[1], seg[2], seg[3], guideY, clock);
             color = switch (shownStage) {
                 case OPEN_BELLY -> 0xE0FF8855;
-                case DESCALE -> 0xE066E8FF;
-                case FILLET_DORSAL -> 0xE0FFE066;
-                case FILLET_VENTRAL -> 0xE088FF88;
+                case DESCALE_SIDE_1 -> 0xE066E8FF;
+                case DESCALE_SIDE_2 -> 0xE044D4FF;
+                case FILLET_S1_UPPER -> 0xE0FFE066;
+                case FILLET_S1_LOWER -> 0xE088FF88;
+                case FILLET_S2_UPPER -> 0xE0FFCC44;
+                case FILLET_S2_LOWER -> 0xE066FFAA;
                 case SEPARATE_HEAD -> 0xE0FFFFFF;
                 default -> 0xC0FFFFFF;
             };
@@ -571,17 +653,22 @@ public final class FishBoardBehavior implements StationBehavior {
                     pitchDeg = 28.0F;
                     rollDeg = -120.0F;
                 }
-                case DESCALE -> {
+                case DESCALE_SIDE_1, DESCALE_SIDE_2 -> {
                     yawDeg = 180.0F;
                     pitchDeg = 58.0F;
                     rollDeg = -115.0F;
                 }
-                case FILLET_DORSAL -> {
+                case TRIM_FINS -> {
+                    yawDeg = 35.0F;
+                    pitchDeg = 16.0F;
+                    rollDeg = -130.0F;
+                }
+                case FILLET_S1_UPPER, FILLET_S2_UPPER -> {
                     yawDeg = 0.0F;
                     pitchDeg = 68.0F;
                     rollDeg = -135.0F;
                 }
-                case FILLET_VENTRAL -> {
+                case FILLET_S1_LOWER, FILLET_S2_LOWER -> {
                     yawDeg = 180.0F;
                     pitchDeg = 68.0F;
                     rollDeg = -135.0F;
@@ -658,7 +745,7 @@ public final class FishBoardBehavior implements StationBehavior {
         if (particleAccum >= 0.9F) {
             particleAccum = 0.0F;
             Vector3f at = new Vector3f(CENTER_X + x, BOARD_TOP + currentFishHeight() + 0.2F, CENTER_Z + z);
-            if (shownStage == PrepStage.DESCALE && shownSpecies != null) {
+            if (shownStage.isDescaling() && shownSpecies != null) {
                 view.spawnParticles(DiegesisParticles.SPARK, at, new Vector3f(0.0F, 6.0F, 0.0F), 3.0F, 2, shownSpecies.scaleColor());
             } else {
                 view.spawnParticles(DiegesisParticles.DROPLET, at, new Vector3f(0.0F, 4.0F, 0.0F), 2.0F, 1, 0xCCEE6666);
@@ -684,8 +771,9 @@ public final class FishBoardBehavior implements StationBehavior {
                 view.sendAction(FishBoardStation.ACTION_IKEJIME, payload);
             }
             case OPEN_BELLY -> view.sendAction(FishBoardStation.ACTION_OPEN_BELLY, payload);
-            case DESCALE -> view.sendAction(FishBoardStation.ACTION_SCRAPE_SCALES, payload);
-            case FILLET_DORSAL, FILLET_VENTRAL -> view.sendAction(FishBoardStation.ACTION_FILLET, payload);
+            case DESCALE_SIDE_1, DESCALE_SIDE_2 -> view.sendAction(FishBoardStation.ACTION_SCRAPE_SCALES, payload);
+            case FILLET_S1_UPPER, FILLET_S1_LOWER, FILLET_S2_UPPER, FILLET_S2_LOWER ->
+                    view.sendAction(FishBoardStation.ACTION_FILLET, payload);
             case SEPARATE_HEAD -> {
                 chopAnim = 0.0F;
                 view.sendAction(FishBoardStation.ACTION_SEPARATE_HEAD, payload);
@@ -701,11 +789,22 @@ public final class FishBoardBehavior implements StationBehavior {
                 || shownStage == PrepStage.SEPARATE_HEAD;
     }
 
+    private static int finIndexForNode(String node) {
+        if ("fin_dorsal".equals(node)) {
+            return 0;
+        }
+        if ("fin_caudal".equals(node)) {
+            return 1;
+        }
+        return -1;
+    }
+
     @Override
     public void onEvent(StationView view, SceneEvent event) {
         if (event instanceof SceneEvent.Hover hover) {
             hoveringBook = "book_open".equals(hover.node());
             hoveredOrgan = (hover.node() != null && hover.node().startsWith("organ_")) ? hover.node() : null;
+            hoveredFin = finIndexForNode(hover.node()) >= 0 ? hover.node() : null;
             return;
         }
         if (event instanceof SceneEvent.Click click) {
@@ -724,6 +823,11 @@ public final class FishBoardBehavior implements StationBehavior {
         if (node != null && node.startsWith("organ_") && shownStage == PrepStage.EXTRACT_ORGANS) {
             int idx = Integer.parseInt(node.substring("organ_".length()));
             sendExtractOrgan(view, idx, button == 1);
+            return;
+        }
+        int finIdx = finIndexForNode(node);
+        if (finIdx >= 0 && shownStage == PrepStage.TRIM_FINS && button == 0) {
+            sendTrimFin(view, finIdx);
             return;
         }
         if ("surface".equals(node) && button == 1 && canTakeWithRightClick()) {
@@ -797,12 +901,20 @@ public final class FishBoardBehavior implements StationBehavior {
                 sendExtractOrgan(view, idx, button == 1);
                 return true;
             }
+            int finIdx = finIndexForNode(node);
+            if (finIdx >= 0 && shownStage == PrepStage.TRIM_FINS && button == 0) {
+                sendTrimFin(view, finIdx);
+                return true;
+            }
             // Right-clicking at SEPARATE_HEAD keeps the Whole Fish Skeleton intact even while holding a knife!
             if (button == 1 && shownStage == PrepStage.SEPARATE_HEAD) {
                 view.sendAction(FishBoardStation.ACTION_TAKE, new CompoundTag());
                 return true;
             }
-            if (button == 0 && shownSpecies != null && shownStage != PrepStage.EMPTY && shownStage != PrepStage.EXTRACT_ORGANS) {
+            if (button == 0 && shownSpecies != null
+                    && shownStage != PrepStage.EMPTY
+                    && shownStage != PrepStage.EXTRACT_ORGANS
+                    && shownStage != PrepStage.TRIM_FINS) {
                 Optional<Vector3f> pt = fishCursor(view);
                 if (pt.isPresent()) {
                     if (shownStage == PrepStage.LIVE) {
@@ -844,6 +956,18 @@ public final class FishBoardBehavior implements StationBehavior {
         data.putInt(FishBoardStation.PAYLOAD_INDEX, index);
         data.putBoolean(FishBoardStation.PAYLOAD_CAREFUL, careful);
         view.sendAction(FishBoardStation.ACTION_EXTRACT_ORGAN, data);
+    }
+
+    private void sendTrimFin(StationView view, int index) {
+        if (activeKnife().isEmpty()) {
+            showHint(view, "caption.sakana_delight.need_knife", ChatFormatting.RED);
+            view.playSound(SoundEvents.WOOD_HIT, "fish", 0.35F, 1.3F);
+            return;
+        }
+        chopAnim = 0.0F;
+        CompoundTag data = new CompoundTag();
+        data.putInt(FishBoardStation.PAYLOAD_INDEX, index);
+        view.sendAction(FishBoardStation.ACTION_TRIM_FIN, data);
     }
 
     @Override
@@ -932,14 +1056,40 @@ public final class FishBoardBehavior implements StationBehavior {
             if (done && shownSpecies != null) {
                 launchFlyItem(view, shownSpecies.scalesItem(), 0.0F, surfaceY + 0.3F, 0.0F);
             }
+        } else if (FishBoardStation.EFFECT_FIN_TRIMMED.equals(effect)) {
+            int idx = data.getInt(FishBoardStation.PAYLOAD_INDEX);
+            boolean done = data.getBoolean(FishBoardStation.PAYLOAD_DONE);
+            view.playSound(SoundEvents.SHEEP_SHEAR, "fish", 0.85F, 1.25F);
+            view.playSound(ModSounds.BLOCK_CUTTING_BOARD_KNIFE.get(), "fish", 0.75F, 1.35F);
+            view.node("fish").ifPresent(n -> n.shake(0.25F, 0.12F));
+            FishSpecies sp = FishSpecies.byId(data.getString(FishBoardStation.KEY_SPECIES)).orElse(shownSpecies);
+            if (sp != null && idx >= 0 && idx < sp.fins().size()) {
+                FishSpecies.FinDef fin = sp.fins().get(idx);
+                view.spawnParticles(DiegesisParticles.SPARK,
+                        new Vector3f(CENTER_X + fin.offsetX(), BOARD_TOP + fin.offsetY() + 0.4F, CENTER_Z + fin.offsetZ()),
+                        new Vector3f(0.0F, 7.5F, 0.0F), 3.0F, 10, sp.scaleColor());
+                if (done && sp.isPufferfish()) {
+                    launchFlyItem(view, ModItems.FUGU_FIN, fin.offsetX(), fin.offsetY() + 0.4F, fin.offsetZ());
+                }
+            }
+        } else if (FishBoardStation.EFFECT_FLIPPED.equals(effect)) {
+            int side = data.getInt(FishBoardStation.PAYLOAD_SIDE);
+            view.playSound(SoundEvents.COD_FLOP, "fish", 0.55F, 1.15F);
+            view.playSound(ModSounds.BLOCK_CUTTING_BOARD_PLACE.get(), "fish", 0.65F, 1.12F);
+            view.spawnParticles(DiegesisParticles.SPLASH, "fish", 8, 0xAA88D4FF);
+            view.node("fish").ifPresent(n -> n.hopTo(0.0F, 0.0F, 0.0F, 2.35F, 0.28F));
+            if (view.isFocused() && side == 2) {
+                showHint(view, "caption.sakana_delight.flipped_side_2", ChatFormatting.GOLD);
+            }
         } else if (FishBoardStation.EFFECT_FILLETED.equals(effect)) {
             view.playSound(ModSounds.BLOCK_CUTTING_BOARD_KNIFE.get(), "fish", 1.0F, 1.05F);
             view.playSound(ModSounds.BLOCK_FOOD_SLICE.get(), "fish", 0.85F, 1.0F);
             view.node("fish").ifPresent(n -> n.shake(0.35F, 0.14F));
             view.spawnParticles(DiegesisParticles.GLINT, "fish", 10, 0xFFFFEEAA);
             if (shownSpecies != null) {
-                float zOff = PrepStage.FILLET_DORSAL.id().equals(data.getString(FishBoardStation.KEY_STAGE)) ? 1.5F : -1.5F;
-                launchFlyItem(view, shownSpecies.filletItem(shownTainted), 0.0F, surfaceY + 0.3F, zOff);
+                PrepStage cutStage = PrepStage.byId(data.getString(FishBoardStation.KEY_STAGE));
+                boolean upperZ = (cutStage == PrepStage.FILLET_S1_UPPER || cutStage == PrepStage.FILLET_S2_LOWER);
+                launchFlyItem(view, shownSpecies.filletItem(shownTainted), 0.0F, surfaceY + 0.3F, upperZ ? 1.5F : -1.5F);
             }
         } else if (FishBoardStation.EFFECT_HEAD_SEPARATED.equals(effect)) {
             view.playSound(ModSounds.BLOCK_CUTTING_BOARD_KNIFE.get(), "fish", 1.0F, 0.7F);
@@ -983,23 +1133,34 @@ public final class FishBoardBehavior implements StationBehavior {
         if (!view.isFocused()) {
             return;
         }
+        boolean puffer = shownSpecies != null && shownSpecies.isPufferfish();
         String key = switch (shownStage) {
             case EMPTY -> "caption.sakana_delight.stage.empty";
             case LIVE -> "caption.sakana_delight.stage.live";
             case OPEN_BELLY -> "caption.sakana_delight.stage.open_belly";
-            case EXTRACT_ORGANS -> (shownSpecies != null && shownSpecies.isPufferfish())
+            case EXTRACT_ORGANS -> puffer
                     ? "caption.sakana_delight.stage.extract_organs_fugu"
                     : "caption.sakana_delight.stage.extract_organs";
-            case DESCALE -> (shownSpecies != null && shownSpecies.isPufferfish())
-                    ? "caption.sakana_delight.stage.peel_skin"
-                    : "caption.sakana_delight.stage.descale";
-            case FILLET_DORSAL -> "caption.sakana_delight.stage.fillet_dorsal";
-            case FILLET_VENTRAL -> "caption.sakana_delight.stage.fillet_ventral";
+            case DESCALE_SIDE_1 -> puffer
+                    ? "caption.sakana_delight.stage.peel_skin_s1"
+                    : "caption.sakana_delight.stage.descale_s1";
+            case DESCALE_SIDE_2 -> puffer
+                    ? "caption.sakana_delight.stage.peel_skin_s2"
+                    : "caption.sakana_delight.stage.descale_s2";
+            case TRIM_FINS -> "caption.sakana_delight.stage.trim_fins";
+            case FILLET_S1_UPPER -> "caption.sakana_delight.stage.fillet_s1_upper";
+            case FILLET_S1_LOWER -> "caption.sakana_delight.stage.fillet_s1_lower";
+            case FILLET_S2_UPPER -> "caption.sakana_delight.stage.fillet_s2_upper";
+            case FILLET_S2_LOWER -> "caption.sakana_delight.stage.fillet_s2_lower";
             case SEPARATE_HEAD -> "caption.sakana_delight.stage.separate_head";
         };
         ChatFormatting color = shownStage == PrepStage.LIVE ? ChatFormatting.GOLD : ChatFormatting.AQUA;
-        if (shownStage == PrepStage.DESCALE) {
-            view.showCaption(Component.translatable(key, shownScaleProgress, FishBoardStation.SCALE_PASSES_REQUIRED).withStyle(color), 0);
+        if (shownStage.isDescaling()) {
+            view.showCaption(Component.translatable(key, shownScaleProgress, FishBoardStation.SCALE_PASSES_PER_SIDE).withStyle(color), 0);
+        } else if (shownStage == PrepStage.TRIM_FINS) {
+            int total = shownSpecies != null ? shownSpecies.fins().size() : 2;
+            int done = Math.max(0, total - Integer.bitCount(shownFinsMask));
+            view.showCaption(Component.translatable(key, done, total).withStyle(ChatFormatting.YELLOW), 0);
         } else {
             view.showCaption(Component.translatable(key).withStyle(color), 0);
         }

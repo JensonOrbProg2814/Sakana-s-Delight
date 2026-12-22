@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/salmon",
+    "fins": "minecraft:entity/fish/salmon",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/salmon_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/salmon_head_cut",
+    "particle": "minecraft:entity/fish/salmon"
+  },
+  "elements": [
+    {
+      "from": [
+        6.44,
+        0.0,
+        6.7
+      ],
+      "to": [
+        9.56,
+        0.0,
+        9.3
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            10.5,
+            16,
+            8
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            13,
+            8,
+            16,
+            10.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}

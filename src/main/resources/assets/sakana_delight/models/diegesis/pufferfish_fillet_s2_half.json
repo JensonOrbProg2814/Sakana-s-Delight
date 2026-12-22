@@ -1,0 +1,438 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/pufferfish",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/fugu_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/pufferfish_head_cut",
+    "particle": "minecraft:entity/fish/pufferfish"
+  },
+  "elements": [
+    {
+      "from": [
+        4.96,
+        0.76,
+        4.96
+      ],
+      "to": [
+        11.04,
+        3.244,
+        11.04
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            5.68,
+            8,
+            7.4
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh",
+          "rotation": 180
+        }
+      },
+      "name": "lower_fugu"
+    },
+    {
+      "from": [
+        4.96,
+        3.244,
+        9.14
+      ],
+      "to": [
+        11.04,
+        5.138,
+        11.04
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            4.24,
+            8,
+            5.68
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh",
+          "rotation": 180
+        }
+      },
+      "name": "head_cap"
+    },
+    {
+      "from": [
+        7.6,
+        3.244,
+        5.16
+      ],
+      "to": [
+        8.4,
+        3.994,
+        9.24
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        }
+      },
+      "name": "spine"
+    },
+    {
+      "from": [
+        5.76,
+        3.294,
+        8.44
+      ],
+      "to": [
+        10.24,
+        3.694,
+        8.84
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        }
+      },
+      "name": "rib_0"
+    },
+    {
+      "from": [
+        5.76,
+        3.294,
+        7.34
+      ],
+      "to": [
+        10.24,
+        3.694,
+        7.74
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        }
+      },
+      "name": "rib_1"
+    },
+    {
+      "from": [
+        5.76,
+        3.294,
+        6.24
+      ],
+      "to": [
+        10.24,
+        3.694,
+        6.64
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bone",
+          "rotation": 180
+        }
+      },
+      "name": "rib_2"
+    }
+  ]
+}

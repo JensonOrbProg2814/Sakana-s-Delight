@@ -4,6 +4,7 @@ import com.sakanadelight.SakanaDelight;
 import com.sakanadelight.block.FishCuttingBoardBlock;
 import com.sakanadelight.block.FishHeadBlock;
 import com.sakanadelight.block.FishSkeletonBlock;
+import com.sakanadelight.block.JapaneseFeastBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -19,6 +20,12 @@ public final class ModBlocks {
     public static Block COD_SKELETON;
     public static Block SALMON_SKELETON;
     public static Block PUFFERFISH_SKELETON;
+
+    // Placeable Multi-Serving Japanese Feast Blocks
+    public static Block ARA_JIRU_POT;
+    public static Block ARA_DASHI_POT;
+    public static Block TESSA_PLATTER_BLOCK;
+    public static Block IKURA_DON_DAI;
 
     private ModBlocks() {
     }
@@ -84,6 +91,58 @@ public final class ModBlocks {
                         .sound(SoundType.BONE_BLOCK)
                         .noOcclusion(),
                 true
+        ));
+
+        ARA_JIRU_POT = register("ara_jiru_pot", new JapaneseFeastBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_GRAY)
+                        .strength(0.5F)
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                () -> ModItems.ARA_JIRU,
+                Block.box(2.0, 0.0, 2.0, 14.0, 7.2, 14.0),
+                Block.box(2.0, 0.0, 2.0, 14.0, 7.0, 14.0),
+                6000,
+                true
+        ));
+
+        ARA_DASHI_POT = register("ara_dashi_pot", new JapaneseFeastBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.TERRACOTTA_ORANGE)
+                        .strength(0.5F)
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                () -> ModItems.ARA_DASHI,
+                Block.box(2.5, 0.0, 2.5, 13.5, 7.0, 13.5),
+                Block.box(2.5, 0.0, 2.5, 13.5, 6.8, 13.5),
+                3600,
+                true
+        ));
+
+        TESSA_PLATTER_BLOCK = register("tessa_platter_block", new JapaneseFeastBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.SNOW)
+                        .strength(0.4F)
+                        .sound(SoundType.GLASS)
+                        .noOcclusion(),
+                () -> ModItems.TESSA_PLATTER,
+                Block.box(1.8, 0.0, 1.8, 14.2, 3.0, 14.2),
+                Block.box(1.8, 0.0, 1.8, 14.2, 2.0, 14.2),
+                6000,
+                false
+        ));
+
+        IKURA_DON_DAI = register("ikura_don_dai", new JapaneseFeastBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.WOOD)
+                        .strength(0.5F)
+                        .sound(SoundType.WOOD)
+                        .noOcclusion(),
+                () -> ModItems.IKURA_DON,
+                Block.box(2.0, 0.0, 2.0, 14.0, 8.2, 14.0),
+                Block.box(2.0, 0.0, 2.0, 14.0, 6.2, 14.0),
+                4800,
+                false
         ));
     }
 

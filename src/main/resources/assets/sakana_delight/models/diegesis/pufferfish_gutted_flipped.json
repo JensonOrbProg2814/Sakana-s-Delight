@@ -1,0 +1,606 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/pufferfish",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/fugu_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/pufferfish_head_cut",
+    "particle": "minecraft:entity/fish/pufferfish"
+  },
+  "elements": [
+    {
+      "from": [
+        4.96,
+        0.76,
+        4.96
+      ],
+      "to": [
+        11.04,
+        4.21,
+        11.04
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            4.96,
+            8,
+            7.12
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            12,
+            4.96,
+            16,
+            7.12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4.96,
+            12,
+            7.12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4.96,
+            4,
+            7.12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            12,
+            0
+          ],
+          "texture": "#0"
+        }
+      },
+      "name": "puf_floor"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        9.69
+      ],
+      "to": [
+        11.04,
+        5.138,
+        11.04
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4,
+            4.24,
+            8,
+            4.96
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity",
+          "rotation": 180
+        }
+      },
+      "name": "puf_front"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        4.96
+      ],
+      "to": [
+        11.04,
+        5.138,
+        6.31
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "north": {
+          "uv": [
+            12,
+            4.24,
+            16,
+            4.96
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity",
+          "rotation": 180
+        }
+      },
+      "name": "puf_back"
+    },
+    {
+      "from": [
+        9.69,
+        4.21,
+        6.31
+      ],
+      "to": [
+        11.04,
+        5.138,
+        9.69
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            8,
+            4.24,
+            12,
+            4.96
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity",
+          "rotation": 180
+        }
+      },
+      "name": "puf_west"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        6.31
+      ],
+      "to": [
+        6.31,
+        5.138,
+        9.69
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            4.24,
+            4,
+            4.96
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity",
+          "rotation": 180
+        }
+      },
+      "name": "puf_east"
+    },
+    {
+      "from": [
+        11.04,
+        5.18,
+        8.752
+      ],
+      "to": [
+        12.56,
+        5.18,
+        10.272
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            13,
+            2.5,
+            14,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      },
+      "name": "fin_left"
+    },
+    {
+      "from": [
+        3.44,
+        5.18,
+        8.752
+      ],
+      "to": [
+        4.96,
+        5.18,
+        10.272
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13,
+            1.5,
+            14,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            1.5,
+            13,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            15,
+            1.5,
+            16,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            1.5,
+            15,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            14,
+            1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            14,
+            0
+          ],
+          "texture": "#0"
+        }
+      },
+      "name": "fin_right"
+    },
+    {
+      "from": [
+        7.25,
+        5.038,
+        4.81
+      ],
+      "to": [
+        8.75,
+        6.588,
+        6.46
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "puf_dorsal_fin"
+    },
+    {
+      "from": [
+        7.3,
+        3.11,
+        2.51
+      ],
+      "to": [
+        8.7,
+        5.588,
+        5.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            12,
+            1,
+            14,
+            2
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      },
+      "name": "puf_caudal_fin"
+    }
+  ]
+}

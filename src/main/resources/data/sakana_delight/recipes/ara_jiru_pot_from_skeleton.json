@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OKO",
+    "JSJ",
+    "BBB"
+  ],
+  "key": {
+    "O": {
+      "item": "farmersdelight:onion"
+    },
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "J": {
+      "item": "sakana_delight:ara_jiru"
+    },
+    "S": {
+      "tag": "sakana_delight:fish_skeletons"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    }
+  },
+  "result": {
+    "item": "sakana_delight:ara_jiru_pot"
+  }
+}

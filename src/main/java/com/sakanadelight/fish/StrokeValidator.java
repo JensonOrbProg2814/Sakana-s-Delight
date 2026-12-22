@@ -52,14 +52,14 @@ public final class StrokeValidator {
      */
     public static float[] requiredDirection(PrepStage stage) {
         return switch (stage) {
-            // Belly incision: from vent (tail side, -X) toward gills (head side, +X)
+            // Tight belly incision: from vent (tail side, -X) toward gills (head side, +X)
             case OPEN_BELLY -> new float[] {1.0F, 0.0F};
-            // Descaling / peeling: strictly TAIL (-X) toward HEAD (+X) against the scales
-            case DESCALE -> new float[] {1.0F, 0.0F};
-            // Sanmai-oroshi cut 1 (upper dorsal fillet): HEAD (+X) toward TAIL (-X)
-            case FILLET_DORSAL -> new float[] {-1.0F, 0.0F};
-            // Sanmai-oroshi cut 2 (lower ventral fillet): TAIL (-X) toward HEAD (+X)
-            case FILLET_VENTRAL -> new float[] {1.0F, 0.0F};
+            // Two-sided descaling / peeling: strictly TAIL (-X) toward HEAD (+X) against the grain on both sides
+            case DESCALE_SIDE_1, DESCALE_SIDE_2 -> new float[] {1.0F, 0.0F};
+            // Sanmai-oroshi upper fillet on Side 1 or Side 2: HEAD (+X) toward TAIL (-X)
+            case FILLET_S1_UPPER, FILLET_S2_UPPER -> new float[] {-1.0F, 0.0F};
+            // Sanmai-oroshi lower fillet on Side 1 or Side 2: TAIL (-X) toward HEAD (+X)
+            case FILLET_S1_LOWER, FILLET_S2_LOWER -> new float[] {1.0F, 0.0F};
             // Collar chop: straight across the neck from dorsal (+Z) toward ventral (-Z)
             case SEPARATE_HEAD -> new float[] {0.0F, -1.0F};
             default -> new float[] {0.0F, 0.0F};
@@ -72,13 +72,17 @@ public final class StrokeValidator {
     public static float[] guideSegment(PrepStage stage, FishSpecies species) {
         boolean pufferfish = species.isPufferfish();
         float halfX = pufferfish ? 3.1F : 4.2F;
-        float bellyZ = pufferfish ? -1.8F : -1.45F;
-        float backZ = pufferfish ? 1.8F : 1.45F;
+        float bellyZ = pufferfish ? -1.45F : (species == FishSpecies.SALMON ? -0.95F : -1.35F);
+        float backZ = pufferfish ? 1.55F : (species == FishSpecies.SALMON ? 0.95F : 1.35F);
+        float dorsalScaleZ = pufferfish ? 0.0F : (species == FishSpecies.SALMON ? 0.55F : 0.72F);
         return switch (stage) {
-            case OPEN_BELLY -> new float[] {-halfX * 0.72F, bellyZ, halfX * 0.55F, bellyZ};
-            case DESCALE -> new float[] {-halfX * 0.85F, 0.0F, halfX * 0.65F, 0.0F};
-            case FILLET_DORSAL -> new float[] {halfX * 0.52F, backZ * 0.78F, -halfX * 0.85F, backZ * 0.78F};
-            case FILLET_VENTRAL -> new float[] {-halfX * 0.85F, bellyZ * 0.78F, halfX * 0.52F, bellyZ * 0.78F};
+            case OPEN_BELLY -> new float[] {-halfX * 0.65F, bellyZ, halfX * 0.55F, bellyZ};
+            case DESCALE_SIDE_1 -> new float[] {-halfX * 0.85F, dorsalScaleZ, halfX * 0.65F, dorsalScaleZ};
+            case DESCALE_SIDE_2 -> new float[] {-halfX * 0.85F, -dorsalScaleZ, halfX * 0.65F, -dorsalScaleZ};
+            case FILLET_S1_UPPER -> new float[] {halfX * 0.52F, backZ * 0.76F, -halfX * 0.85F, backZ * 0.76F};
+            case FILLET_S1_LOWER -> new float[] {-halfX * 0.85F, bellyZ * 0.82F, halfX * 0.52F, bellyZ * 0.82F};
+            case FILLET_S2_UPPER -> new float[] {halfX * 0.52F, -backZ * 0.76F, -halfX * 0.85F, -backZ * 0.76F};
+            case FILLET_S2_LOWER -> new float[] {-halfX * 0.85F, -bellyZ * 0.82F, halfX * 0.52F, -bellyZ * 0.82F};
             case SEPARATE_HEAD -> {
                 float collarX = species.collarX();
                 yield new float[] {collarX, 2.8F, collarX, -2.8F};

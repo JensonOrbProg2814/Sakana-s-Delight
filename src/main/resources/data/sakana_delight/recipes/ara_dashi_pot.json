@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " K ",
+    "DBD",
+    "CCC"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "D": {
+      "item": "sakana_delight:ara_dashi"
+    },
+    "B": {
+      "tag": "sakana_delight:fish_bones"
+    },
+    "C": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "item": "sakana_delight:ara_dashi_pot"
+  }
+}

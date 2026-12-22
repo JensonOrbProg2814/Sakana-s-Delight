@@ -122,7 +122,7 @@ public final class FishCookBook implements BookSource {
             );
             pages.add(new BookPage(
                     mainKey,
-                    new ItemStack(species.filletItem(false), 2),
+                    new ItemStack(species.filletItem(false), 4),
                     prepInputs,
                     mainFoot,
                     null,
@@ -187,6 +187,8 @@ public final class FishCookBook implements BookSource {
                 ModItems.KABUTOYAKI,
                 ModItems.ARA_JIRU,
                 ModItems.ARA_DASHI,
+                ModItems.ARA_JIRU_POT,
+                ModItems.ARA_DASHI_POT,
                 ModItems.HONE_SENBEI,
                 ModItems.UROKO_SENBEI,
                 ModItems.DEBA_KNIFE,

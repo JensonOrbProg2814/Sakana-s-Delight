@@ -12,6 +12,7 @@ import com.sakanadelight.fish.LiveFishMotion;
 import com.sakanadelight.fish.PrepStage;
 import com.sakanadelight.fish.StrokeValidator;
 import com.sakanadelight.item.JapaneseKnifeItem;
+import com.sakanadelight.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,6 +63,7 @@ public final class FishBoardLogic implements StationLogic {
             case FishBoardStation.ACTION_OPEN_BELLY -> handleOpenBelly(station, player, data);
             case FishBoardStation.ACTION_EXTRACT_ORGAN -> handleExtractOrgan(station, player, data);
             case FishBoardStation.ACTION_SCRAPE_SCALES -> handleScrapeScales(station, player, data);
+            case FishBoardStation.ACTION_TRIM_FIN -> handleTrimFin(station, player, data);
             case FishBoardStation.ACTION_FILLET -> handleFillet(station, player, data);
             case FishBoardStation.ACTION_SEPARATE_HEAD -> handleSeparateHead(station, player, data);
             default -> {
@@ -121,6 +123,7 @@ public final class FishBoardLogic implements StationLogic {
         boardData.putString(FishBoardStation.KEY_SPECIES, species.id());
         boardData.putString(FishBoardStation.KEY_STAGE, (fromBucket ? PrepStage.LIVE : PrepStage.OPEN_BELLY).id());
         boardData.putInt(FishBoardStation.KEY_ORGANS_MASK, 0);
+        boardData.putInt(FishBoardStation.KEY_FINS_MASK, 0);
         boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
         boardData.putBoolean(FishBoardStation.KEY_TAINTED, false);
         boardData.putLong(FishBoardStation.KEY_LIVE_START_TICK, station.level().getGameTime());
@@ -349,7 +352,7 @@ public final class FishBoardLogic implements StationLogic {
         }
 
         if (mask == 0) {
-            boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.DESCALE.id());
+            boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.DESCALE_SIDE_1.id());
             boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
         }
         state.setData(boardData);
@@ -361,62 +364,8 @@ public final class FishBoardLogic implements StationLogic {
         }
         StationState state = station.state();
         CompoundTag boardData = state.data();
-        if (PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE)) != PrepStage.DESCALE) {
-            return;
-        }
-        Optional<FishSpecies> optSpecies = FishSpecies.byId(boardData.getString(FishBoardStation.KEY_SPECIES));
-        if (optSpecies.isEmpty()) {
-            return;
-        }
-        KnifeRef knife = findKnife(player);
-        if (knife == null) {
-            station.effect(FishBoardStation.EFFECT_WRONG, "fish", reasonTag("need_knife"));
-            return;
-        }
-
-        float[] dir = StrokeValidator.requiredDirection(PrepStage.DESCALE);
-        StrokeValidator.Result check = StrokeValidator.validate(
-                data.getFloat(FishBoardStation.PAYLOAD_SX),
-                data.getFloat(FishBoardStation.PAYLOAD_SZ),
-                data.getFloat(FishBoardStation.PAYLOAD_EX),
-                data.getFloat(FishBoardStation.PAYLOAD_EZ),
-                dir[0], dir[1]
-        );
-        if (check != StrokeValidator.Result.VALID) {
-            station.effect(FishBoardStation.EFFECT_WRONG, "fish",
-                    reasonTag(check == StrokeValidator.Result.TOO_SHORT ? "stroke_too_short"
-                            : optSpecies.get().isPufferfish() ? "wrong_dir_skin" : "wrong_dir_scales"));
-            return;
-        }
-
-        FishSpecies species = optSpecies.get();
-        int progress = boardData.getInt(FishBoardStation.KEY_SCALE_PROGRESS) + 1;
-        boolean done = progress >= FishBoardStation.SCALE_PASSES_REQUIRED;
-        if (done) {
-            wearKnife(player, knife, station);
-            give(player, new ItemStack(species.scalesItem()));
-            boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, FishBoardStation.SCALE_PASSES_REQUIRED);
-            boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.FILLET_DORSAL.id());
-        } else {
-            boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, progress);
-        }
-        state.setData(boardData);
-
-        CompoundTag fx = new CompoundTag();
-        fx.putInt(FishBoardStation.PAYLOAD_PROGRESS, progress);
-        fx.putBoolean(FishBoardStation.PAYLOAD_DONE, done);
-        fx.putInt(FishBoardStation.PAYLOAD_COLOR, species.scaleColor());
-        station.effect(FishBoardStation.EFFECT_SCALES_SCRAPED, "fish", fx);
-    }
-
-    private void handleFillet(StationContext station, Player player, CompoundTag data) {
-        if (throttle(station)) {
-            return;
-        }
-        StationState state = station.state();
-        CompoundTag boardData = state.data();
         PrepStage stage = PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE));
-        if (stage != PrepStage.FILLET_DORSAL && stage != PrepStage.FILLET_VENTRAL) {
+        if (!stage.isDescaling()) {
             return;
         }
         Optional<FishSpecies> optSpecies = FishSpecies.byId(boardData.getString(FishBoardStation.KEY_SPECIES));
@@ -438,7 +387,131 @@ public final class FishBoardLogic implements StationLogic {
                 dir[0], dir[1]
         );
         if (check != StrokeValidator.Result.VALID) {
-            String wrongKey = stage == PrepStage.FILLET_DORSAL ? "wrong_dir_fillet_dorsal" : "wrong_dir_fillet_ventral";
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish",
+                    reasonTag(check == StrokeValidator.Result.TOO_SHORT ? "stroke_too_short"
+                            : optSpecies.get().isPufferfish() ? "wrong_dir_skin" : "wrong_dir_scales"));
+            return;
+        }
+
+        FishSpecies species = optSpecies.get();
+        int progress = boardData.getInt(FishBoardStation.KEY_SCALE_PROGRESS) + 1;
+        boolean sideDone = progress >= FishBoardStation.SCALE_PASSES_PER_SIDE;
+        boolean allDone = false;
+        int flippedToSide = 0;
+
+        if (sideDone) {
+            if (stage == PrepStage.DESCALE_SIDE_1) {
+                // Side 1 clean -> flip fish over to descale Side 2 (empty belly stays visibly open!)
+                boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
+                boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.DESCALE_SIDE_2.id());
+                flippedToSide = 2;
+            } else {
+                // Both sides descaled -> collect scales/skin, flip upright, and manually trim dorsal & caudal fins!
+                wearKnife(player, knife, station);
+                give(player, new ItemStack(species.scalesItem()));
+                boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, FishBoardStation.SCALE_PASSES_PER_SIDE);
+                boardData.putInt(FishBoardStation.KEY_FINS_MASK, species.fullFinMask());
+                boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.TRIM_FINS.id());
+                allDone = true;
+                flippedToSide = 1;
+            }
+        } else {
+            boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, progress);
+        }
+        state.setData(boardData);
+
+        CompoundTag fx = new CompoundTag();
+        fx.putInt(FishBoardStation.PAYLOAD_PROGRESS, progress);
+        fx.putBoolean(FishBoardStation.PAYLOAD_DONE, allDone);
+        fx.putInt(FishBoardStation.PAYLOAD_COLOR, species.scaleColor());
+        station.effect(FishBoardStation.EFFECT_SCALES_SCRAPED, "fish", fx);
+
+        if (flippedToSide > 0) {
+            CompoundTag flipFx = new CompoundTag();
+            flipFx.putInt(FishBoardStation.PAYLOAD_SIDE, flippedToSide);
+            station.effect(FishBoardStation.EFFECT_FLIPPED, "fish", flipFx);
+        }
+    }
+
+    private void handleTrimFin(StationContext station, Player player, CompoundTag data) {
+        if (throttle(station)) {
+            return;
+        }
+        StationState state = station.state();
+        CompoundTag boardData = state.data();
+        if (PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE)) != PrepStage.TRIM_FINS) {
+            return;
+        }
+        Optional<FishSpecies> optSpecies = FishSpecies.byId(boardData.getString(FishBoardStation.KEY_SPECIES));
+        if (optSpecies.isEmpty()) {
+            return;
+        }
+        KnifeRef knife = findKnife(player);
+        if (knife == null) {
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish", reasonTag("need_knife"));
+            return;
+        }
+
+        FishSpecies species = optSpecies.get();
+        int index = data.getInt(FishBoardStation.PAYLOAD_INDEX);
+        if (index < 0 || index >= species.fins().size()) {
+            return;
+        }
+        int mask = boardData.getInt(FishBoardStation.KEY_FINS_MASK);
+        if ((mask & (1 << index)) == 0) {
+            return;
+        }
+
+        mask &= ~(1 << index);
+        boardData.putInt(FishBoardStation.KEY_FINS_MASK, mask);
+        boolean allTrimmed = mask == 0;
+        if (allTrimmed) {
+            wearKnife(player, knife, station);
+            if (species.isPufferfish()) {
+                // Trimming pufferfish dorsal & caudal fins yields an extra Fugu Fin for Hire-zake!
+                give(player, new ItemStack(ModItems.FUGU_FIN));
+            }
+            boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.FILLET_S1_UPPER.id());
+        }
+        state.setData(boardData);
+
+        CompoundTag fx = new CompoundTag();
+        fx.putInt(FishBoardStation.PAYLOAD_INDEX, index);
+        fx.putBoolean(FishBoardStation.PAYLOAD_DONE, allTrimmed);
+        fx.putString(FishBoardStation.KEY_SPECIES, species.id());
+        station.effect(FishBoardStation.EFFECT_FIN_TRIMMED, "fish", fx);
+    }
+
+    private void handleFillet(StationContext station, Player player, CompoundTag data) {
+        if (throttle(station)) {
+            return;
+        }
+        StationState state = station.state();
+        CompoundTag boardData = state.data();
+        PrepStage stage = PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE));
+        if (!stage.isFilleting()) {
+            return;
+        }
+        Optional<FishSpecies> optSpecies = FishSpecies.byId(boardData.getString(FishBoardStation.KEY_SPECIES));
+        if (optSpecies.isEmpty()) {
+            return;
+        }
+        KnifeRef knife = findKnife(player);
+        if (knife == null) {
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish", reasonTag("need_knife"));
+            return;
+        }
+
+        float[] dir = StrokeValidator.requiredDirection(stage);
+        StrokeValidator.Result check = StrokeValidator.validate(
+                data.getFloat(FishBoardStation.PAYLOAD_SX),
+                data.getFloat(FishBoardStation.PAYLOAD_SZ),
+                data.getFloat(FishBoardStation.PAYLOAD_EX),
+                data.getFloat(FishBoardStation.PAYLOAD_EZ),
+                dir[0], dir[1]
+        );
+        if (check != StrokeValidator.Result.VALID) {
+            String wrongKey = stage.isUpperFillet() ? "wrong_dir_fillet_dorsal" : "wrong_dir_fillet_ventral";
             station.effect(FishBoardStation.EFFECT_WRONG, "fish",
                     reasonTag(check == StrokeValidator.Result.TOO_SHORT ? "stroke_too_short" : wrongKey));
             return;
@@ -447,18 +520,35 @@ public final class FishBoardLogic implements StationLogic {
         FishSpecies species = optSpecies.get();
         boolean tainted = boardData.getBoolean(FishBoardStation.KEY_TAINTED);
         boolean yanagiba = knife.stack().getItem() instanceof JapaneseKnifeItem j && j.isYanagiba();
-        int count = (stage == PrepStage.FILLET_DORSAL && yanagiba && !tainted) ? 2 : 1;
+        // Two-sided Sanmai-oroshi: 4 clean quarter-loins across both sides (+1 bonus on Side 1 upper with Yanagiba!)
+        int count = (stage == PrepStage.FILLET_S1_UPPER && yanagiba && !tainted) ? 2 : 1;
 
         wearKnife(player, knife, station);
         give(player, new ItemStack(species.filletItem(tainted), count));
 
-        PrepStage next = stage == PrepStage.FILLET_DORSAL ? PrepStage.FILLET_VENTRAL : PrepStage.SEPARATE_HEAD;
+        PrepStage next = switch (stage) {
+            case FILLET_S1_UPPER -> PrepStage.FILLET_S1_LOWER;
+            case FILLET_S1_LOWER -> PrepStage.FILLET_S2_UPPER;
+            case FILLET_S2_UPPER -> PrepStage.FILLET_S2_LOWER;
+            case FILLET_S2_LOWER -> PrepStage.SEPARATE_HEAD;
+            default -> PrepStage.SEPARATE_HEAD;
+        };
         boardData.putString(FishBoardStation.KEY_STAGE, next.id());
         state.setData(boardData);
 
         CompoundTag fx = new CompoundTag();
         fx.putString(FishBoardStation.KEY_STAGE, stage.id());
         station.effect(FishBoardStation.EFFECT_FILLETED, "fish", fx);
+
+        if (stage == PrepStage.FILLET_S1_LOWER) {
+            CompoundTag flipFx = new CompoundTag();
+            flipFx.putInt(FishBoardStation.PAYLOAD_SIDE, 2);
+            station.effect(FishBoardStation.EFFECT_FLIPPED, "fish", flipFx);
+        } else if (stage == PrepStage.FILLET_S2_LOWER) {
+            CompoundTag flipFx = new CompoundTag();
+            flipFx.putInt(FishBoardStation.PAYLOAD_SIDE, 1);
+            station.effect(FishBoardStation.EFFECT_FLIPPED, "fish", flipFx);
+        }
     }
 
     private void handleSeparateHead(StationContext station, Player player, CompoundTag data) {
@@ -515,6 +605,7 @@ public final class FishBoardLogic implements StationLogic {
         empty.putString(FishBoardStation.KEY_SPECIES, "");
         empty.putString(FishBoardStation.KEY_STAGE, PrepStage.EMPTY.id());
         empty.putInt(FishBoardStation.KEY_ORGANS_MASK, 0);
+        empty.putInt(FishBoardStation.KEY_FINS_MASK, 0);
         empty.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
         empty.putBoolean(FishBoardStation.KEY_TAINTED, false);
         empty.putLong(FishBoardStation.KEY_LIVE_START_TICK, 0L);

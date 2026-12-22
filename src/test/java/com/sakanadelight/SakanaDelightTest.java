@@ -31,38 +31,52 @@ class SakanaDelightTest {
     }
 
     @Test
-    void prepStageRoundTripAndFallback() {
+    void prepStageRoundTripAndLegacyMigration() {
         for (PrepStage stage : PrepStage.values()) {
             assertEquals(stage, PrepStage.byId(stage.id()));
         }
+        assertEquals(PrepStage.DESCALE_SIDE_1, PrepStage.byId("descale"));
+        assertEquals(PrepStage.FILLET_S1_UPPER, PrepStage.byId("fillet_dorsal"));
+        assertEquals(PrepStage.FILLET_S1_LOWER, PrepStage.byId("fillet_ventral"));
         assertEquals(PrepStage.EMPTY, PrepStage.byId(""));
         assertEquals(PrepStage.EMPTY, PrepStage.byId(null));
         assertEquals(PrepStage.EMPTY, PrepStage.byId("unknown_stage"));
     }
 
     @Test
-    void directionalStrokeValidationEnforcesJapaneseTechnique() {
+    void directionalStrokeValidationEnforcesTwoSidedJapaneseTechnique() {
         // 1. Open belly: vent (-X) -> gills (+X)
         float[] belly = StrokeValidator.requiredDirection(PrepStage.OPEN_BELLY);
         assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(-3.0F, -1.5F, 2.5F, -1.4F, belly[0], belly[1]));
         assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(2.5F, -1.5F, -3.0F, -1.5F, belly[0], belly[1]));
         assertEquals(StrokeValidator.Result.TOO_SHORT, StrokeValidator.validate(0.0F, 0.0F, 1.0F, 0.0F, belly[0], belly[1]));
 
-        // 2. Descaling: strictly TAIL (-X) -> HEAD (+X) against the grain
-        float[] scales = StrokeValidator.requiredDirection(PrepStage.DESCALE);
-        assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(-3.5F, 0.0F, 2.5F, 0.2F, scales[0], scales[1]));
-        assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(2.5F, 0.0F, -3.5F, 0.0F, scales[0], scales[1]));
-        assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(0.0F, -3.0F, 0.0F, 3.0F, scales[0], scales[1]));
+        // 2. Two-sided descaling: strictly TAIL (-X) -> HEAD (+X) on BOTH Side 1 & Side 2
+        for (PrepStage ds : new PrepStage[] {PrepStage.DESCALE_SIDE_1, PrepStage.DESCALE_SIDE_2}) {
+            float[] scales = StrokeValidator.requiredDirection(ds);
+            assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(-3.5F, 0.0F, 2.5F, 0.2F, scales[0], scales[1]));
+            assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(2.5F, 0.0F, -3.5F, 0.0F, scales[0], scales[1]));
+            assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(0.0F, -3.0F, 0.0F, 3.0F, scales[0], scales[1]));
+        }
 
-        // 3. Sanmai-oroshi dorsal fillet: HEAD (+X) -> TAIL (-X)
-        float[] dorsal = StrokeValidator.requiredDirection(PrepStage.FILLET_DORSAL);
-        assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(2.2F, 1.2F, -3.4F, 1.1F, dorsal[0], dorsal[1]));
-        assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(-3.4F, 1.2F, 2.2F, 1.2F, dorsal[0], dorsal[1]));
+        // 3. Two-sided Sanmai-oroshi upper fillets: HEAD (+X) -> TAIL (-X)
+        for (PrepStage up : new PrepStage[] {PrepStage.FILLET_S1_UPPER, PrepStage.FILLET_S2_UPPER}) {
+            float[] dir = StrokeValidator.requiredDirection(up);
+            assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(2.2F, 1.0F, -3.4F, 0.9F, dir[0], dir[1]));
+            assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(-3.4F, 1.0F, 2.2F, 1.0F, dir[0], dir[1]));
+        }
 
-        // 4. Sanmai-oroshi ventral fillet: TAIL (-X) -> HEAD (+X)
-        float[] ventral = StrokeValidator.requiredDirection(PrepStage.FILLET_VENTRAL);
-        assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(-3.4F, -1.2F, 2.2F, -1.1F, ventral[0], ventral[1]));
-        assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(2.2F, -1.2F, -3.4F, -1.2F, ventral[0], ventral[1]));
+        // 4. Two-sided Sanmai-oroshi lower fillets: TAIL (-X) -> HEAD (+X)
+        for (PrepStage low : new PrepStage[] {PrepStage.FILLET_S1_LOWER, PrepStage.FILLET_S2_LOWER}) {
+            float[] dir = StrokeValidator.requiredDirection(low);
+            assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(-3.4F, -1.0F, 2.2F, -0.9F, dir[0], dir[1]));
+            assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(2.2F, -1.0F, -3.4F, -1.0F, dir[0], dir[1]));
+        }
+
+        // Verify flipped Side 2 guide Z sign flips relative to Side 1 for elongated fish
+        float[] s1Up = StrokeValidator.guideSegment(PrepStage.FILLET_S1_UPPER, FishSpecies.COD);
+        float[] s2Up = StrokeValidator.guideSegment(PrepStage.FILLET_S2_UPPER, FishSpecies.COD);
+        assertTrue(s1Up[1] > 0.0F && s2Up[1] < 0.0F, "Side 2 upper guide should flip to -Z dorsal side");
 
         // 5. Collar separation: across the neck (+Z -> -Z)
         float[] collar = StrokeValidator.requiredDirection(PrepStage.SEPARATE_HEAD);
@@ -71,17 +85,23 @@ class SakanaDelightTest {
     }
 
     @Test
-    void fishSpeciesAnatomyAndOrganMasks() {
+    void fishSpeciesAnatomyFinsAndOrganMasks() {
         assertEquals(5, FishSpecies.COD.organs().size());
         assertEquals(0b11111, FishSpecies.COD.fullOrganMask());
+        assertEquals(2, FishSpecies.COD.fins().size());
+        assertEquals(0b11, FishSpecies.COD.fullFinMask());
         assertTrue(FishSpecies.COD.organs().stream().noneMatch(FishSpecies.OrganDef::toxic));
 
         assertEquals(5, FishSpecies.SALMON.organs().size());
         assertEquals(0b11111, FishSpecies.SALMON.fullOrganMask());
+        assertEquals(2, FishSpecies.SALMON.fins().size());
+        assertEquals(0b11, FishSpecies.SALMON.fullFinMask());
         assertTrue(FishSpecies.SALMON.organs().stream().noneMatch(FishSpecies.OrganDef::toxic));
 
         assertEquals(4, FishSpecies.PUFFERFISH.organs().size());
         assertEquals(0b1111, FishSpecies.PUFFERFISH.fullOrganMask());
+        assertEquals(2, FishSpecies.PUFFERFISH.fins().size());
+        assertEquals(0b11, FishSpecies.PUFFERFISH.fullFinMask());
         assertEquals(2L, FishSpecies.PUFFERFISH.organs().stream().filter(FishSpecies.OrganDef::toxic).count());
         assertEquals(2L, FishSpecies.PUFFERFISH.organs().stream().filter(o -> !o.toxic()).count());
 
@@ -121,6 +141,8 @@ class SakanaDelightTest {
             assertTrue(scene.nodes().stream().anyMatch(n -> "work_zone".equals(n.id())), "Missing work_zone node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "organ_0".equals(n.id())), "Missing organ_0 node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "organ_4".equals(n.id())), "Missing organ_4 node");
+            assertTrue(scene.nodes().stream().anyMatch(n -> "fin_dorsal".equals(n.id())), "Missing fin_dorsal node");
+            assertTrue(scene.nodes().stream().anyMatch(n -> "fin_caudal".equals(n.id())), "Missing fin_caudal node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "fish".equals(n.id())), "Missing fish node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "knife_turn".equals(n.id())), "Missing knife_turn node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "book_open".equals(n.id())), "Missing book_open Cook Book node");
@@ -128,9 +150,9 @@ class SakanaDelightTest {
     }
 
     @Test
-    void all3dFindrekFishHeadAndOrganModelsExistAndParse() throws Exception {
+    void all3dFindrekFishHeadFinOrganAndFeastModelsExistAndParse() throws Exception {
         for (FishSpecies species : FishSpecies.values()) {
-            // Every stage 3D model
+            // Every stage 3D model (including flipped Side 2 descaling & filleting!)
             for (PrepStage stage : PrepStage.values()) {
                 if (stage == PrepStage.EMPTY) {
                     continue;
@@ -138,10 +160,17 @@ class SakanaDelightTest {
                 assertModelValid("assets/" + species.stageModel(stage).getNamespace()
                         + "/models/" + species.stageModel(stage).getPath() + ".json");
             }
-            // Progressive 3D scales / pufferfish spikes
-            for (int rem = 1; rem <= 3; rem++) {
-                assertModelValid("assets/" + species.scaleOverlayModel(rem).getNamespace()
-                        + "/models/" + species.scaleOverlayModel(rem).getPath() + ".json");
+            // Progressive 3D scales / pufferfish spikes for BOTH sides
+            for (PrepStage sideStage : new PrepStage[] {PrepStage.DESCALE_SIDE_1, PrepStage.DESCALE_SIDE_2}) {
+                for (int rem = 1; rem <= 2; rem++) {
+                    assertModelValid("assets/" + species.scaleOverlayModel(sideStage, rem).getNamespace()
+                            + "/models/" + species.scaleOverlayModel(sideStage, rem).getPath() + ".json");
+                }
+            }
+            // Separate cuttable 3D Dorsal & Caudal fin models
+            for (FishSpecies.FinDef fin : species.fins()) {
+                assertModelValid("assets/" + species.finModel(fin).getNamespace()
+                        + "/models/" + species.finModel(fin).getPath() + ".json");
             }
             // Exact Findrek 3D Fish Head & Whole Skeleton block models
             assertModelValid("assets/sakana_delight/models/block/" + species.id() + "_head.json");
@@ -161,6 +190,21 @@ class SakanaDelightTest {
                             el.getAsJsonObject().get("parent").getAsString(),
                             "Organ inventory icon must use 2D generated sprite to prevent slot overflow");
                 }
+            }
+        }
+
+        // All 4 placeable Japanese Feast Dish blocks (5 serving stages each + blockstates + loot tables + recipes!)
+        for (String feast : new String[] {"ara_jiru_pot", "ara_dashi_pot", "tessa_platter_block", "ikura_don_dai"}) {
+            assertNotNull(getClass().getClassLoader().getResourceAsStream(
+                    "assets/sakana_delight/blockstates/" + feast + ".json"), "Missing feast blockstate: " + feast);
+            assertNotNull(getClass().getClassLoader().getResourceAsStream(
+                    "assets/sakana_delight/models/item/" + feast + ".json"), "Missing feast item model: " + feast);
+            assertNotNull(getClass().getClassLoader().getResourceAsStream(
+                    "data/sakana_delight/loot_tables/blocks/" + feast + ".json"), "Missing feast loot table: " + feast);
+            assertNotNull(getClass().getClassLoader().getResourceAsStream(
+                    "data/sakana_delight/recipes/" + feast + ".json"), "Missing feast recipe: " + feast);
+            for (int stage = 0; stage <= 4; stage++) {
+                assertModelValid("assets/sakana_delight/models/block/" + feast + "_stage" + stage + ".json");
             }
         }
     }

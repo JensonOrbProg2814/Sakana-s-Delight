@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "CKC",
+    "WGW"
+  ],
+  "key": {
+    "R": {
+      "item": "sakana_delight:salmon_roe"
+    },
+    "C": {
+      "item": "farmersdelight:cooked_rice"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "sakana_delight:ikura_don_dai"
+  }
+}

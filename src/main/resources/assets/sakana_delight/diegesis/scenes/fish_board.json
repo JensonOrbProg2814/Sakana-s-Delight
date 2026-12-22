@@ -69,35 +69,49 @@
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,
       "hidden": true,
-      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
     },
     {
       "id": "organ_1",
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,
       "hidden": true,
-      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
     },
     {
       "id": "organ_2",
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,
       "hidden": true,
-      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
     },
     {
       "id": "organ_3",
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,
       "hidden": true,
-      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
     },
     {
       "id": "organ_4",
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,
       "hidden": true,
-      "collider": {"from": [-1.55, 0.0, -1.55], "to": [1.55, 1.95, 1.55]}
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
+      "id": "fin_dorsal",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.85, -0.35, -0.85], "to": [1.85, 1.55, 0.85]}
+    },
+    {
+      "id": "fin_caudal",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.75, -0.35, -1.25], "to": [1.75, 2.35, 1.45]}
     },
     {
       "id": "fly_0",

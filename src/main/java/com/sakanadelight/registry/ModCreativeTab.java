@@ -91,6 +91,12 @@ public final class ModCreativeTab {
                             out.accept(ModItems.FUGU_SHIRAKO);
                             out.accept(ModItems.FUGU_FIN);
 
+                            // Placeable Multi-Serving Japanese Feast Dishes (4)
+                            out.accept(ModItems.ARA_JIRU_POT);
+                            out.accept(ModItems.ARA_DASHI_POT);
+                            out.accept(ModItems.TESSA_PLATTER_BLOCK);
+                            out.accept(ModItems.IKURA_DON_DAI);
+
                             // Intermediates & Authentic Japanese Dishes (20)
                             out.accept(ModItems.RAW_FISH_HEART_SKEWER);
                             out.accept(ModItems.TARA_KIMO_PONZU);

@@ -137,125 +137,76 @@
     },
     {
       "from": [
-        1.25,
-        0.9,
-        6.02
+        4.85,
+        0.0,
+        7.46
       ],
       "to": [
-        4.85,
-        0.9,
+        11.15,
+        1.8,
         9.62
       ],
       "faces": {
         "down": {
           "uv": [
-            13,
-            5.5,
-            15,
-            3.5
-          ],
-          "texture": "#0",
-          "rotation": 180
-        },
-        "up": {
-          "uv": [
-            13,
+            0.0,
             3.5,
-            15,
+            3.5,
+            4.7
+          ],
+          "texture": "#overlay"
+        },
+        "west": {
+          "uv": [
+            8,
+            3.5,
+            9,
             5.5
           ],
           "texture": "#0",
-          "rotation": 180
-        }
-      }
-    },
-    {
-      "from": [
-        6.65,
-        0.9,
-        9.62
-      ],
-      "to": [
-        12.05,
-        0.9,
-        10.52
-      ],
-      "faces": {
-        "down": {
+          "rotation": 90
+        },
+        "up": {
           "uv": [
-            13,
-            0.5,
-            16,
-            0
+            4.5,
+            3.5,
+            8.0,
+            4.7
           ],
           "texture": "#overlay",
           "rotation": 180
         },
-        "up": {
-          "uv": [
-            13,
-            0,
-            16,
-            0.5
-          ],
-          "texture": "#overlay",
-          "rotation": 180
-        }
-      }
-    },
-    {
-      "from": [
-        10.25,
-        1.8,
-        6.92
-      ],
-      "to": [
-        12.05,
-        3.6,
-        6.92
-      ],
-      "faces": {
         "south": {
           "uv": [
-            13,
-            2,
-            14,
-            3
+            3.5,
+            0,
+            4.5,
+            3.5
           ],
           "texture": "#overlay",
           "rotation": 270
         },
         "north": {
           "uv": [
-            13,
-            3,
-            14,
-            2
+            0,
+            0,
+            16,
+            16
           ],
-          "texture": "#overlay",
-          "rotation": 270
+          "texture": "#cavity"
         }
-      },
-      "rotation": {
-        "angle": -45,
-        "axis": "x",
-        "origin": [
-          11.15,
-          1.8,
-          6.92
-        ]
       }
     },
     {
       "from": [
-        4.85,
+        5.858,
         0.0,
         6.02
       ],
       "to": [
-        11.15,
-        0.4,
-        9.62
+        10.583,
+        0.36,
+        7.46
       ],
       "faces": {
         "north": {
@@ -317,223 +268,14 @@
     },
     {
       "from": [
-        4.85,
-        0.4,
-        8.67
-      ],
-      "to": [
-        11.15,
-        1.8,
-        9.62
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "south": {
-          "uv": [
-            3.5,
-            0,
-            4.5,
-            3.5
-          ],
-          "texture": "#overlay",
-          "rotation": 270
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "up": {
-          "uv": [
-            4.5,
-            3.5,
-            8,
-            5.5
-          ],
-          "texture": "#overlay",
-          "rotation": 180
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        }
-      },
-      "name": "cavity_dorsal"
-    },
-    {
-      "from": [
-        10.65,
-        0.4,
+        5.858,
+        0.36,
         6.02
       ],
       "to": [
-        11.15,
-        1.8,
-        8.67
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        }
-      },
-      "name": "cavity_front"
-    },
-    {
-      "from": [
-        4.85,
-        0.4,
-        6.02
-      ],
-      "to": [
-        5.35,
-        1.8,
-        8.67
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cavity"
-        }
-      },
-      "name": "cavity_rear"
-    },
-    {
-      "from": [
-        4.85,
-        0.4,
-        6.02
-      ],
-      "to": [
-        11.15,
-        0.72,
-        6.32
+        10.583,
+        0.62,
+        6.24
       ],
       "faces": {
         "north": {
@@ -592,6 +334,251 @@
         }
       },
       "name": "cavity_lip"
+    },
+    {
+      "from": [
+        4.85,
+        0.0,
+        6.02
+      ],
+      "to": [
+        5.858,
+        1.8,
+        7.46
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            4.7,
+            0.56,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "west": {
+          "uv": [
+            8,
+            3.5,
+            9,
+            5.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            7.44,
+            4.7,
+            8.0,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            0,
+            4.5,
+            3.5
+          ],
+          "texture": "#overlay",
+          "rotation": 270
+        },
+        "north": {
+          "uv": [
+            4.5,
+            0,
+            5.5,
+            3.5
+          ],
+          "texture": "#overlay",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "rear_belly_solid"
+    },
+    {
+      "from": [
+        10.583,
+        0.0,
+        6.02
+      ],
+      "to": [
+        11.15,
+        1.8,
+        7.46
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.185,
+            4.7,
+            3.5,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.7,
+            4.815,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            0,
+            4.5,
+            3.5
+          ],
+          "texture": "#overlay",
+          "rotation": 270
+        },
+        "north": {
+          "uv": [
+            4.5,
+            0,
+            5.5,
+            3.5
+          ],
+          "texture": "#overlay",
+          "rotation": 90
+        }
+      },
+      "name": "front_throat_solid"
+    },
+    {
+      "from": [
+        6.65,
+        1.62,
+        9.62
+      ],
+      "to": [
+        12.05,
+        1.62,
+        10.94
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            0.5,
+            16,
+            0
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        1.25,
+        0.9,
+        6.02
+      ],
+      "to": [
+        4.85,
+        0.9,
+        9.62
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            5.5,
+            15,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            13,
+            3.5,
+            15,
+            5.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        10.25,
+        1.8,
+        6.92
+      ],
+      "to": [
+        12.05,
+        3.6,
+        6.92
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13,
+            2,
+            14,
+            3
+          ],
+          "texture": "#overlay",
+          "rotation": 270
+        },
+        "north": {
+          "uv": [
+            13,
+            3,
+            14,
+            2
+          ],
+          "texture": "#overlay",
+          "rotation": 270
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          11.15,
+          1.8,
+          6.92
+        ]
+      }
     }
   ]
 }

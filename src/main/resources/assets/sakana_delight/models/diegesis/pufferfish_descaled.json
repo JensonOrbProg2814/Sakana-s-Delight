@@ -16,16 +16,16 @@
       ],
       "to": [
         11.04,
-        6.84,
+        4.21,
         11.04
       ],
       "faces": {
         "north": {
           "uv": [
             4,
-            4,
+            4.96,
             8,
-            8
+            7.12
           ],
           "texture": "#0"
         },
@@ -63,125 +63,296 @@
             16,
             16
           ],
-          "texture": "#flesh"
+          "texture": "#cavity"
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#flesh"
-        }
-      },
-      "name": "migaki_body"
-    },
-    {
-      "from": [
-        3.44,
-        6.08,
-        5.728
-      ],
-      "to": [
-        4.96,
-        6.08,
-        7.248
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            13,
-            1.5,
-            14,
-            2.5
-          ],
-          "texture": "#0",
-          "rotation": 180
-        },
-        "down": {
-          "uv": [
-            13,
-            2.5,
-            14,
-            1.5
-          ],
-          "texture": "#0",
-          "rotation": 180
-        }
-      },
-      "name": "fin_left"
-    },
-    {
-      "from": [
-        11.04,
-        6.08,
-        5.728
-      ],
-      "to": [
-        12.56,
-        6.08,
-        7.248
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            13,
-            1.5,
-            14,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
+            8,
+            4,
             12,
-            1.5,
-            13,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            15,
-            1.5,
-            16,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            14,
-            1.5,
-            15,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "up": {
-          "uv": [
-            13,
-            0,
-            14,
-            1
-          ],
-          "texture": "#0",
-          "rotation": 180
-        },
-        "down": {
-          "uv": [
-            13,
-            1,
-            14,
             0
           ],
           "texture": "#0",
           "rotation": 180
         }
       },
-      "name": "fin_right"
+      "name": "puf_floor"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        4.96
+      ],
+      "to": [
+        11.04,
+        5.138,
+        6.31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.24,
+            8,
+            4.96
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "puf_front"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        9.69
+      ],
+      "to": [
+        11.04,
+        5.138,
+        11.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "puf_back"
+    },
+    {
+      "from": [
+        4.96,
+        4.21,
+        6.31
+      ],
+      "to": [
+        6.31,
+        5.138,
+        9.69
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "puf_west"
+    },
+    {
+      "from": [
+        9.69,
+        4.21,
+        6.31
+      ],
+      "to": [
+        11.04,
+        5.138,
+        9.69
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#flesh"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cavity"
+        }
+      },
+      "name": "puf_east"
     }
   ]
 }

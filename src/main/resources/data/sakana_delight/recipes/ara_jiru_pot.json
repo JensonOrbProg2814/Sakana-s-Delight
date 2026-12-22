@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " K ",
+    "JDJ",
+    "BBB"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "J": {
+      "item": "sakana_delight:ara_jiru"
+    },
+    "D": {
+      "tag": "sakana_delight:fish_heads"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    }
+  },
+  "result": {
+    "item": "sakana_delight:ara_jiru_pot"
+  }
+}

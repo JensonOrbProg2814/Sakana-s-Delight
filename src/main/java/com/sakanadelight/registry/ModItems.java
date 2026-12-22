@@ -24,6 +24,10 @@ public final class ModItems {
     public static Item COD_SKELETON;
     public static Item SALMON_SKELETON;
     public static Item PUFFERFISH_SKELETON;
+    public static Item ARA_JIRU_POT;
+    public static Item ARA_DASHI_POT;
+    public static Item TESSA_PLATTER_BLOCK;
+    public static Item IKURA_DON_DAI;
 
     // Traditional Japanese Knives
     public static Item DEBA_KNIFE;
@@ -96,6 +100,10 @@ public final class ModItems {
         COD_SKELETON = register("cod_skeleton", new FishHeadBlockItem(ModBlocks.COD_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
         SALMON_SKELETON = register("salmon_skeleton", new FishHeadBlockItem(ModBlocks.SALMON_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
         PUFFERFISH_SKELETON = register("pufferfish_skeleton", new FishHeadBlockItem(ModBlocks.PUFFERFISH_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
+        ARA_JIRU_POT = register("ara_jiru_pot", new FishHeadBlockItem(ModBlocks.ARA_JIRU_POT, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_pot"));
+        ARA_DASHI_POT = register("ara_dashi_pot", new FishHeadBlockItem(ModBlocks.ARA_DASHI_POT, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_pot"));
+        TESSA_PLATTER_BLOCK = register("tessa_platter_block", new FishHeadBlockItem(ModBlocks.TESSA_PLATTER_BLOCK, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_plate"));
+        IKURA_DON_DAI = register("ikura_don_dai", new FishHeadBlockItem(ModBlocks.IKURA_DON_DAI, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_tub"));
 
         // Japanese knives
         DEBA_KNIFE = register("deba_knife", new JapaneseKnifeItem(

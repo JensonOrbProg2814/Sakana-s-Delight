@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "0": "minecraft:entity/fish/cod",
+    "overlay": "minecraft:entity/fish/cod",
+    "cavity": "sakana_delight:block/fish_cavity_inner",
+    "flesh": "sakana_delight:block/cod_flesh",
+    "bone": "sakana_delight:block/fish_bone_block",
+    "cut": "sakana_delight:block/cod_head_cut",
+    "particle": "minecraft:entity/fish/cod"
+  },
+  "elements": [
+    {
+      "from": [
+        5.3,
+        0.0,
+        7.34
+      ],
+      "to": [
+        10.7,
+        0.0,
+        8.66
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            0.5,
+            16,
+            0
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}
