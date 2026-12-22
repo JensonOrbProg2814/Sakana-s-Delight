@@ -1,12 +1,12 @@
 {
   "textures": {
-    "0": "minecraft:entity/fish/salmon",
-    "fins": "minecraft:entity/fish/salmon",
+    "0": "sakana_delight:block/entity_salmon",
+    "fins": "sakana_delight:block/entity_salmon",
     "cavity": "sakana_delight:block/fish_cavity_inner",
     "flesh": "sakana_delight:block/salmon_flesh",
     "bone": "sakana_delight:block/fish_bone_block",
     "cut": "sakana_delight:block/salmon_head_cut",
-    "particle": "minecraft:entity/fish/salmon"
+    "particle": "sakana_delight:block/entity_salmon"
   },
   "elements": [
     {

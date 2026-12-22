@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "0": "minecraft:entity/fish/cod",
-    "overlay": "minecraft:entity/fish/cod",
+    "0": "sakana_delight:block/entity_cod",
+    "overlay": "sakana_delight:block/entity_cod",
     "cut": "sakana_delight:block/cod_head_cut",
-    "particle": "minecraft:entity/fish/cod"
+    "particle": "sakana_delight:block/entity_cod"
   },
   "elements": [
     {

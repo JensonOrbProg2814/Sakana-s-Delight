@@ -1,11 +1,11 @@
 {
   "textures": {
-    "0": "minecraft:entity/fish/pufferfish",
+    "0": "sakana_delight:block/entity_pufferfish",
     "cavity": "sakana_delight:block/fish_cavity_inner",
     "flesh": "sakana_delight:block/fugu_flesh",
     "bone": "sakana_delight:block/fish_bone_block",
     "cut": "sakana_delight:block/pufferfish_head_cut",
-    "particle": "minecraft:entity/fish/pufferfish"
+    "particle": "sakana_delight:block/entity_pufferfish"
   },
   "elements": [
     {
@@ -31,37 +31,37 @@
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            6.28,
+            11.04,
+            9.72
           ],
           "texture": "#flesh"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            6.28,
+            11.04,
+            9.72
           ],
           "texture": "#flesh"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            6.28,
+            11.04,
+            9.72
           ],
           "texture": "#flesh"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            4.96,
+            11.04,
+            11.04
           ],
           "texture": "#cavity"
         },
@@ -101,46 +101,46 @@
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.5,
+            11.04,
+            8.5
           ],
           "texture": "#cavity"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.33,
+            11.04,
+            8.68
           ],
           "texture": "#flesh"
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.32,
+            11.04,
+            8.67
           ],
           "texture": "#cavity"
         }
@@ -161,55 +161,55 @@
       "faces": {
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.5,
+            11.04,
+            8.5
           ],
           "texture": "#cavity"
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.5,
+            11.04,
+            8.5
           ],
           "texture": "#flesh"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.33,
+            11.04,
+            8.68
           ],
           "texture": "#flesh"
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.33,
+            11.04,
+            8.68
           ],
           "texture": "#cavity"
         }
@@ -230,55 +230,55 @@
       "faces": {
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#flesh"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#cavity"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            6.31,
+            8.68,
+            9.69
           ],
           "texture": "#flesh"
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            6.31,
+            8.67,
+            9.69
           ],
           "texture": "#cavity"
         }
@@ -299,55 +299,55 @@
       "faces": {
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#cavity"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#flesh"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            6.31,
+            8.68,
+            9.69
           ],
           "texture": "#flesh"
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            6.31,
+            8.68,
+            9.69
           ],
           "texture": "#cavity"
         }

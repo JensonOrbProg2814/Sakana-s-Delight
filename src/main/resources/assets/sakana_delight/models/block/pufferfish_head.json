@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "0": "minecraft:entity/fish/pufferfish",
+    "0": "sakana_delight:block/entity_pufferfish",
     "cut": "sakana_delight:block/pufferfish_head_cut",
-    "particle": "minecraft:entity/fish/pufferfish"
+    "particle": "sakana_delight:block/entity_pufferfish"
   },
   "elements": [
     {

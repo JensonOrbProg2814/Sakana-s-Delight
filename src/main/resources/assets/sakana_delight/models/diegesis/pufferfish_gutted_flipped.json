@@ -1,11 +1,11 @@
 {
   "textures": {
-    "0": "minecraft:entity/fish/pufferfish",
+    "0": "sakana_delight:block/entity_pufferfish",
     "cavity": "sakana_delight:block/fish_cavity_inner",
     "flesh": "sakana_delight:block/fugu_flesh",
     "bone": "sakana_delight:block/fish_bone_block",
     "cut": "sakana_delight:block/pufferfish_head_cut",
-    "particle": "minecraft:entity/fish/pufferfish"
+    "particle": "sakana_delight:block/entity_pufferfish"
   },
   "elements": [
     {
@@ -58,10 +58,10 @@
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            4.96,
+            11.04,
+            11.04
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -101,28 +101,28 @@
         },
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.5,
+            11.04,
+            8.5
           ],
           "texture": "#cavity"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -137,10 +137,10 @@
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.32,
+            11.04,
+            8.67
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -162,10 +162,10 @@
       "faces": {
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.5,
+            11.04,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -180,19 +180,19 @@
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -207,10 +207,10 @@
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.96,
+            7.33,
+            11.04,
+            8.68
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -232,19 +232,19 @@
       "faces": {
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            7.5,
+            8.67,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -259,10 +259,10 @@
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -277,10 +277,10 @@
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.32,
+            6.31,
+            8.67,
+            9.69
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -302,28 +302,28 @@
       "faces": {
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            7.5,
+            8.68,
+            8.5
           ],
           "texture": "#cavity"
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            6.31,
+            7.5,
+            9.69,
+            8.5
           ],
           "texture": "#cavity"
         },
@@ -347,10 +347,10 @@
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.33,
+            6.31,
+            8.68,
+            9.69
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -474,45 +474,45 @@
       "faces": {
         "south": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "north": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "east": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0",
@@ -520,9 +520,9 @@
         },
         "down": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0",
@@ -545,45 +545,45 @@
       "faces": {
         "south": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "north": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "east": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0",
@@ -591,9 +591,9 @@
         },
         "down": {
           "uv": [
-            12,
-            1,
             14,
+            0,
+            16,
             2
           ],
           "texture": "#0",

@@ -1,12 +1,12 @@
 {
   "textures": {
-    "0": "minecraft:entity/fish/salmon",
-    "fins": "minecraft:entity/fish/salmon",
+    "0": "sakana_delight:block/entity_salmon",
+    "fins": "sakana_delight:block/entity_salmon",
     "cavity": "sakana_delight:block/fish_cavity_inner",
     "flesh": "sakana_delight:block/salmon_flesh",
     "bone": "sakana_delight:block/fish_bone_block",
     "cut": "sakana_delight:block/salmon_head_cut",
-    "particle": "minecraft:entity/fish/salmon"
+    "particle": "sakana_delight:block/entity_salmon"
   },
   "elements": [
     {
@@ -125,10 +125,10 @@
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            5.92,
+            7.22,
+            10.08,
+            8.78
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -188,10 +188,10 @@
         },
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            5.92,
+            7.22,
+            10.08,
+            8.78
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -212,59 +212,59 @@
       "faces": {
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.48,
+            7.5,
+            8.52,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.48,
+            7.5,
+            8.52,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.48,
+            11.12,
+            8.52
           ],
           "texture": "#cavity"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.48,
+            11.12,
+            8.52
           ],
           "texture": "#cavity"
         }
@@ -285,59 +285,59 @@
       "faces": {
         "south": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "north": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.5,
+            7.5,
+            8.5,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.5,
+            7.5,
+            8.5,
+            8.5
           ],
           "texture": "#cavity",
           "rotation": 180
         },
         "down": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity"
         },
         "up": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            4.88,
+            7.5,
+            11.12,
+            8.5
           ],
           "texture": "#cavity"
         }
@@ -407,10 +407,10 @@
         },
         "east": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.48,
+            7.22,
+            8.52,
+            8.78
           ],
           "texture": "#cavity",
           "rotation": 180
@@ -481,10 +481,10 @@
         },
         "west": {
           "uv": [
-            0,
-            0,
-            16,
-            16
+            7.48,
+            7.22,
+            8.52,
+            8.78
           ],
           "texture": "#cavity",
           "rotation": 180

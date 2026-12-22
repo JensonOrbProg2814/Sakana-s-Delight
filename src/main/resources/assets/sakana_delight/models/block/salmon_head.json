@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "0": "minecraft:entity/fish/salmon",
-    "fins": "minecraft:entity/fish/salmon",
+    "0": "sakana_delight:block/entity_salmon",
+    "fins": "sakana_delight:block/entity_salmon",
     "cut": "sakana_delight:block/salmon_head_cut",
-    "particle": "minecraft:entity/fish/salmon"
+    "particle": "sakana_delight:block/entity_salmon"
   },
   "elements": [
     {
