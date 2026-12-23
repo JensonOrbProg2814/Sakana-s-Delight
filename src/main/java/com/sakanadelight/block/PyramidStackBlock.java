@@ -167,25 +167,26 @@ public class PyramidStackBlock extends Block implements SimpleWaterloggedBlock {
             return shape.isEmpty() ? Block.box(4.5, 0.0, 3.8, 11.5, 6.4, 12.4) : shape;
         }
 
-        // RAW_COD: full-size Cod lying on its side (length 13.5px along X, body width 3.6px, pitch 3.8px along Z, thickness 1.8px)
-        double layerH = 1.8;
+        // RAW_COD: full-size head-matched Cod lying on its side (length 24.0px = 1.5 blocks, body width 6.4px,
+        // pitch 6.6px along Z, thickness 3.2px matching Cod Head's exact 3.2x6.4 cross-section!)
+        double layerH = 3.2;
         VoxelShape shape = Shapes.empty();
         for (int lvl = 0; lvl < 4; lvl++) {
             int n = layers[lvl];
             if (n <= 0) {
                 continue;
             }
-            double halfW = ((n - 1) * 3.8 + 3.6) * 0.5;
-            double minAcross = Math.max(0.2, 8.0 - halfW);
-            double maxAcross = Math.min(15.8, 8.0 + halfW);
+            double halfW = ((n - 1) * 6.6 + 6.4) * 0.5;
+            double minAcross = Math.max(0.0, 8.0 - halfW);
+            double maxAcross = Math.min(16.0, 8.0 + halfW);
             double y0 = lvl * layerH;
             double y1 = y0 + layerH;
             VoxelShape box = ew
-                    ? Block.box(minAcross, y0, 1.2, maxAcross, y1, 14.8)
-                    : Block.box(1.2, y0, minAcross, 14.8, y1, maxAcross);
+                    ? Block.box(minAcross, y0, 0.0, maxAcross, y1, 16.0)
+                    : Block.box(0.0, y0, minAcross, 16.0, y1, maxAcross);
             shape = Shapes.or(shape, box);
         }
-        return shape.isEmpty() ? Block.box(1.2, 0.0, 6.0, 14.8, 2.0, 10.2) : shape;
+        return shape.isEmpty() ? Block.box(0.0, 0.0, 4.8, 16.0, 3.2, 11.2) : shape;
     }
 
     @Override
