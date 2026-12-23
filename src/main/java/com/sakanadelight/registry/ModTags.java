@@ -18,6 +18,8 @@ public final class ModTags {
     public static final TagKey<Item> FISH_HEARTS = TagKey.create(Registries.ITEM, SakanaDelight.id("fish_hearts"));
     public static final TagKey<Item> FISH_LIVERS = TagKey.create(Registries.ITEM, SakanaDelight.id("fish_livers"));
     public static final TagKey<Item> FISH_ORGANS = TagKey.create(Registries.ITEM, SakanaDelight.id("fish_organs"));
+    public static final TagKey<Item> COD_MILT_OR_ROE = TagKey.create(Registries.ITEM, SakanaDelight.id("cod_milt_or_roe"));
+    public static final TagKey<Item> COD_TRIPE = TagKey.create(Registries.ITEM, SakanaDelight.id("cod_tripe"));
 
     private ModTags() {
     }

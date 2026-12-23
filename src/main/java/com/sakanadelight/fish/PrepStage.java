@@ -26,7 +26,11 @@ public enum PrepStage {
     /** Flipped onto Side 2, lower half: slice Side 2 ventral fillet (tail -> head). */
     FILLET_S2_LOWER("fillet_s2_lower"),
     /** Exposed finless skeleton with head attached: cleave collar or right-click to keep whole skeleton. */
-    SEPARATE_HEAD("separate_head");
+    SEPARATE_HEAD("separate_head"),
+    /** Whole Cod Head placed on Manaita: slice down the midline to split it in half (no longer placeable). */
+    SPLIT_HEAD("split_head"),
+    /** Halved Cod Head resting cut-side-down: Left-Click both Cod Eyes with knife to scoop them out. */
+    SCOOP_EYES("scoop_eyes");
 
     private final String id;
 
@@ -55,6 +59,10 @@ public enum PrepStage {
 
     public boolean isSide2() {
         return this == DESCALE_SIDE_2 || this == FILLET_S2_UPPER || this == FILLET_S2_LOWER;
+    }
+
+    public boolean isHeadPrep() {
+        return this == SPLIT_HEAD || this == SCOOP_EYES;
     }
 
     public static PrepStage byId(String id) {

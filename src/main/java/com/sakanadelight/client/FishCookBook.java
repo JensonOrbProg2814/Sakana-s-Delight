@@ -132,7 +132,7 @@ public final class FishCookBook implements BookSource {
             prepPageSpecies.put(mainKey, species);
 
             // Individual organ pages so clicking an organ inside ANY Japanese dish jumps straight to how to butcher it!
-            for (FishSpecies.OrganDef organ : species.organs()) {
+            for (FishSpecies.OrganDef organ : species.allOrganDefs()) {
                 ResourceLocation orgKey = SakanaDelight.id("prep/" + species.id() + "/" + organ.id());
                 Component note = Component.translatable(
                         organ.toxic() ? "sakana_delight.book.note.extract_careful" : "sakana_delight.book.note.extract_knife"
@@ -156,6 +156,29 @@ public final class FishCookBook implements BookSource {
             addYieldPage(pages, species, "scales", species.scalesItem(), prepInputs, boardIcon,
                     species.isPufferfish() ? "sakana_delight.book.note.peel_skin" : "sakana_delight.book.note.scrape_scales");
         }
+
+        // Cod Head Splitting -> Cut Cod Head (x2) & Cod Eye (x2) on the Hinoki Manaita!
+        List<Ingredient> headSplitInputs = List.of(Ingredient.of(ModItems.COD_HEAD), knifeIng);
+        ResourceLocation cutHeadKey = SakanaDelight.id("prep/cod_head/cut_cod_head");
+        pages.add(new BookPage(
+                cutHeadKey,
+                new ItemStack(ModItems.CUT_COD_HEAD, 2),
+                headSplitInputs,
+                List.of(new ItemStack(ModItems.COD_EYE, 2), boardIcon),
+                Component.translatable("sakana_delight.book.note.split_head"),
+                TAB_PREP,
+                null
+        ));
+        ResourceLocation codEyeKey = SakanaDelight.id("prep/cod_head/cod_eye");
+        pages.add(new BookPage(
+                codEyeKey,
+                new ItemStack(ModItems.COD_EYE, 2),
+                headSplitInputs,
+                List.of(new ItemStack(ModItems.CUT_COD_HEAD, 2), boardIcon),
+                Component.translatable("sakana_delight.book.note.scoop_eyes"),
+                TAB_PREP,
+                null
+        ));
     }
 
     private void addYieldPage(
@@ -185,6 +208,10 @@ public final class FishCookBook implements BookSource {
         Item fishStew = BuiltInRegistries.ITEM.get(new ResourceLocation("farmersdelight", "fish_stew"));
         Set<Item> kabutoItems = Set.of(
                 ModItems.KABUTOYAKI,
+                ModItems.GRILLED_CUT_COD_HEAD,
+                ModItems.COD_FISH_HEAD_STICK,
+                ModItems.FISH_EYE_SOUP,
+                ModItems.TARA_NABE_POT,
                 ModItems.ARA_JIRU,
                 ModItems.ARA_DASHI,
                 ModItems.ARA_JIRU_POT,
@@ -281,16 +308,26 @@ public final class FishCookBook implements BookSource {
 
     @Override
     public void picked(StationView view, BookPage page, boolean shift) {
-        FishSpecies species = prepPageSpecies.get(page.key());
-        if (species == null) {
-            return;
-        }
         PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
         if (stage != PrepStage.EMPTY) {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
+            return;
+        }
+        if (page.key() instanceof ResourceLocation rl && rl.getPath().startsWith("prep/cod_head/")) {
+            int slot = findItemSlot(player.getInventory(), ModItems.COD_HEAD);
+            if (slot >= 0) {
+                CompoundTag payload = new CompoundTag();
+                payload.putInt(FishBoardStation.PAYLOAD_FROM, slot);
+                payload.putBoolean(FishBoardStation.PAYLOAD_BY_USE, false);
+                view.sendAction(FishBoardStation.ACTION_PLACE, payload);
+            }
+            return;
+        }
+        FishSpecies species = prepPageSpecies.get(page.key());
+        if (species == null) {
             return;
         }
         int slot = findFishSlot(player.getInventory(), species);
@@ -301,6 +338,16 @@ public final class FishCookBook implements BookSource {
         payload.putInt(FishBoardStation.PAYLOAD_FROM, slot);
         payload.putBoolean(FishBoardStation.PAYLOAD_BY_USE, false);
         view.sendAction(FishBoardStation.ACTION_PLACE, payload);
+    }
+
+    private static int findItemSlot(Inventory inv, Item item) {
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack st = inv.getItem(i);
+            if (!st.isEmpty() && st.is(item)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private static int findFishSlot(Inventory inv, FishSpecies species) {
@@ -315,12 +362,20 @@ public final class FishCookBook implements BookSource {
 
     @Override
     public Object current(StationView view) {
+        PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
+        if (stage.isHeadPrep()) {
+            return SakanaDelight.id("prep/cod_head/cut_cod_head");
+        }
         Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
         return sp.map(s -> SakanaDelight.id("prep/" + s.id())).orElse(null);
     }
 
     @Override
     public List<ItemStack> inStation(StationView view) {
+        PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
+        if (stage.isHeadPrep()) {
+            return List.of(new ItemStack(ModItems.COD_HEAD));
+        }
         Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
         return sp.map(s -> List.of(new ItemStack(s.rawItem()))).orElse(List.of());
     }

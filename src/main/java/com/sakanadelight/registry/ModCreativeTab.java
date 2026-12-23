@@ -71,12 +71,18 @@ public final class ModCreativeTab {
                             out.accept(ModItems.SALMON_SCALES);
                             out.accept(ModItems.FUGU_SKIN);
 
-                            // Cod Organs (5)
+                            // Cod Head Cut Parts & Cod Organs
+                            out.accept(ModItems.CUT_COD_HEAD);
+                            out.accept(ModItems.GRILLED_CUT_COD_HEAD);
+                            out.accept(ModItems.COD_EYE);
                             out.accept(ModItems.COD_LIVER);
                             out.accept(ModItems.COD_SHIRAKO);
+                            out.accept(ModItems.COD_TARAKO);
                             out.accept(ModItems.COD_HEART);
                             out.accept(ModItems.COD_STOMACH);
+                            out.accept(ModItems.COD_INTESTINES);
                             out.accept(ModItems.COD_SWIM_BLADDER);
+                            out.accept(ModItems.COD_GALL_BLADDER);
 
                             // Salmon Organs (5)
                             out.accept(ModItems.SALMON_ROE);
@@ -91,14 +97,18 @@ public final class ModCreativeTab {
                             out.accept(ModItems.FUGU_SHIRAKO);
                             out.accept(ModItems.FUGU_FIN);
 
-                            // Placeable Multi-Serving Japanese Feast Dishes (4)
+                            // Placeable Multi-Serving Japanese Feast Dishes (5)
+                            out.accept(ModItems.TARA_NABE_POT);
                             out.accept(ModItems.ARA_JIRU_POT);
                             out.accept(ModItems.ARA_DASHI_POT);
                             out.accept(ModItems.TESSA_PLATTER_BLOCK);
                             out.accept(ModItems.IKURA_DON_DAI);
 
-                            // Intermediates & Authentic Japanese Dishes (20)
+                            // Intermediates & Authentic Japanese Dishes
                             out.accept(ModItems.RAW_FISH_HEART_SKEWER);
+                            out.accept(ModItems.TARA_NABE);
+                            out.accept(ModItems.COD_FISH_HEAD_STICK);
+                            out.accept(ModItems.FISH_EYE_SOUP);
                             out.accept(ModItems.TARA_KIMO_PONZU);
                             out.accept(ModItems.SHIRAKO_PONZU);
                             out.accept(ModItems.GRILLED_SHIRAKO);

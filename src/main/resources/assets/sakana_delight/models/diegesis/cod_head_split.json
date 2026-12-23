@@ -1,0 +1,514 @@
+{
+  "textures": {
+    "0": "sakana_delight:block/entity_cod",
+    "cut": "sakana_delight:block/cod_head_cut",
+    "socket": "sakana_delight:block/cod_eye_socket",
+    "particle": "sakana_delight:block/entity_cod"
+  },
+  "elements": [
+    {
+      "name": "head_half_main_far",
+      "from": [
+        6.0,
+        0.0,
+        8.85
+      ],
+      "to": [
+        10.8,
+        1.55,
+        12.35
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            1.5,
+            7.0,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            1.5,
+            8.0,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            1,
+            4,
+            15,
+            12
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            0.0,
+            8.0,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "head_half_snout_far",
+      "from": [
+        10.8,
+        0.0,
+        9.2
+      ],
+      "to": [
+        12.3,
+        1.48,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            2.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            1.5,
+            2.0
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "head_half_collar_far",
+      "from": [
+        4.1,
+        0.0,
+        8.85
+      ],
+      "to": [
+        6.0,
+        1.52,
+        12.35
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            3.5,
+            3.5,
+            5.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            0.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "eye_socket_far",
+      "from": [
+        9.45,
+        1.54,
+        9.95
+      ],
+      "to": [
+        10.75,
+        1.62,
+        11.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#socket"
+        },
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        }
+      }
+    },
+    {
+      "name": "head_half_main_near",
+      "from": [
+        6.0,
+        0.0,
+        3.65
+      ],
+      "to": [
+        10.8,
+        1.55,
+        7.15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.0,
+            1.5,
+            9.5,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            1.5,
+            8.0,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            15,
+            12
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            0.0,
+            8.0,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "head_half_snout_near",
+      "from": [
+        10.8,
+        0.0,
+        4.0
+      ],
+      "to": [
+        12.3,
+        1.48,
+        6.8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            2.0
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            1.5,
+            2.0
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            0.5,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "head_half_collar_near",
+      "from": [
+        4.1,
+        0.0,
+        3.65
+      ],
+      "to": [
+        6.0,
+        1.52,
+        7.15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.5,
+            3.5,
+            8.0,
+            5.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#cut"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#cut"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            0.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "eye_socket_near",
+      "from": [
+        9.45,
+        1.54,
+        4.75
+      ],
+      "to": [
+        10.75,
+        1.62,
+        6.05
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#socket"
+        },
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#socket"
+        }
+      }
+    }
+  ]
+}

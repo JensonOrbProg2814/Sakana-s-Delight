@@ -1,0 +1,275 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "sakana_delight:block/entity_cod",
+    "overlay": "sakana_delight:block/entity_cod",
+    "cut": "sakana_delight:block/cod_head_cut",
+    "particle": "sakana_delight:block/entity_cod"
+  },
+  "elements": [
+    {
+      "from": [
+        6.4,
+        1.6,
+        4.0
+      ],
+      "to": [
+        9.6,
+        6.4,
+        5.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0.5,
+            0.5,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.5,
+            2,
+            2
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            1.5,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.5,
+            0,
+            2.5,
+            0.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        0.0,
+        5.6
+      ],
+      "to": [
+        9.6,
+        6.4,
+        10.4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.5,
+            1.5,
+            7,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            1.5,
+            9.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            7,
+            1.5,
+            8,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            8,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            9,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        0.0,
+        10.4
+      ],
+      "to": [
+        9.6,
+        6.4,
+        12.32
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            3.5,
+            3.5,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cut"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            3.5,
+            8,
+            5.5
+          ],
+          "texture": "#overlay"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            0,
+            4.5,
+            3.5
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            4.5,
+            0,
+            5.5,
+            3.5
+          ],
+          "texture": "#overlay"
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        1.6,
+        8.8
+      ],
+      "to": [
+        6.4,
+        1.6,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            2,
+            14,
+            3
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            13,
+            3,
+            14,
+            2
+          ],
+          "texture": "#overlay",
+          "rotation": 180
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          6.4,
+          1.6,
+          10.4
+        ]
+      }
+    },
+    {
+      "from": [
+        9.6,
+        1.6,
+        8.8
+      ],
+      "to": [
+        12.8,
+        1.6,
+        12.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            3,
+            14,
+            2
+          ],
+          "texture": "#overlay"
+        },
+        "down": {
+          "uv": [
+            13,
+            2,
+            14,
+            3
+          ],
+          "texture": "#overlay"
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          9.6,
+          1.6,
+          10.4
+        ]
+      }
+    }
+  ]
+}

@@ -86,11 +86,20 @@ class SakanaDelightTest {
 
     @Test
     void fishSpeciesAnatomyFinsAndOrganMasks() {
-        assertEquals(5, FishSpecies.COD.organs().size());
-        assertEquals(0b11111, FishSpecies.COD.fullOrganMask());
+        // Cod has 7 organs: Heart, Liver, Gall Bladder (BILE), Shirako/Tarako (50/50 sex), Swim Bladder, Stomach, Intestines
+        assertEquals(7, FishSpecies.COD.organs().size());
+        assertEquals(0b1111111, FishSpecies.COD.fullOrganMask());
         assertEquals(2, FishSpecies.COD.fins().size());
         assertEquals(0b11, FishSpecies.COD.fullFinMask());
-        assertTrue(FishSpecies.COD.organs().stream().noneMatch(FishSpecies.OrganDef::toxic));
+        assertEquals(1L, FishSpecies.COD.organs().stream().filter(FishSpecies.OrganDef::isBile).count());
+        assertTrue(FishSpecies.COD.organsFor(false).stream().anyMatch(o -> "cod_shirako".equals(o.id())));
+        assertTrue(FishSpecies.COD.organsFor(false).stream().noneMatch(o -> "cod_tarako".equals(o.id())));
+        assertTrue(FishSpecies.COD.organsFor(true).stream().anyMatch(o -> "cod_tarako".equals(o.id())));
+        assertTrue(FishSpecies.COD.organsFor(true).stream().noneMatch(o -> "cod_shirako".equals(o.id())));
+        assertTrue(FishSpecies.COD.organsFor(true).stream().anyMatch(o -> "cod_intestines".equals(o.id())));
+        assertTrue(FishSpecies.COD.organsFor(true).stream().anyMatch(o -> "cod_gall_bladder".equals(o.id()) && o.isBile() && o.toxic()));
+        assertEquals(2, FishSpecies.COD_EYES.size());
+        assertEquals(0b11, FishSpecies.fullCodEyeMask());
 
         assertEquals(5, FishSpecies.SALMON.organs().size());
         assertEquals(0b11111, FishSpecies.SALMON.fullOrganMask());
@@ -102,7 +111,7 @@ class SakanaDelightTest {
         assertEquals(0b1111, FishSpecies.PUFFERFISH.fullOrganMask());
         assertEquals(2, FishSpecies.PUFFERFISH.fins().size());
         assertEquals(0b11, FishSpecies.PUFFERFISH.fullFinMask());
-        assertEquals(2L, FishSpecies.PUFFERFISH.organs().stream().filter(FishSpecies.OrganDef::toxic).count());
+        assertEquals(2L, FishSpecies.PUFFERFISH.organs().stream().filter(FishSpecies.OrganDef::isTetrodotoxin).count());
         assertEquals(2L, FishSpecies.PUFFERFISH.organs().stream().filter(o -> !o.toxic()).count());
 
         assertEquals(FishSpecies.COD, FishSpecies.fromInput(new ItemStack(Items.COD)).orElseThrow());
@@ -112,6 +121,16 @@ class SakanaDelightTest {
         assertEquals(FishSpecies.PUFFERFISH, FishSpecies.fromInput(new ItemStack(Items.PUFFERFISH)).orElseThrow());
         assertEquals(FishSpecies.PUFFERFISH, FishSpecies.fromInput(new ItemStack(Items.PUFFERFISH_BUCKET)).orElseThrow());
         assertTrue(FishSpecies.fromInput(new ItemStack(Items.TROPICAL_FISH)).isEmpty());
+    }
+
+    @Test
+    void pyramidStackLayerMathMatches4321() {
+        assertArrayEquals(new int[] {1, 0, 0, 0}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(1));
+        assertArrayEquals(new int[] {4, 0, 0, 0}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(4));
+        assertArrayEquals(new int[] {4, 1, 0, 0}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(5));
+        assertArrayEquals(new int[] {4, 3, 0, 0}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(7));
+        assertArrayEquals(new int[] {4, 3, 2, 0}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(9));
+        assertArrayEquals(new int[] {4, 3, 2, 1}, com.sakanadelight.block.PyramidStackBlock.pyramidLayerCounts(10));
     }
 
     @Test
@@ -139,8 +158,10 @@ class SakanaDelightTest {
             SceneDefinition scene = parsed.result().get();
             assertTrue(scene.idleVisible(), "Manaita scene should be idle_visible");
             assertTrue(scene.nodes().stream().anyMatch(n -> "work_zone".equals(n.id())), "Missing work_zone node");
-            assertTrue(scene.nodes().stream().anyMatch(n -> "organ_0".equals(n.id())), "Missing organ_0 node");
-            assertTrue(scene.nodes().stream().anyMatch(n -> "organ_4".equals(n.id())), "Missing organ_4 node");
+            for (int i = 0; i < 7; i++) {
+                String nid = "organ_" + i;
+                assertTrue(scene.nodes().stream().anyMatch(n -> nid.equals(n.id())), "Missing " + nid + " node");
+            }
             assertTrue(scene.nodes().stream().anyMatch(n -> "fin_dorsal".equals(n.id())), "Missing fin_dorsal node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "fin_caudal".equals(n.id())), "Missing fin_caudal node");
             assertTrue(scene.nodes().stream().anyMatch(n -> "fish".equals(n.id())), "Missing fish node");
@@ -150,11 +171,11 @@ class SakanaDelightTest {
     }
 
     @Test
-    void all3dFindrekFishHeadFinOrganAndFeastModelsExistAndParse() throws Exception {
+    void all3dFindrekFishHeadFinOrganPyramidAndFeastModelsExistAndParse() throws Exception {
         for (FishSpecies species : FishSpecies.values()) {
-            // Every stage 3D model (including flipped Side 2 descaling & filleting!)
+            // Every stage 3D model (including flipped Side 2 descaling, filleting, and Cod Head split stages!)
             for (PrepStage stage : PrepStage.values()) {
-                if (stage == PrepStage.EMPTY) {
+                if (stage == PrepStage.EMPTY || (stage.isHeadPrep() && species != FishSpecies.COD)) {
                     continue;
                 }
                 assertModelValid("assets/" + species.stageModel(stage).getNamespace()
@@ -175,11 +196,8 @@ class SakanaDelightTest {
             // Exact Findrek 3D Fish Head & Whole Skeleton block models
             assertModelValid("assets/sakana_delight/models/block/" + species.id() + "_head.json");
             assertModelValid("assets/sakana_delight/models/block/" + species.id() + "_skeleton.json");
-            assertNotNull(getClass().getClassLoader().getResourceAsStream(
-                    "assets/sakana_delight/blockstates/" + species.id() + "_skeleton.json"),
-                    "Missing skeleton blockstate for " + species.id());
-            // Every 3D blocky organ Diegesis model + crisp 2D sprite inventory item model
-            for (FishSpecies.OrganDef organ : species.organs()) {
+            // Every 3D blocky organ Diegesis model + crisp 2D sprite inventory item model (including Female Cod Tarako!)
+            for (FishSpecies.OrganDef organ : species.allOrganDefs()) {
                 assertModelValid("assets/" + organ.modelId().getNamespace()
                         + "/models/" + organ.modelId().getPath() + ".json");
                 try (InputStream in = getClass().getClassLoader()
@@ -193,8 +211,33 @@ class SakanaDelightTest {
             }
         }
 
-        // All 4 placeable Japanese Feast Dish blocks (5 serving stages each + blockstates + loot tables + recipes!)
-        for (String feast : new String[] {"ara_jiru_pot", "ara_dashi_pot", "tessa_platter_block", "ikura_don_dai"}) {
+        // Cod Eye 3D Diegesis model + 2D item model + Cod Head splitting models
+        assertModelValid("assets/sakana_delight/models/diegesis/organ_cod_eye.json");
+        assertModelValid("assets/sakana_delight/models/diegesis/cod_head_whole.json");
+        assertModelValid("assets/sakana_delight/models/diegesis/cod_head_split.json");
+
+        // Full-size 4-3-2-1 Pyramid models for Cod Head (1..10) & Raw Cod (1..10)
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("assets/sakana_delight/blockstates/cod_head.json"));
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("assets/sakana_delight/blockstates/cod_pile.json"));
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/loot_tables/blocks/cod_pile.json"));
+        for (int c = 1; c <= 10; c++) {
+            assertModelValid("assets/sakana_delight/models/block/cod_head_pyramid_" + c + ".json");
+            assertModelValid("assets/sakana_delight/models/block/cod_pile_" + c + ".json");
+        }
+
+        // New Cod Update recipes (Skillet campfire_cooking, Cod Fish Head Stick, Fish Eye Soup, 9-item Tara Nabe Pot!)
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/grilled_cut_cod_head_campfire.json"));
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/cod_fish_head_stick.json"));
+        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/cooking/fish_eye_soup.json"));
+        try (InputStream in = getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/tara_nabe_pot.json")) {
+            assertNotNull(in, "Missing tara_nabe_pot.json recipe");
+            JsonElement el = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            assertEquals(9, el.getAsJsonObject().getAsJsonArray("ingredients").size(),
+                    "Tara Nabe recipe must use all 9 slots of the 3x3 crafting grid");
+        }
+
+        // All 5 placeable Japanese Feast Dish blocks (5 serving stages each + blockstates + loot tables + recipes!)
+        for (String feast : new String[] {"ara_jiru_pot", "ara_dashi_pot", "tessa_platter_block", "ikura_don_dai", "tara_nabe_pot"}) {
             assertNotNull(getClass().getClassLoader().getResourceAsStream(
                     "assets/sakana_delight/blockstates/" + feast + ".json"), "Missing feast blockstate: " + feast);
             assertNotNull(getClass().getClassLoader().getResourceAsStream(

@@ -45,11 +45,13 @@ public class JapaneseFeastBlock extends Block {
     public static final IntegerProperty SERVINGS = IntegerProperty.create("servings", 0, MAX_SERVINGS);
 
     private static final ResourceLocation FD_NOURISHMENT_ID = new ResourceLocation("farmersdelight", "nourishment");
+    private static final ResourceLocation FD_COMFORT_ID = new ResourceLocation("farmersdelight", "comfort");
 
     private final Supplier<Item> servingItem;
     private final VoxelShape fullShape;
     private final VoxelShape emptyShape;
     private final int nourishmentTicks;
+    private final int comfortTicks;
     private final boolean liquidSoup;
 
     public JapaneseFeastBlock(
@@ -60,11 +62,24 @@ public class JapaneseFeastBlock extends Block {
             int nourishmentTicks,
             boolean liquidSoup
     ) {
+        this(properties, servingItem, fullShape, emptyShape, nourishmentTicks, 0, liquidSoup);
+    }
+
+    public JapaneseFeastBlock(
+            Properties properties,
+            Supplier<Item> servingItem,
+            VoxelShape fullShape,
+            VoxelShape emptyShape,
+            int nourishmentTicks,
+            int comfortTicks,
+            boolean liquidSoup
+    ) {
         super(properties);
         this.servingItem = servingItem;
         this.fullShape = fullShape;
         this.emptyShape = emptyShape;
         this.nourishmentTicks = nourishmentTicks;
+        this.comfortTicks = comfortTicks;
         this.liquidSoup = liquidSoup;
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
@@ -129,6 +144,12 @@ public class JapaneseFeastBlock extends Block {
                     MobEffect nourishment = BuiltInRegistries.MOB_EFFECT.get(FD_NOURISHMENT_ID);
                     if (nourishment != null) {
                         player.addEffect(new MobEffectInstance(nourishment, nourishmentTicks, 0));
+                    }
+                }
+                if (comfortTicks > 0) {
+                    MobEffect comfort = BuiltInRegistries.MOB_EFFECT.get(FD_COMFORT_ID);
+                    if (comfort != null) {
+                        player.addEffect(new MobEffectInstance(comfort, comfortTicks, 0));
                     }
                 }
                 level.setBlock(pos, state.setValue(SERVINGS, servings - 1), Block.UPDATE_ALL);

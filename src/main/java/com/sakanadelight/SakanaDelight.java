@@ -1,6 +1,7 @@
 package com.sakanadelight;
 
 import com.sakanadelight.fish.FishBucketHandler;
+import com.sakanadelight.fish.RawCodPlacementHandler;
 import com.sakanadelight.registry.ModBlockEntities;
 import com.sakanadelight.registry.ModBlocks;
 import com.sakanadelight.registry.ModCreativeTab;
@@ -27,6 +28,7 @@ public final class SakanaDelight implements ModInitializer {
         ModCreativeTab.register();
         FishBoardStation.register();
         FishBucketHandler.register();
+        RawCodPlacementHandler.register();
         LOGGER.info("Sakana Delight initialized — Manaita fish preparation ready.");
     }
 }

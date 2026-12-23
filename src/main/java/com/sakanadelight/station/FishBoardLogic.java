@@ -66,6 +66,8 @@ public final class FishBoardLogic implements StationLogic {
             case FishBoardStation.ACTION_TRIM_FIN -> handleTrimFin(station, player, data);
             case FishBoardStation.ACTION_FILLET -> handleFillet(station, player, data);
             case FishBoardStation.ACTION_SEPARATE_HEAD -> handleSeparateHead(station, player, data);
+            case FishBoardStation.ACTION_SPLIT_HEAD -> handleSplitHead(station, player, data);
+            case FishBoardStation.ACTION_SCOOP_EYE -> handleScoopEye(station, player, data);
             default -> {
             }
         }
@@ -95,6 +97,35 @@ public final class FishBoardLogic implements StationLogic {
         }
 
         ItemStack source = fromSlot >= 0 ? player.getInventory().getItem(fromSlot) : player.inventoryMenu.getCarried();
+
+        // Placing a whole Cod Head onto the Manaita lets the cook split it in half and scoop out the Cod Eyes!
+        if (FishSpecies.isCodHead(source)) {
+            if (!player.getAbilities().instabuild) {
+                source.shrink(1);
+                if (fromSlot >= 0) {
+                    player.getInventory().setItem(fromSlot, source.isEmpty() ? ItemStack.EMPTY : source);
+                } else {
+                    player.inventoryMenu.setCarried(source.isEmpty() ? ItemStack.EMPTY : source);
+                }
+            }
+            boardData.putString(FishBoardStation.KEY_SPECIES, FishSpecies.COD.id());
+            boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.SPLIT_HEAD.id());
+            boardData.putInt(FishBoardStation.KEY_ORGANS_MASK, 0);
+            boardData.putInt(FishBoardStation.KEY_FINS_MASK, 0);
+            boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
+            boardData.putBoolean(FishBoardStation.KEY_TAINTED, false);
+            boardData.putBoolean(FishBoardStation.KEY_FEMALE, false);
+            boardData.putLong(FishBoardStation.KEY_LIVE_START_TICK, 0L);
+            boardData.putInt(FishBoardStation.KEY_LIVE_DODGE, 0);
+            state.setData(boardData);
+
+            CompoundTag fx = new CompoundTag();
+            fx.putBoolean(FishBoardStation.PAYLOAD_WATER, false);
+            fx.putString(FishBoardStation.KEY_SPECIES, FishSpecies.COD.id());
+            station.effect(FishBoardStation.EFFECT_PLACED, "fish", fx);
+            return;
+        }
+
         Optional<FishSpecies> optSpecies = FishSpecies.fromInput(source);
         if (optSpecies.isEmpty()) {
             if (!byUse) {
@@ -107,6 +138,8 @@ public final class FishBoardLogic implements StationLogic {
         // Bucket fish are ALIVE -> require dancing Ikejime challenge (5x grants Full-Day Haste II!).
         // Raw fish items are already slain -> skip Ikejime and go straight into gutting!
         boolean fromBucket = FishSpecies.isBucket(source);
+        // 50/50 roll for Male (Shirako) vs Female (Tarako) Cod!
+        boolean female = species == FishSpecies.COD && station.level().getRandom().nextBoolean();
 
         if (!player.getAbilities().instabuild) {
             source.shrink(1);
@@ -126,6 +159,7 @@ public final class FishBoardLogic implements StationLogic {
         boardData.putInt(FishBoardStation.KEY_FINS_MASK, 0);
         boardData.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
         boardData.putBoolean(FishBoardStation.KEY_TAINTED, false);
+        boardData.putBoolean(FishBoardStation.KEY_FEMALE, female);
         boardData.putLong(FishBoardStation.KEY_LIVE_START_TICK, station.level().getGameTime());
         boardData.putInt(FishBoardStation.KEY_LIVE_DODGE, 0);
         state.setData(boardData);
@@ -145,6 +179,13 @@ public final class FishBoardLogic implements StationLogic {
             return;
         }
         FishSpecies species = optSpecies.get();
+        // Intact Cod Head placed for splitting can be picked back up cleanly before cutting.
+        if (stage == PrepStage.SPLIT_HEAD) {
+            give(player, new ItemStack(ModItems.COD_HEAD));
+            clearBoard(state);
+            station.effect(FishBoardStation.EFFECT_TAKEN, "fish", new CompoundTag());
+            return;
+        }
         // After filleting, players can right-click to keep the entire Whole Fish Skeleton (Head + Bones) intact!
         if (stage == PrepStage.SEPARATE_HEAD) {
             give(player, new ItemStack(species.skeletonItem()));
@@ -304,8 +345,10 @@ public final class FishBoardLogic implements StationLogic {
             return;
         }
         FishSpecies species = optSpecies.get();
+        boolean female = boardData.getBoolean(FishBoardStation.KEY_FEMALE);
+        var organs = species.organsFor(female);
         int index = data.getInt(FishBoardStation.PAYLOAD_INDEX);
-        if (index < 0 || index >= species.organs().size()) {
+        if (index < 0 || index >= organs.size()) {
             return;
         }
         int mask = boardData.getInt(FishBoardStation.KEY_ORGANS_MASK);
@@ -313,18 +356,25 @@ public final class FishBoardLogic implements StationLogic {
             return;
         }
         boolean careful = data.getBoolean(FishBoardStation.PAYLOAD_CAREFUL);
-        FishSpecies.OrganDef organ = species.organs().get(index);
+        FishSpecies.OrganDef organ = organs.get(index);
 
         if (organ.toxic()) {
             mask &= ~(1 << index);
             boardData.putInt(FishBoardStation.KEY_ORGANS_MASK, mask);
             if (careful) {
-                // Careful right-click extraction lifts toxic fugu organ intact!
+                // Careful right-click extraction lifts delicate/toxic organ intact!
                 give(player, new ItemStack(organ.item()));
                 CompoundTag fx = new CompoundTag();
                 fx.putInt(FishBoardStation.PAYLOAD_INDEX, index);
                 fx.putBoolean(FishBoardStation.PAYLOAD_CAREFUL, true);
                 station.effect(FishBoardStation.EFFECT_ORGAN_EXTRACTED, "fish", fx);
+            } else if (organ.isBile()) {
+                // Popping the Cod Gall Bladder splashes caustic bitter bile and hurts the cutter!
+                player.hurt(station.level().damageSources().generic(), 4.0F);
+                player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+                CompoundTag fx = new CompoundTag();
+                fx.putInt(FishBoardStation.PAYLOAD_INDEX, index);
+                station.effect(FishBoardStation.EFFECT_BILE_RUPTURE, "fish", fx);
             } else {
                 // Slashing a toxic pufferfish organ ruptures tetrodotoxin!
                 boardData.putBoolean(FishBoardStation.KEY_TAINTED, true);
@@ -600,6 +650,88 @@ public final class FishBoardLogic implements StationLogic {
         station.effect(FishBoardStation.EFFECT_HEAD_SEPARATED, "fish", fx);
     }
 
+    private void handleSplitHead(StationContext station, Player player, CompoundTag data) {
+        if (throttle(station)) {
+            return;
+        }
+        StationState state = station.state();
+        CompoundTag boardData = state.data();
+        if (PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE)) != PrepStage.SPLIT_HEAD) {
+            return;
+        }
+        KnifeRef knife = findKnife(player);
+        if (knife == null) {
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish", reasonTag("need_knife"));
+            return;
+        }
+
+        float[] dir = StrokeValidator.requiredDirection(PrepStage.SPLIT_HEAD);
+        StrokeValidator.Result fwd = StrokeValidator.validate(
+                data.getFloat(FishBoardStation.PAYLOAD_SX), data.getFloat(FishBoardStation.PAYLOAD_SZ),
+                data.getFloat(FishBoardStation.PAYLOAD_EX), data.getFloat(FishBoardStation.PAYLOAD_EZ),
+                dir[0], dir[1], 2.0F, 0.55F
+        );
+        StrokeValidator.Result rev = StrokeValidator.validate(
+                data.getFloat(FishBoardStation.PAYLOAD_SX), data.getFloat(FishBoardStation.PAYLOAD_SZ),
+                data.getFloat(FishBoardStation.PAYLOAD_EX), data.getFloat(FishBoardStation.PAYLOAD_EZ),
+                -dir[0], -dir[1], 2.0F, 0.55F
+        );
+        if (fwd != StrokeValidator.Result.VALID && rev != StrokeValidator.Result.VALID) {
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish",
+                    reasonTag(fwd == StrokeValidator.Result.TOO_SHORT ? "stroke_too_short" : "wrong_dir_split_head"));
+            return;
+        }
+
+        wearKnife(player, knife, station);
+        boardData.putString(FishBoardStation.KEY_STAGE, PrepStage.SCOOP_EYES.id());
+        boardData.putInt(FishBoardStation.KEY_ORGANS_MASK, FishSpecies.fullCodEyeMask());
+        state.setData(boardData);
+        station.effect(FishBoardStation.EFFECT_HEAD_SPLIT, "fish", new CompoundTag());
+    }
+
+    private void handleScoopEye(StationContext station, Player player, CompoundTag data) {
+        if (throttle(station)) {
+            return;
+        }
+        StationState state = station.state();
+        CompoundTag boardData = state.data();
+        if (PrepStage.byId(boardData.getString(FishBoardStation.KEY_STAGE)) != PrepStage.SCOOP_EYES) {
+            return;
+        }
+        KnifeRef knife = findKnife(player);
+        if (knife == null) {
+            station.effect(FishBoardStation.EFFECT_WRONG, "fish", reasonTag("need_knife"));
+            return;
+        }
+        int index = data.getInt(FishBoardStation.PAYLOAD_INDEX);
+        if (index < 0 || index >= FishSpecies.COD_EYES.size()) {
+            return;
+        }
+        int mask = boardData.getInt(FishBoardStation.KEY_ORGANS_MASK);
+        if ((mask & (1 << index)) == 0) {
+            return;
+        }
+
+        wearKnife(player, knife, station);
+        mask &= ~(1 << index);
+        give(player, new ItemStack(ModItems.COD_EYE));
+
+        boolean allScooped = mask == 0;
+        if (allScooped) {
+            // Head has been split into 2 non-placeable Cut Cod Head halves!
+            give(player, new ItemStack(ModItems.CUT_COD_HEAD, 2));
+            clearBoard(state);
+        } else {
+            boardData.putInt(FishBoardStation.KEY_ORGANS_MASK, mask);
+            state.setData(boardData);
+        }
+
+        CompoundTag fx = new CompoundTag();
+        fx.putInt(FishBoardStation.PAYLOAD_INDEX, index);
+        fx.putBoolean(FishBoardStation.PAYLOAD_DONE, allScooped);
+        station.effect(FishBoardStation.EFFECT_EYE_SCOOPED, "fish", fx);
+    }
+
     private static void clearBoard(StationState state) {
         CompoundTag empty = new CompoundTag();
         empty.putString(FishBoardStation.KEY_SPECIES, "");
@@ -608,6 +740,7 @@ public final class FishBoardLogic implements StationLogic {
         empty.putInt(FishBoardStation.KEY_FINS_MASK, 0);
         empty.putInt(FishBoardStation.KEY_SCALE_PROGRESS, 0);
         empty.putBoolean(FishBoardStation.KEY_TAINTED, false);
+        empty.putBoolean(FishBoardStation.KEY_FEMALE, false);
         empty.putLong(FishBoardStation.KEY_LIVE_START_TICK, 0L);
         empty.putInt(FishBoardStation.KEY_LIVE_DODGE, 0);
         state.setData(empty);

@@ -30,11 +30,13 @@ public enum FishSpecies {
             4.35F, 0.0F, 3.15F,
             0xFFB8C7CC,
             List.of(
-                    new OrganDef("cod_heart", () -> ModItems.COD_HEART, 1.95F, 0.38F, -1.06F, 0.34F, false, "dish.sakana_delight.hint.sakana_hatsu_kushi"),
-                    new OrganDef("cod_liver", () -> ModItems.COD_LIVER, 1.12F, 0.38F, -1.00F, 0.35F, false, "dish.sakana_delight.hint.tara_kimo_ponzu"),
-                    new OrganDef("cod_shirako", () -> ModItems.COD_SHIRAKO, 0.22F, 0.38F, -1.24F, 0.35F, false, "dish.sakana_delight.hint.shirako_ponzu"),
-                    new OrganDef("cod_swim_bladder", () -> ModItems.COD_SWIM_BLADDER, -0.62F, 0.38F, -0.96F, 0.34F, false, "dish.sakana_delight.hint.ukibukuro_nimono"),
-                    new OrganDef("cod_stomach", () -> ModItems.COD_STOMACH, -1.48F, 0.38F, -1.20F, 0.35F, false, "dish.sakana_delight.hint.chanja")
+                    new OrganDef("cod_heart", () -> ModItems.COD_HEART, 2.10F, 0.38F, -0.96F, 0.28F, OrganHazard.NONE, "dish.sakana_delight.hint.sakana_hatsu_kushi"),
+                    new OrganDef("cod_liver", () -> ModItems.COD_LIVER, 1.38F, 0.38F, -1.36F, 0.29F, OrganHazard.NONE, "dish.sakana_delight.hint.tara_kimo_ponzu"),
+                    new OrganDef("cod_gall_bladder", () -> ModItems.COD_GALL_BLADDER, 0.72F, 0.42F, -0.90F, 0.26F, OrganHazard.BILE, "dish.sakana_delight.hint.cod_gall_bladder"),
+                    new OrganDef("cod_shirako", () -> ModItems.COD_SHIRAKO, 0.05F, 0.38F, -1.38F, 0.30F, OrganHazard.NONE, "dish.sakana_delight.hint.shirako_ponzu"),
+                    new OrganDef("cod_swim_bladder", () -> ModItems.COD_SWIM_BLADDER, -0.62F, 0.38F, -0.92F, 0.28F, OrganHazard.NONE, "dish.sakana_delight.hint.ukibukuro_nimono"),
+                    new OrganDef("cod_stomach", () -> ModItems.COD_STOMACH, -1.24F, 0.38F, -1.36F, 0.28F, OrganHazard.NONE, "dish.sakana_delight.hint.chanja"),
+                    new OrganDef("cod_intestines", () -> ModItems.COD_INTESTINES, -1.78F, 0.38F, -0.96F, 0.28F, OrganHazard.NONE, "dish.sakana_delight.hint.cod_intestines")
             ),
             List.of(
                     new FinDef("dorsal", "fin_dorsal", 1.35F, 1.62F, 2.28F, "tooltip.sakana_delight.fin.dorsal"),
@@ -54,11 +56,11 @@ public enum FishSpecies {
             5.45F, 0.0F, 4.94F,
             0xFFD98B7C,
             List.of(
-                    new OrganDef("salmon_heart", () -> ModItems.SALMON_HEART, 3.35F, 0.38F, -0.72F, 0.29F, false, "dish.sakana_delight.hint.sakana_hatsu_kushi"),
-                    new OrganDef("salmon_liver", () -> ModItems.SALMON_LIVER, 2.15F, 0.38F, -0.68F, 0.30F, false, "dish.sakana_delight.hint.sake_kimo_shigureni"),
-                    new OrganDef("salmon_roe", () -> ModItems.SALMON_ROE, 0.90F, 0.38F, -0.78F, 0.31F, false, "dish.sakana_delight.hint.ikura_don"),
-                    new OrganDef("salmon_kidney", () -> ModItems.SALMON_KIDNEY, -0.30F, 0.38F, -0.64F, 0.30F, false, "dish.sakana_delight.hint.mefun"),
-                    new OrganDef("salmon_stomach", () -> ModItems.SALMON_STOMACH, -1.35F, 0.38F, -0.76F, 0.30F, false, "dish.sakana_delight.hint.sake_motsu_nikomi")
+                    new OrganDef("salmon_heart", () -> ModItems.SALMON_HEART, 3.35F, 0.38F, -0.72F, 0.29F, OrganHazard.NONE, "dish.sakana_delight.hint.sakana_hatsu_kushi"),
+                    new OrganDef("salmon_liver", () -> ModItems.SALMON_LIVER, 2.15F, 0.38F, -0.68F, 0.30F, OrganHazard.NONE, "dish.sakana_delight.hint.sake_kimo_shigureni"),
+                    new OrganDef("salmon_roe", () -> ModItems.SALMON_ROE, 0.90F, 0.38F, -0.78F, 0.31F, OrganHazard.NONE, "dish.sakana_delight.hint.ikura_don"),
+                    new OrganDef("salmon_kidney", () -> ModItems.SALMON_KIDNEY, -0.30F, 0.38F, -0.64F, 0.30F, OrganHazard.NONE, "dish.sakana_delight.hint.mefun"),
+                    new OrganDef("salmon_stomach", () -> ModItems.SALMON_STOMACH, -1.35F, 0.38F, -0.76F, 0.30F, OrganHazard.NONE, "dish.sakana_delight.hint.sake_motsu_nikomi")
             ),
             List.of(
                     new FinDef("dorsal", "fin_dorsal", 0.52F, 1.38F, 1.978F, "tooltip.sakana_delight.fin.dorsal"),
@@ -78,16 +80,36 @@ public enum FishSpecies {
             0.0F, -1.2F, 1.50F,
             0xFFE6C85C,
             List.of(
-                    new OrganDef("fugu_poison_sac", () -> ModItems.FUGU_POISON_SAC, -0.76F, 4.23F, -0.76F, 0.50F, true, "dish.sakana_delight.hint.fugu_poison_sac"),
-                    new OrganDef("fugu_liver", () -> ModItems.FUGU_LIVER, 0.76F, 4.23F, -0.76F, 0.50F, true, "dish.sakana_delight.hint.fugu_liver"),
-                    new OrganDef("fugu_shirako", () -> ModItems.FUGU_SHIRAKO, -0.76F, 4.23F, 0.76F, 0.50F, false, "dish.sakana_delight.hint.yaki_shirako"),
-                    new OrganDef("fugu_fin", () -> ModItems.FUGU_FIN, 0.76F, 4.23F, 0.76F, 0.50F, false, "dish.sakana_delight.hint.hire_zake")
+                    new OrganDef("fugu_poison_sac", () -> ModItems.FUGU_POISON_SAC, -0.76F, 4.23F, -0.76F, 0.50F, OrganHazard.TETRODOTOXIN, "dish.sakana_delight.hint.fugu_poison_sac"),
+                    new OrganDef("fugu_liver", () -> ModItems.FUGU_LIVER, 0.76F, 4.23F, -0.76F, 0.50F, OrganHazard.TETRODOTOXIN, "dish.sakana_delight.hint.fugu_liver"),
+                    new OrganDef("fugu_shirako", () -> ModItems.FUGU_SHIRAKO, -0.76F, 4.23F, 0.76F, 0.50F, OrganHazard.NONE, "dish.sakana_delight.hint.yaki_shirako"),
+                    new OrganDef("fugu_fin", () -> ModItems.FUGU_FIN, 0.76F, 4.23F, 0.76F, 0.50F, OrganHazard.NONE, "dish.sakana_delight.hint.hire_zake")
             ),
             List.of(
                     new FinDef("dorsal", "fin_dorsal", 0.0F, 5.038F, 2.365F, "tooltip.sakana_delight.fin.dorsal"),
                     new FinDef("caudal", "fin_caudal", 0.0F, 3.11F, 4.24F, "tooltip.sakana_delight.fin.caudal")
             )
     );
+
+    /** Female Cod roe (Tarako) replacing Male Cod milt (Shirako) at slot 3 on a 50/50 roll. */
+    public static final OrganDef COD_TARAKO_DEF = new OrganDef(
+            "cod_tarako", () -> ModItems.COD_TARAKO, 0.05F, 0.38F, -1.38F, 0.30F,
+            OrganHazard.NONE, "dish.sakana_delight.hint.cod_tarako"
+    );
+
+    /** Clickable 3D Cod Eyes nestled in the two halves of a split Cod Head during SCOOP_EYES. */
+    public static final List<OrganDef> COD_EYES = List.of(
+            new OrganDef("cod_eye", () -> ModItems.COD_EYE, 2.10F, 1.55F, 2.60F, 0.54F, OrganHazard.NONE, "dish.sakana_delight.hint.fish_eye_soup"),
+            new OrganDef("cod_eye", () -> ModItems.COD_EYE, 2.10F, 1.55F, -2.60F, 0.54F, OrganHazard.NONE, "dish.sakana_delight.hint.fish_eye_soup")
+    );
+
+    public enum OrganHazard {
+        NONE,
+        /** Toxic pufferfish sac/liver: must Right-Click carefully; slashing ruptures tetrodotoxin & taints fugu! */
+        TETRODOTOXIN,
+        /** Delicate Cod Gall Bladder: must Right-Click carefully; popping splashes bitter bile and damages the cutter! */
+        BILE
+    }
 
     public record OrganDef(
             String id,
@@ -100,12 +122,24 @@ public enum FishSpecies {
             float offsetZ,
             /** 3D blocky model scale inside the tight open fish belly cavity. */
             float scale,
-            /** Toxic fugu organ: must be carefully lifted with right-click; knife slash ruptures toxin! */
-            boolean toxic,
+            /** Hazard handling mode: NONE (left-click knife), TETRODOTOXIN or BILE (must right-click carefully!). */
+            OrganHazard hazard,
             String dishHintKey
     ) {
         public Item item() {
             return itemSupplier.get();
+        }
+
+        public boolean toxic() {
+            return hazard != OrganHazard.NONE;
+        }
+
+        public boolean isBile() {
+            return hazard == OrganHazard.BILE;
+        }
+
+        public boolean isTetrodotoxin() {
+            return hazard == OrganHazard.TETRODOTOXIN;
         }
 
         public ResourceLocation modelId() {
@@ -228,12 +262,41 @@ public enum FishSpecies {
         return organs;
     }
 
+    /** Returns the species' organ list, swapping Male Cod Shirako for Female Cod Tarako (50/50 sex roll). */
+    public List<OrganDef> organsFor(boolean female) {
+        if (this == COD && female) {
+            List<OrganDef> list = new java.util.ArrayList<>(organs);
+            for (int i = 0; i < list.size(); i++) {
+                if ("cod_shirako".equals(list.get(i).id())) {
+                    list.set(i, COD_TARAKO_DEF);
+                    break;
+                }
+            }
+            return List.copyOf(list);
+        }
+        return organs;
+    }
+
+    /** Returns every possible organ for this species (including female Cod Tarako) for Cook Book & asset checks. */
+    public List<OrganDef> allOrganDefs() {
+        if (this == COD) {
+            List<OrganDef> list = new java.util.ArrayList<>(organs);
+            list.add(COD_TARAKO_DEF);
+            return List.copyOf(list);
+        }
+        return organs;
+    }
+
     public List<FinDef> fins() {
         return fins;
     }
 
     public int fullOrganMask() {
         return (1 << organs.size()) - 1;
+    }
+
+    public static int fullCodEyeMask() {
+        return (1 << COD_EYES.size()) - 1;
     }
 
     public int fullFinMask() {
@@ -250,6 +313,12 @@ public enum FishSpecies {
 
     /** Exact top height (in scene pixels above board top) of each 3D Findrek model stage, so guides and knife never clip! */
     public float surfaceHeight(PrepStage stage) {
+        if (stage == PrepStage.SPLIT_HEAD) {
+            return 6.45F;
+        }
+        if (stage == PrepStage.SCOOP_EYES) {
+            return 1.72F;
+        }
         return switch (this) {
             case COD -> 1.82F;
             case SALMON -> 1.58F;
@@ -266,6 +335,12 @@ public enum FishSpecies {
 
     /** Diegesis 3D model resource location (auto-loaded from models/diegesis/) for the given cutting stage. */
     public ResourceLocation stageModel(PrepStage stage) {
+        if (stage == PrepStage.SPLIT_HEAD) {
+            return SakanaDelight.id("diegesis/cod_head_whole");
+        }
+        if (stage == PrepStage.SCOOP_EYES) {
+            return SakanaDelight.id("diegesis/cod_head_split");
+        }
         String suffix = switch (stage) {
             case LIVE, OPEN_BELLY -> "whole";
             case EXTRACT_ORGANS -> "open";
@@ -313,6 +388,14 @@ public enum FishSpecies {
             }
         }
         return Optional.empty();
+    }
+
+    public static boolean isCodHead(ItemStack stack) {
+        return !stack.isEmpty() && ModItems.COD_HEAD != null && stack.is(ModItems.COD_HEAD);
+    }
+
+    public static boolean isBoardInput(ItemStack stack) {
+        return fromInput(stack).isPresent() || isCodHead(stack);
     }
 
     public static boolean isBucket(ItemStack stack) {

@@ -28,17 +28,26 @@ public final class ModItems {
     public static Item ARA_DASHI_POT;
     public static Item TESSA_PLATTER_BLOCK;
     public static Item IKURA_DON_DAI;
+    public static Item TARA_NABE_POT;
 
     // Traditional Japanese Knives
     public static Item DEBA_KNIFE;
     public static Item YANAGIBA_KNIFE;
 
-    // Cod Major Organs (5)
+    // Cod Major Organs (8 total across Male Shirako / Female Tarako)
     public static Item COD_LIVER;
     public static Item COD_SHIRAKO;
+    public static Item COD_TARAKO;
     public static Item COD_HEART;
     public static Item COD_STOMACH;
+    public static Item COD_INTESTINES;
     public static Item COD_SWIM_BLADDER;
+    public static Item COD_GALL_BLADDER;
+
+    // Cod Head Processing Parts (non-placeable)
+    public static Item CUT_COD_HEAD;
+    public static Item GRILLED_CUT_COD_HEAD;
+    public static Item COD_EYE;
 
     // Salmon Major Organs (5)
     public static Item SALMON_ROE;
@@ -66,13 +75,16 @@ public final class ModItems {
     // Intermediates
     public static Item RAW_FISH_HEART_SKEWER;
 
-    // Authentic Japanese Dishes (20)
+    // Authentic Japanese Dishes (23 + 5 Placeable Feast Blocks)
     public static Item TARA_KIMO_PONZU;
     public static Item SHIRAKO_PONZU;
     public static Item GRILLED_SHIRAKO;
     public static Item SAKANA_HATSU_KUSHI;
     public static Item CHANJA;
     public static Item UKIBUKURO_NIMONO;
+    public static Item COD_FISH_HEAD_STICK;
+    public static Item FISH_EYE_SOUP;
+    public static Item TARA_NABE;
     public static Item IKURA_DON;
     public static Item MEFUN;
     public static Item SAKE_KIMO_SHIGURENI;
@@ -92,18 +104,19 @@ public final class ModItems {
     }
 
     public static void register() {
-        // Block items
+        // Block items (Fish Skeletons are non-placeable LoreItems for now!)
         FISH_CUTTING_BOARD = register("fish_cutting_board", new BlockItem(ModBlocks.FISH_CUTTING_BOARD, new Item.Properties()));
-        COD_HEAD = register("cod_head", new FishHeadBlockItem(ModBlocks.COD_HEAD, new Item.Properties(), "tooltip.sakana_delight.fish_head"));
+        COD_HEAD = register("cod_head", new FishHeadBlockItem(ModBlocks.COD_HEAD, new Item.Properties(), "tooltip.sakana_delight.cod_head"));
         SALMON_HEAD = register("salmon_head", new FishHeadBlockItem(ModBlocks.SALMON_HEAD, new Item.Properties(), "tooltip.sakana_delight.fish_head"));
         PUFFERFISH_HEAD = register("pufferfish_head", new FishHeadBlockItem(ModBlocks.PUFFERFISH_HEAD, new Item.Properties(), "tooltip.sakana_delight.fish_head"));
-        COD_SKELETON = register("cod_skeleton", new FishHeadBlockItem(ModBlocks.COD_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
-        SALMON_SKELETON = register("salmon_skeleton", new FishHeadBlockItem(ModBlocks.SALMON_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
-        PUFFERFISH_SKELETON = register("pufferfish_skeleton", new FishHeadBlockItem(ModBlocks.PUFFERFISH_SKELETON, new Item.Properties(), "tooltip.sakana_delight.fish_skeleton"));
+        COD_SKELETON = register("cod_skeleton", new LoreItem(new Item.Properties(), "tooltip.sakana_delight.fish_skeleton", false));
+        SALMON_SKELETON = register("salmon_skeleton", new LoreItem(new Item.Properties(), "tooltip.sakana_delight.fish_skeleton", false));
+        PUFFERFISH_SKELETON = register("pufferfish_skeleton", new LoreItem(new Item.Properties(), "tooltip.sakana_delight.fish_skeleton", false));
         ARA_JIRU_POT = register("ara_jiru_pot", new FishHeadBlockItem(ModBlocks.ARA_JIRU_POT, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_pot"));
         ARA_DASHI_POT = register("ara_dashi_pot", new FishHeadBlockItem(ModBlocks.ARA_DASHI_POT, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_pot"));
         TESSA_PLATTER_BLOCK = register("tessa_platter_block", new FishHeadBlockItem(ModBlocks.TESSA_PLATTER_BLOCK, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_plate"));
         IKURA_DON_DAI = register("ikura_don_dai", new FishHeadBlockItem(ModBlocks.IKURA_DON_DAI, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_tub"));
+        TARA_NABE_POT = register("tara_nabe_pot", new FishHeadBlockItem(ModBlocks.TARA_NABE_POT, new Item.Properties().stacksTo(1), "tooltip.sakana_delight.feast_tara_nabe"));
 
         // Japanese knives
         DEBA_KNIFE = register("deba_knife", new JapaneseKnifeItem(
@@ -117,8 +130,12 @@ public final class ModItems {
                 false, true, "tooltip.sakana_delight.yanagiba_knife"
         ));
 
-        // Raw edible properties for organs (safe raw fish organs vs toxic fugu organs)
+        // Raw edible properties for organs (safe raw fish organs vs bitter bile vs toxic fugu organs)
         FoodProperties rawOrgan = new FoodProperties.Builder().nutrition(1).saturationMod(0.2F).fast().build();
+        FoodProperties bitterBile = new FoodProperties.Builder().nutrition(1).saturationMod(0.1F)
+                .effect(new MobEffectInstance(MobEffects.CONFUSION, 180, 0), 1.0F)
+                .effect(new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.75F)
+                .alwaysEat().build();
         FoodProperties toxicOrgan = new FoodProperties.Builder().nutrition(1).saturationMod(0.1F)
                 .effect(new MobEffectInstance(MobEffects.POISON, 600, 2), 1.0F)
                 .effect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1.0F)
@@ -129,12 +146,20 @@ public final class ModItems {
                 .effect(new MobEffectInstance(MobEffects.CONFUSION, 140, 0), 0.85F)
                 .build();
 
-        // Cod organs
+        // Cod organs (Male gets Shirako; Female gets Tarako; Gall Bladder must be right-clicked carefully!)
         COD_LIVER = register("cod_liver", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.tara_kimo_ponzu", false));
         COD_SHIRAKO = register("cod_shirako", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.shirako_ponzu", false));
+        COD_TARAKO = register("cod_tarako", new LoreItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).fast().build()), "dish.sakana_delight.hint.cod_tarako", false));
         COD_HEART = register("cod_heart", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.sakana_hatsu_kushi", false));
         COD_STOMACH = register("cod_stomach", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.chanja", false));
+        COD_INTESTINES = register("cod_intestines", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.cod_intestines", false));
         COD_SWIM_BLADDER = register("cod_swim_bladder", new LoreItem(new Item.Properties().food(rawOrgan), "dish.sakana_delight.hint.ukibukuro_nimono", false));
+        COD_GALL_BLADDER = register("cod_gall_bladder", new LoreItem(new Item.Properties().food(bitterBile), "dish.sakana_delight.hint.cod_gall_bladder", true));
+
+        // Cod Head Split Parts (non-placeable items)
+        CUT_COD_HEAD = register("cut_cod_head", new LoreItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.25F).build()), "tooltip.sakana_delight.cut_cod_head", false));
+        GRILLED_CUT_COD_HEAD = register("grilled_cut_cod_head", snackDish(6, 0.75F, "tooltip.sakana_delight.grilled_cut_cod_head", null));
+        COD_EYE = register("cod_eye", new LoreItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationMod(0.3F).fast().build()), "dish.sakana_delight.hint.fish_eye_soup", false));
 
         // Salmon organs
         SALMON_ROE = register("salmon_roe", new LoreItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).fast().build()), "dish.sakana_delight.hint.ikura_don", false));
@@ -178,6 +203,27 @@ public final class ModItems {
                 new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0)));
         UKIBUKURO_NIMONO = register("ukibukuro_nimono", bowlDish(7, 0.8F, 2400, "tooltip.sakana_delight.ukibukuro_nimono",
                 new MobEffectInstance(MobEffects.REGENERATION, 200, 0)));
+
+        // New Cod Update Dishes!
+        COD_FISH_HEAD_STICK = register("cod_fish_head_stick", new JapaneseDishItem(
+                new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationMod(0.9F)
+                        .effect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 0), 1.0F)
+                        .effect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0), 1.0F).build()),
+                Items.STICK, false, 2400, "tooltip.sakana_delight.cod_fish_head_stick"
+        ));
+        FISH_EYE_SOUP = register("fish_eye_soup", bowlDish(10, 0.9F, 4800, "tooltip.sakana_delight.fish_eye_soup",
+                new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0)));
+        TARA_NABE = register("tara_nabe", new JapaneseDishItem(
+                new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL)
+                        .food(new FoodProperties.Builder().nutrition(14).saturationMod(1.1F).alwaysEat()
+                                .effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 7200, 0), 1.0F)
+                                .effect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 0), 1.0F)
+                                .effect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 4800, 0), 1.0F)
+                                .effect(new MobEffectInstance(MobEffects.ABSORPTION, 4800, 1), 1.0F)
+                                .effect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0), 1.0F).build()),
+                Items.BOWL, false, 9600, 9600, "tooltip.sakana_delight.tara_nabe"
+        ));
+
         IKURA_DON = register("ikura_don", bowlDish(11, 0.9F, 4800, "tooltip.sakana_delight.ikura_don", null));
         MEFUN = register("mefun", bowlDish(8, 0.8F, 2400, "tooltip.sakana_delight.mefun",
                 new MobEffectInstance(MobEffects.WATER_BREATHING, 1200, 0)));

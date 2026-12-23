@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.4,
+  "ingredient": {
+    "item": "sakana_delight:cut_cod_head"
+  },
+  "result": "sakana_delight:grilled_cut_cod_head"
+}

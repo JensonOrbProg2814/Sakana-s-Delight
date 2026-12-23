@@ -1,0 +1,138 @@
+{
+  "textures": {
+    "0": "sakana_delight:block/organ_cod_eye",
+    "particle": "sakana_delight:block/organ_cod_eye",
+    "pupil": "sakana_delight:block/organ_cod_eye_pupil"
+  },
+  "elements": [
+    {
+      "from": [
+        6.6,
+        0.0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        1.25,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            7.38,
+            9.4,
+            8.63
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.6,
+            7.38,
+            9.4,
+            8.63
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            7.38,
+            9.4,
+            8.63
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            7.38,
+            9.4,
+            8.63
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#0"
+        }
+      },
+      "name": "eye_sclera"
+    },
+    {
+      "name": "eye_cornea",
+      "from": [
+        6.9,
+        1.25,
+        6.9
+      ],
+      "to": [
+        9.1,
+        1.65,
+        9.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#pupil"
+        },
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            11,
+            7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

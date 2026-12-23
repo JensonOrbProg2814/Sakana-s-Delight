@@ -5,8 +5,10 @@ import com.sakanadelight.block.FishCuttingBoardBlock;
 import com.sakanadelight.block.FishHeadBlock;
 import com.sakanadelight.block.FishSkeletonBlock;
 import com.sakanadelight.block.JapaneseFeastBlock;
+import com.sakanadelight.block.PyramidStackBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.material.MapColor;
 public final class ModBlocks {
     public static Block FISH_CUTTING_BOARD;
     public static Block COD_HEAD;
+    public static Block COD_PILE;
     public static Block SALMON_HEAD;
     public static Block PUFFERFISH_HEAD;
     public static Block COD_SKELETON;
@@ -26,6 +29,7 @@ public final class ModBlocks {
     public static Block ARA_DASHI_POT;
     public static Block TESSA_PLATTER_BLOCK;
     public static Block IKURA_DON_DAI;
+    public static Block TARA_NABE_POT;
 
     private ModBlocks() {
     }
@@ -39,13 +43,24 @@ public final class ModBlocks {
                         .noOcclusion()
         ));
 
-        COD_HEAD = register("cod_head", new FishHeadBlock(
+        COD_HEAD = register("cod_head", new PyramidStackBlock(
                 BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
                         .strength(0.4F)
                         .sound(SoundType.SLIME_BLOCK)
                         .noOcclusion(),
-                false
+                PyramidStackBlock.Mode.COD_HEAD,
+                () -> ModItems.COD_HEAD
+        ));
+
+        COD_PILE = register("cod_pile", new PyramidStackBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                        .strength(0.35F)
+                        .sound(SoundType.SLIME_BLOCK)
+                        .noOcclusion(),
+                PyramidStackBlock.Mode.RAW_COD,
+                () -> Items.COD
         ));
 
         SALMON_HEAD = register("salmon_head", new FishHeadBlock(
@@ -143,6 +158,20 @@ public final class ModBlocks {
                 Block.box(2.0, 0.0, 2.0, 14.0, 6.2, 14.0),
                 4800,
                 false
+        ));
+
+        TARA_NABE_POT = register("tara_nabe_pot", new JapaneseFeastBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_BROWN)
+                        .strength(0.6F)
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                () -> ModItems.TARA_NABE,
+                Block.box(1.5, 0.0, 1.5, 14.5, 8.2, 14.5),
+                Block.box(1.5, 0.0, 1.5, 14.5, 6.8, 14.5),
+                9600,
+                9600,
+                true
         ));
     }
 

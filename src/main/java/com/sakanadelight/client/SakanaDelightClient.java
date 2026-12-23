@@ -20,6 +20,7 @@ public final class SakanaDelightClient implements ClientModInitializer {
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.FISH_CUTTING_BOARD, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_HEAD, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_PILE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALMON_HEAD, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PUFFERFISH_HEAD, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_SKELETON, RenderType.cutout());
@@ -29,12 +30,17 @@ public final class SakanaDelightClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ARA_DASHI_POT, RenderType.translucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TESSA_PLATTER_BLOCK, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.IKURA_DON_DAI, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TARA_NABE_POT, RenderType.cutout());
 
         // Clear Manaita tooltips: Raw fish are already slain (ready to gut), Fish Buckets are live (Ikejime -> Haste II!)
         ItemTooltipCallback.EVENT.register((stack, flag, lines) -> {
             if (FishKillHelper.isSupportedRawFish(stack)) {
                 lines.add(Component.translatable("tooltip.sakana_delight.fish_slain")
                         .withStyle(ChatFormatting.GOLD));
+                if (stack.is(net.minecraft.world.item.Items.COD)) {
+                    lines.add(Component.translatable("tooltip.sakana_delight.cod_pyramid")
+                            .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+                }
             } else if (FishSpecies.isBucket(stack)) {
                 lines.add(Component.translatable("tooltip.sakana_delight.fish_bucket")
                         .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));

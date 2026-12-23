@@ -24,6 +24,7 @@ public final class FishBoardStation {
     public static final String KEY_FINS_MASK = "fins_mask";
     public static final String KEY_SCALE_PROGRESS = "scale_progress";
     public static final String KEY_TAINTED = "tainted";
+    public static final String KEY_FEMALE = "female";
     public static final String KEY_LIVE_START_TICK = "live_start_tick";
     public static final String KEY_LIVE_DODGE = "live_dodge";
 
@@ -40,6 +41,8 @@ public final class FishBoardStation {
     public static final String ACTION_TRIM_FIN = "trim_fin";
     public static final String ACTION_FILLET = "fillet";
     public static final String ACTION_SEPARATE_HEAD = "separate_head";
+    public static final String ACTION_SPLIT_HEAD = "split_head";
+    public static final String ACTION_SCOOP_EYE = "scoop_eye";
 
     // Action & effect payload keys
     public static final String PAYLOAD_FROM = "from";
@@ -67,11 +70,14 @@ public final class FishBoardStation {
     public static final ResourceLocation EFFECT_BELLY_OPENED = SakanaDelight.id("fish_belly_opened");
     public static final ResourceLocation EFFECT_ORGAN_EXTRACTED = SakanaDelight.id("fish_organ_extracted");
     public static final ResourceLocation EFFECT_TOXIN_RUPTURE = SakanaDelight.id("fish_toxin_rupture");
+    public static final ResourceLocation EFFECT_BILE_RUPTURE = SakanaDelight.id("fish_bile_rupture");
     public static final ResourceLocation EFFECT_SCALES_SCRAPED = SakanaDelight.id("fish_scales_scraped");
     public static final ResourceLocation EFFECT_FIN_TRIMMED = SakanaDelight.id("fish_fin_trimmed");
     public static final ResourceLocation EFFECT_FLIPPED = SakanaDelight.id("fish_flipped");
     public static final ResourceLocation EFFECT_FILLETED = SakanaDelight.id("fish_filleted");
     public static final ResourceLocation EFFECT_HEAD_SEPARATED = SakanaDelight.id("fish_head_separated");
+    public static final ResourceLocation EFFECT_HEAD_SPLIT = SakanaDelight.id("cod_head_split");
+    public static final ResourceLocation EFFECT_EYE_SCOOPED = SakanaDelight.id("cod_eye_scooped");
     public static final ResourceLocation EFFECT_WRONG = SakanaDelight.id("fish_wrong");
     public static final ResourceLocation EFFECT_REFUSED = SakanaDelight.id("fish_refused");
 
