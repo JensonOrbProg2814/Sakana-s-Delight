@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "sakana_delight:salmon_gills"
+  },
+  "result": "sakana_delight:sake_era_karaage"
+}

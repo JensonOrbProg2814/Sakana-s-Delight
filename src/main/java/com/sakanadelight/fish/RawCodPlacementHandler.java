@@ -3,12 +3,16 @@ package com.sakanadelight.fish;
 import com.sakanadelight.block.JapaneseFeastBlock;
 import com.sakanadelight.block.PyramidStackBlock;
 import com.sakanadelight.registry.ModBlocks;
+import com.sakanadelight.registry.ModItems;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -41,29 +45,36 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
- * Allows placing vanilla Raw Cod ({@link Items#COD}) directly into the world as a full-size 3D Cod block
- * that stacks into a 4-3-2-1 fishmonger pyramid when right-clicked with additional Raw Cod.
- * Carefully yields to interactive blocks (Hinoki Manaita, Cooking Pots, Skillets, chests, tables, etc.).
+ * Allows placing vanilla Raw Cod ({@link Items#COD}) and Raw Salmon ({@link Items#SALMON}) directly into the world
+ * as full-size 1:1 head-matched 3D fish blocks that stack into 4-3-2-1 pyramids when right-clicked with more fish.
+ * Also supports extracting Gelatinous Salmon Spinal Cord directly by right-clicking while holding Salmon Bones
+ * in one hand and a Glass Bottle in the other!
  */
 public final class RawCodPlacementHandler {
     private RawCodPlacementHandler() {
     }
 
     public static void register() {
+        // 1. Place Raw Cod or Raw Salmon as full-size 4-3-2-1 pyramid pile blocks
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             if (player.isSpectator()) {
                 return InteractionResult.PASS;
             }
             ItemStack held = player.getItemInHand(hand);
-            if (!held.is(Items.COD)) {
+            Block pileBlock;
+            if (held.is(Items.COD)) {
+                pileBlock = ModBlocks.COD_PILE;
+            } else if (held.is(Items.SALMON)) {
+                pileBlock = ModBlocks.SALMON_PILE;
+            } else {
                 return InteractionResult.PASS;
             }
 
             BlockPos hitPos = hitResult.getBlockPos();
             BlockState clicked = world.getBlockState(hitPos);
 
-            // Let PyramidStackBlock.use() handle stacking onto an existing Raw Cod pyramid!
-            if (clicked.is(ModBlocks.COD_PILE)) {
+            // Let PyramidStackBlock.use() handle stacking onto an existing matching fish pyramid!
+            if (clicked.is(pileBlock)) {
                 return InteractionResult.PASS;
             }
 
@@ -83,7 +94,7 @@ public final class RawCodPlacementHandler {
 
             FluidState fluid = world.getFluidState(placePos);
             Direction facing = player.getDirection().getOpposite();
-            BlockState placed = ModBlocks.COD_PILE.defaultBlockState()
+            BlockState placed = pileBlock.defaultBlockState()
                     .setValue(PyramidStackBlock.FACING, facing)
                     .setValue(PyramidStackBlock.WATERLOGGED, fluid.getType() == Fluids.WATER)
                     .setValue(PyramidStackBlock.COUNT, 1);
@@ -100,6 +111,34 @@ public final class RawCodPlacementHandler {
                 world.playSound(null, placePos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.75F, 0.95F);
             }
             return InteractionResult.sidedSuccess(world.isClientSide());
+        });
+
+        // 2. Quick hand-extraction: Right-clicking with a Glass Bottle + Salmon Bones in main/offhand extracts Salmon Spinal Cord!
+        UseItemCallback.EVENT.register((player, world, hand) -> {
+            if (player.isSpectator()) {
+                return InteractionResultHolder.pass(player.getItemInHand(hand));
+            }
+            InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+            ItemStack main = player.getItemInHand(hand);
+            ItemStack other = player.getItemInHand(otherHand);
+            boolean bottleInHand = main.is(Items.GLASS_BOTTLE) && other.is(ModItems.SALMON_BONES);
+            boolean bonesInHand = main.is(ModItems.SALMON_BONES) && other.is(Items.GLASS_BOTTLE);
+            if (!bottleInHand && !bonesInHand) {
+                return InteractionResultHolder.pass(main);
+            }
+            if (!world.isClientSide()) {
+                if (!player.getAbilities().instabuild) {
+                    main.shrink(1);
+                    other.shrink(1);
+                }
+                ItemStack cord = new ItemStack(ModItems.SALMON_SPINAL_CORD);
+                if (!player.getInventory().add(cord)) {
+                    player.drop(cord, false);
+                }
+                world.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.85F, 1.25F);
+                world.playSound(null, player.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 0.55F, 1.15F);
+            }
+            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), world.isClientSide());
         });
     }
 

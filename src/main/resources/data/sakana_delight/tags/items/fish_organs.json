@@ -16,6 +16,14 @@
     "sakana_delight:fugu_fin",
     "sakana_delight:cod_tarako",
     "sakana_delight:cod_intestines",
-    "sakana_delight:cod_gall_bladder"
+    "sakana_delight:cod_gall_bladder",
+    "sakana_delight:salmon_milt",
+    "sakana_delight:salmon_intestines",
+    "sakana_delight:salmon_pyloric_caeca",
+    "sakana_delight:salmon_swim_bladder",
+    "sakana_delight:salmon_gall_bladder",
+    "sakana_delight:salmon_spleen",
+    "sakana_delight:salmon_ultimobranchial_gland",
+    "sakana_delight:salmon_head_kidney"
   ]
 }

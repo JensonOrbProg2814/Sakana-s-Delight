@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "sakana_delight:salmon_nasal_cartilage"
+    }
+  ],
+  "result": [
+    {
+      "item": "sakana_delight:thin_salmon_cartilage"
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knives"
+  }
+}

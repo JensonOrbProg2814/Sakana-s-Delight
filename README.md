@@ -11,14 +11,16 @@ A **Minecraft 1.20.1 Fabric** culinary mod inspired by **Farmer's Delight**, **H
   - Right-clicking any Cod, Salmon, or Pufferfish in the world with either an **empty Bucket** or a **Water Bucket** reliably scoops it into a fish bucket.
 - **Tight Ventral Belly Pocket & 3D Blocky Organs (+ Crisp 2D Inventory Icons)**:
   - Slice open a tight ventral incision along the lower belly (leaving the upper 60% dorsal torso solid) to reveal cramped 3D organs inside the belly pocket (while keeping crisp 2D sprites in inventory slots):
-    - **Cod (50/50 Male & Female)**: **Male Cod** yields **Cod Milt (Shirako)** while **Female Cod** yields **Cod Roe (Tarako)**, alongside **Cod Heart**, **Cod Liver**, **Cod Swim Bladder**, **Cod Stomach**, **Cod Intestines**, and the delicate **Cod Gall Bladder** (must be **Right-Clicked carefully** — popping it splashes bitter bile and damages the cutter!).
-    - **Salmon**: Roe (Sujiko), Kidney (Mefun), Liver, Heart, Stomach & Intestines
-    - **Pufferfish**: Toxic Poison Sac & Toxic Liver (Right-Click carefully to avoid rupturing tetrodotoxin!), Fugu Shirako, Fugu Fin (Hire)
-- **Cod Head Splitting & Manual Cod Eye Scooping (*Kabuto-wari* & *Medama-tori*)**:
-  - Place a **Cod Head** onto the Hinoki Manaita, slice cleanly down its midline to split it into **two halves** (turning it into non-placeable **Cut Cod Heads**), then **manually Left-Click each Cod Eye** with your knife to scoop out **Cod Eyes**!
-  - Grill **Cut Cod Heads** on a **Skillet / Pan** (or campfire/smoker/furnace) and craft with a Stick for **Cod Fish Head Stick**, or simmer **Cod Eye + Onion + Kelp** in a Cooking Pot for **Fish Eye Soup** (Night Vision!).
-- **4-3-2-1 Full-Size Pyramid Stacking**:
-  - Right-click placed **Cod Heads** (with more Cod Heads) or placed **Raw Cod** (right-click the ground with Raw Cod, then stack with more Raw Cod) to stack them at **100% original size** into a **4 → 3 → 2 → 1** fishmonger pyramid (up to 10 per block)!
+    - **Cod (50/50 Male & Female)**: **Male Cod** yields **Cod Milt (Shirako)** while **Female Cod** yields **Cod Roe (Tarako)**, alongside **Cod Heart** (grill on a pan + Stick for **Cod Hearts on a Stick**!), **Cod Liver**, **Cod Swim Bladder**, **Cod Stomach**, **Cod Intestines** (makes **Changja**!), and the delicate **Cod Gall Bladder** (must be **Right-Clicked carefully** — popping it splashes bitter bile & hurts the cutter; edible with bad effects!).
+    - **Salmon (50/50 Male & Female — 12 Anatomical Organs)**: **Male Salmon** yields **Salmon Milt** (*Sake Shirako Ponzu*) while **Female Salmon** yields **Salmon Roe** (*Ikura-don*), alongside **Salmon Heart** (grill + Stick for **Salmon Heart on a Stick**), **Salmon Liver**, **Salmon Kidney** (*Mefun*), **Salmon Stomach**, **Salmon Intestines** (*Sake Motsu-yaki*), **Pyloric Caeca** (*Yumonsui Shio-ni*), **Salmon Swim Bladder** (*Sake Ukibukuro Suimono*), delicate **Salmon Gall Bladder** & **Salmon Spleen** (must be **Right-Clicked carefully** — rupturing either harms & afflicts the cutter!), plus salvageable **Ultimobranchial Gland** and **Head Kidney**.
+    - **Pufferfish**: Toxic Poison Sac & Toxic Liver (Right-Click carefully to avoid rupturing tetrodotoxin!), Fugu Shirako, Fugu Fin (Hire).
+- **Cod & Salmon Head Splitting, Glass-Bottle Harvests, *Hizu-Namasu* Aging, & Spinal Cord Extraction**:
+  - **Cod Head**: Place on the Hinoki Manaita, split down the midline into two non-placeable **Cut Cod Heads** (grill on a pan + Stick → **Cod Fish Head Stick**), and manually scoop **Cod Eyes** (*Fish Eye Soup*).
+  - **Salmon Head**: Place on the Manaita, split into two non-placeable **Cut Salmon Heads** (*Sake Kabuto-ni*), and manually harvest **Salmon Eyes** (*Sake Medama-ni*), **Salmon Gills** (*Sake Era Karaage*), tiny **Salmon Brain** (must use a **Glass Bottle**!), and **Nasal Cartilage (*Hizu*)**.
+  - **Nasal Cartilage → *Hizu-Namasu***: Place **Salmon Nasal Cartilage** on the Manaita (or FD Cutting Board) to slice it **Paper-Thin**, bottle it in a **Glass Bottle**, and let it **cure naturally over time** (live progress bar & countdown tooltip) into **Hizu-Namasu**!
+  - **Salmon Bones + Glass Bottle**: Extract the **Gelatinous Salmon Spinal Cord** (on the Manaita, crafting grid, or dual-hand right-click) and eat it directly from the bottle!
+- **4-3-2-1 Full-Size 1:1 Head-Matched Pyramid Stacking**:
+  - Right-click placed **Cod Heads**, **Salmon Heads**, **Raw Cod**, or **Raw Salmon** to stack them at **exact 1:1 full size** (never shrunk — Raw Cod & Raw Salmon heads match placed Fish Heads 1:1!) into a **4 → 3 → 2 → 1** fishmonger pyramid (up to 10 per block)!
   - Whole Fish Skeletons (`cod_skeleton`, `salmon_skeleton`, `pufferfish_skeleton`) are kept non-placeable for now and simmer directly into **Ara-jiru**, **Ara-dashi**, and Farmer's Delight **Fish Stew**.
 - **Authentic Two-Sided Japanese Butchery & Manual Fin Trimming**:
   - **Empty Belly Kept Visible**: Immediately after removing the organs, the hollow empty belly stays visibly open throughout both sides of descaling.
@@ -34,8 +36,8 @@ A **Minecraft 1.20.1 Fabric** culinary mod inspired by **Farmer's Delight**, **H
     - **Ikura-Don-dai Cedar Tub** (`ikura_don_dai`) — brass-hooped cedar *hangiri* tub heaped with glistening ruby salmon roe over steamed rice & nori
 - **Interactive Floating Cook Book & Visible Knife**:
   - Floating recipe book on the left side of the Manaita with Fish Butchery, Organ/Sashimi & Feasts, and Heads/Bones/Pots & Knives tabs, plus an always-visible knife poised over the cutting board.
-- **28 Unique Japanese Dishes & Feast Blocks + Traditional Knives**:
-  - Craft **Deba** and **Yanagiba** knives, 23 individual dishes from every organ/head/eye/bone/scale, plus the 5 placeable table-feast blocks.
+- **39 Unique Japanese Dishes, Bottled Delicacies & Feast Blocks + Traditional Knives**:
+  - Craft **Deba** and **Yanagiba** knives, 34 individual dishes & delicacies from every organ/head/eye/gill/cartilage/spinal cord/bone/scale, plus the 5 placeable table-feast blocks.
 - **Dedicated Creative Mode Tab**: All items and feast blocks related to Sakana Delight grouped cleanly in the **Sakana Delight** tab.
 
 ## Requirements (Minecraft 1.20.1 Fabric)

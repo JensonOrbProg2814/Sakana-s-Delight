@@ -19,6 +19,7 @@ public final class ModBlocks {
     public static Block COD_HEAD;
     public static Block COD_PILE;
     public static Block SALMON_HEAD;
+    public static Block SALMON_PILE;
     public static Block PUFFERFISH_HEAD;
     public static Block COD_SKELETON;
     public static Block SALMON_SKELETON;
@@ -63,13 +64,24 @@ public final class ModBlocks {
                 () -> Items.COD
         ));
 
-        SALMON_HEAD = register("salmon_head", new FishHeadBlock(
+        SALMON_HEAD = register("salmon_head", new PyramidStackBlock(
                 BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_RED)
                         .strength(0.4F)
                         .sound(SoundType.SLIME_BLOCK)
                         .noOcclusion(),
-                false
+                PyramidStackBlock.Mode.SALMON_HEAD,
+                () -> ModItems.SALMON_HEAD
+        ));
+
+        SALMON_PILE = register("salmon_pile", new PyramidStackBlock(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_RED)
+                        .strength(0.35F)
+                        .sound(SoundType.SLIME_BLOCK)
+                        .noOcclusion(),
+                PyramidStackBlock.Mode.RAW_SALMON,
+                () -> Items.SALMON
         ));
 
         PUFFERFISH_HEAD = register("pufferfish_head", new FishHeadBlock(

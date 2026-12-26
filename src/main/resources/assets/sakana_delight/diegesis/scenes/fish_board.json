@@ -114,6 +114,41 @@
       "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
     },
     {
+      "id": "organ_7",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
+      "id": "organ_8",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
+      "id": "organ_9",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
+      "id": "organ_10",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
+      "id": "organ_11",
+      "pos": [8.0, 2.02, 8.0],
+      "takes_items": true,
+      "hidden": true,
+      "collider": {"from": [-1.25, 0.0, -1.25], "to": [1.25, 1.85, 1.25]}
+    },
+    {
       "id": "fin_dorsal",
       "pos": [8.0, 2.02, 8.0],
       "takes_items": true,

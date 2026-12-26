@@ -27,10 +27,14 @@ public enum PrepStage {
     FILLET_S2_LOWER("fillet_s2_lower"),
     /** Exposed finless skeleton with head attached: cleave collar or right-click to keep whole skeleton. */
     SEPARATE_HEAD("separate_head"),
-    /** Whole Cod Head placed on Manaita: slice down the midline to split it in half (no longer placeable). */
+    /** Whole Cod or Salmon Head placed on Manaita: slice down the midline to split it in half. */
     SPLIT_HEAD("split_head"),
-    /** Halved Cod Head resting cut-side-down: Left-Click both Cod Eyes with knife to scoop them out. */
-    SCOOP_EYES("scoop_eyes");
+    /** Halved Cod or Salmon Head: harvest eyes (and gills, bottled brain & nasal cartilage on Salmon). */
+    SCOOP_EYES("scoop_eyes"),
+    /** Salmon Nasal Cartilage (Hizu): slice paper-thin with 3 crisp knife strokes. */
+    SLICE_CARTILAGE("slice_cartilage"),
+    /** Salmon Bones on Manaita: click with a Glass Bottle to extract the gelatinous spinal cord. */
+    EXTRACT_SPINAL_CORD("extract_spinal_cord");
 
     private final String id;
 
@@ -63,6 +67,10 @@ public enum PrepStage {
 
     public boolean isHeadPrep() {
         return this == SPLIT_HEAD || this == SCOOP_EYES;
+    }
+
+    public boolean isSpecialPrep() {
+        return isHeadPrep() || this == SLICE_CARTILAGE || this == EXTRACT_SPINAL_CORD;
     }
 
     public static PrepStage byId(String id) {

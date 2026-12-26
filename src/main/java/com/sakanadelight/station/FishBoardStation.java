@@ -29,6 +29,7 @@ public final class FishBoardStation {
     public static final String KEY_LIVE_DODGE = "live_dodge";
 
     public static final int SCALE_PASSES_PER_SIDE = 2;
+    public static final int CARTILAGE_SLICES_REQUIRED = 3;
 
     // Client -> Server custom actions
     public static final String ACTION_PLACE = "place";
@@ -43,6 +44,8 @@ public final class FishBoardStation {
     public static final String ACTION_SEPARATE_HEAD = "separate_head";
     public static final String ACTION_SPLIT_HEAD = "split_head";
     public static final String ACTION_SCOOP_EYE = "scoop_eye";
+    public static final String ACTION_SLICE_CARTILAGE = "slice_cartilage";
+    public static final String ACTION_EXTRACT_SPINAL_CORD = "extract_spinal_cord";
 
     // Action & effect payload keys
     public static final String PAYLOAD_FROM = "from";
@@ -71,6 +74,7 @@ public final class FishBoardStation {
     public static final ResourceLocation EFFECT_ORGAN_EXTRACTED = SakanaDelight.id("fish_organ_extracted");
     public static final ResourceLocation EFFECT_TOXIN_RUPTURE = SakanaDelight.id("fish_toxin_rupture");
     public static final ResourceLocation EFFECT_BILE_RUPTURE = SakanaDelight.id("fish_bile_rupture");
+    public static final ResourceLocation EFFECT_SPLEEN_RUPTURE = SakanaDelight.id("fish_spleen_rupture");
     public static final ResourceLocation EFFECT_SCALES_SCRAPED = SakanaDelight.id("fish_scales_scraped");
     public static final ResourceLocation EFFECT_FIN_TRIMMED = SakanaDelight.id("fish_fin_trimmed");
     public static final ResourceLocation EFFECT_FLIPPED = SakanaDelight.id("fish_flipped");
@@ -78,6 +82,8 @@ public final class FishBoardStation {
     public static final ResourceLocation EFFECT_HEAD_SEPARATED = SakanaDelight.id("fish_head_separated");
     public static final ResourceLocation EFFECT_HEAD_SPLIT = SakanaDelight.id("cod_head_split");
     public static final ResourceLocation EFFECT_EYE_SCOOPED = SakanaDelight.id("cod_eye_scooped");
+    public static final ResourceLocation EFFECT_CARTILAGE_SLICED = SakanaDelight.id("salmon_cartilage_sliced");
+    public static final ResourceLocation EFFECT_SPINAL_CORD_EXTRACTED = SakanaDelight.id("salmon_spinal_cord_extracted");
     public static final ResourceLocation EFFECT_WRONG = SakanaDelight.id("fish_wrong");
     public static final ResourceLocation EFFECT_REFUSED = SakanaDelight.id("fish_refused");
 

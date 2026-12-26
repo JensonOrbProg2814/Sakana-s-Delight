@@ -179,6 +179,85 @@ public final class FishCookBook implements BookSource {
                 TAB_PREP,
                 null
         ));
+        // Salmon Head Splitting -> Cut Salmon Head (x2), Salmon Eye (x2), Gills, Brain (Bottle), Nasal Cartilage!
+        List<Ingredient> salmonHeadInputs = List.of(Ingredient.of(ModItems.SALMON_HEAD), knifeIng);
+        List<Ingredient> salmonHeadBottleInputs = List.of(Ingredient.of(ModItems.SALMON_HEAD), knifeIng, Ingredient.of(Items.GLASS_BOTTLE));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_head/cut_salmon_head"),
+                new ItemStack(ModItems.CUT_SALMON_HEAD, 2),
+                salmonHeadInputs,
+                List.of(new ItemStack(ModItems.SALMON_EYE, 2), new ItemStack(ModItems.SALMON_GILLS), boardIcon),
+                Component.translatable("sakana_delight.book.note.split_head_salmon"),
+                TAB_PREP,
+                null
+        ));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_head/salmon_eye"),
+                new ItemStack(ModItems.SALMON_EYE, 2),
+                salmonHeadInputs,
+                List.of(new ItemStack(ModItems.CUT_SALMON_HEAD, 2), boardIcon),
+                Component.translatable("sakana_delight.book.note.scoop_eyes_salmon"),
+                TAB_PREP,
+                null
+        ));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_head/salmon_gills"),
+                new ItemStack(ModItems.SALMON_GILLS),
+                salmonHeadInputs,
+                List.of(boardIcon),
+                Component.translatable("sakana_delight.book.note.scoop_eyes_salmon"),
+                TAB_PREP,
+                null
+        ));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_head/salmon_brain_bottle"),
+                new ItemStack(ModItems.SALMON_BRAIN_BOTTLE),
+                salmonHeadBottleInputs,
+                List.of(boardIcon),
+                Component.translatable("sakana_delight.book.note.scoop_brain_bottle"),
+                TAB_PREP,
+                null
+        ));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_head/salmon_nasal_cartilage"),
+                new ItemStack(ModItems.SALMON_NASAL_CARTILAGE),
+                salmonHeadInputs,
+                List.of(boardIcon),
+                Component.translatable("sakana_delight.book.note.scoop_eyes_salmon"),
+                TAB_PREP,
+                null
+        ));
+
+        // Salmon Nasal Cartilage -> Paper-Thin Slices on Manaita -> Bottled -> Ages into Hizu-Namasu!
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_cartilage/thin_salmon_cartilage"),
+                new ItemStack(ModItems.THIN_SALMON_CARTILAGE),
+                List.of(Ingredient.of(ModItems.SALMON_NASAL_CARTILAGE), knifeIng),
+                List.of(boardIcon),
+                Component.translatable("sakana_delight.book.note.slice_cartilage"),
+                TAB_PREP,
+                null
+        ));
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_cartilage/hizu_namasu"),
+                new ItemStack(ModItems.HIZU_NAMASU),
+                List.of(Ingredient.of(ModItems.BOTTLED_SALMON_CARTILAGE)),
+                List.of(new ItemStack(Items.CLOCK)),
+                Component.translatable("sakana_delight.book.note.age_hizu_namasu"),
+                TAB_ORGANS,
+                null
+        ));
+
+        // Salmon Bones + Glass Bottle -> Gelatinous Spinal Cord!
+        pages.add(new BookPage(
+                SakanaDelight.id("prep/salmon_bones/salmon_spinal_cord"),
+                new ItemStack(ModItems.SALMON_SPINAL_CORD),
+                List.of(Ingredient.of(ModItems.SALMON_BONES), Ingredient.of(Items.GLASS_BOTTLE)),
+                List.of(boardIcon),
+                Component.translatable("sakana_delight.book.note.extract_spinal_cord"),
+                TAB_PREP,
+                null
+        ));
     }
 
     private void addYieldPage(
@@ -210,7 +289,14 @@ public final class FishCookBook implements BookSource {
                 ModItems.KABUTOYAKI,
                 ModItems.GRILLED_CUT_COD_HEAD,
                 ModItems.COD_FISH_HEAD_STICK,
+                ModItems.GRILLED_COD_HEART,
+                ModItems.COD_HEARTS_ON_A_STICK,
+                ModItems.GRILLED_SALMON_HEART,
+                ModItems.SALMON_HEART_ON_A_STICK,
                 ModItems.FISH_EYE_SOUP,
+                ModItems.SAKE_KABUTO_NI,
+                ModItems.SAKE_MEDAMA_NI,
+                ModItems.SAKE_ERA_KARAAGE,
                 ModItems.TARA_NABE_POT,
                 ModItems.ARA_JIRU,
                 ModItems.ARA_DASHI,
@@ -316,15 +402,27 @@ public final class FishCookBook implements BookSource {
         if (player == null) {
             return;
         }
-        if (page.key() instanceof ResourceLocation rl && rl.getPath().startsWith("prep/cod_head/")) {
-            int slot = findItemSlot(player.getInventory(), ModItems.COD_HEAD);
-            if (slot >= 0) {
-                CompoundTag payload = new CompoundTag();
-                payload.putInt(FishBoardStation.PAYLOAD_FROM, slot);
-                payload.putBoolean(FishBoardStation.PAYLOAD_BY_USE, false);
-                view.sendAction(FishBoardStation.ACTION_PLACE, payload);
+        if (page.key() instanceof ResourceLocation rl) {
+            Item directInput = null;
+            if (rl.getPath().startsWith("prep/cod_head/")) {
+                directInput = ModItems.COD_HEAD;
+            } else if (rl.getPath().startsWith("prep/salmon_head/")) {
+                directInput = ModItems.SALMON_HEAD;
+            } else if (rl.getPath().equals("prep/salmon_cartilage/thin_salmon_cartilage")) {
+                directInput = ModItems.SALMON_NASAL_CARTILAGE;
+            } else if (rl.getPath().startsWith("prep/salmon_bones/")) {
+                directInput = ModItems.SALMON_BONES;
             }
-            return;
+            if (directInput != null) {
+                int slot = findItemSlot(player.getInventory(), directInput);
+                if (slot >= 0) {
+                    CompoundTag payload = new CompoundTag();
+                    payload.putInt(FishBoardStation.PAYLOAD_FROM, slot);
+                    payload.putBoolean(FishBoardStation.PAYLOAD_BY_USE, false);
+                    view.sendAction(FishBoardStation.ACTION_PLACE, payload);
+                }
+                return;
+            }
         }
         FishSpecies species = prepPageSpecies.get(page.key());
         if (species == null) {
@@ -363,20 +461,34 @@ public final class FishCookBook implements BookSource {
     @Override
     public Object current(StationView view) {
         PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
-        if (stage.isHeadPrep()) {
-            return SakanaDelight.id("prep/cod_head/cut_cod_head");
-        }
         Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
+        if (stage.isHeadPrep()) {
+            return sp.orElse(FishSpecies.COD) == FishSpecies.SALMON
+                    ? SakanaDelight.id("prep/salmon_head/cut_salmon_head")
+                    : SakanaDelight.id("prep/cod_head/cut_cod_head");
+        }
+        if (stage == PrepStage.SLICE_CARTILAGE) {
+            return SakanaDelight.id("prep/salmon_cartilage/thin_salmon_cartilage");
+        }
+        if (stage == PrepStage.EXTRACT_SPINAL_CORD) {
+            return SakanaDelight.id("prep/salmon_bones/salmon_spinal_cord");
+        }
         return sp.map(s -> SakanaDelight.id("prep/" + s.id())).orElse(null);
     }
 
     @Override
     public List<ItemStack> inStation(StationView view) {
         PrepStage stage = PrepStage.byId(view.state().data().getString(FishBoardStation.KEY_STAGE));
-        if (stage.isHeadPrep()) {
-            return List.of(new ItemStack(ModItems.COD_HEAD));
-        }
         Optional<FishSpecies> sp = FishSpecies.byId(view.state().data().getString(FishBoardStation.KEY_SPECIES));
+        if (stage.isHeadPrep()) {
+            return List.of(new ItemStack(sp.orElse(FishSpecies.COD) == FishSpecies.SALMON ? ModItems.SALMON_HEAD : ModItems.COD_HEAD));
+        }
+        if (stage == PrepStage.SLICE_CARTILAGE) {
+            return List.of(new ItemStack(ModItems.SALMON_NASAL_CARTILAGE));
+        }
+        if (stage == PrepStage.EXTRACT_SPINAL_CORD) {
+            return List.of(new ItemStack(ModItems.SALMON_BONES));
+        }
         return sp.map(s -> List.of(new ItemStack(s.rawItem()))).orElse(List.of());
     }
 }

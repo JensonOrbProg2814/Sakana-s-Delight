@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "sakana_delight:block/salmon_head"
+    "count=1,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_1"
     },
-    "facing=east": {
-      "model": "sakana_delight:block/salmon_head",
+    "count=2,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_2"
+    },
+    "count=3,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_3"
+    },
+    "count=4,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_4"
+    },
+    "count=5,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_5"
+    },
+    "count=6,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_6"
+    },
+    "count=7,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_7"
+    },
+    "count=8,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_8"
+    },
+    "count=9,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_9"
+    },
+    "count=10,facing=north": {
+      "model": "sakana_delight:block/salmon_head_pyramid_10"
+    },
+    "count=1,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_1",
       "y": 90
     },
-    "facing=south": {
-      "model": "sakana_delight:block/salmon_head",
+    "count=2,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_2",
+      "y": 90
+    },
+    "count=3,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_3",
+      "y": 90
+    },
+    "count=4,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_4",
+      "y": 90
+    },
+    "count=5,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_5",
+      "y": 90
+    },
+    "count=6,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_6",
+      "y": 90
+    },
+    "count=7,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_7",
+      "y": 90
+    },
+    "count=8,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_8",
+      "y": 90
+    },
+    "count=9,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_9",
+      "y": 90
+    },
+    "count=10,facing=east": {
+      "model": "sakana_delight:block/salmon_head_pyramid_10",
+      "y": 90
+    },
+    "count=1,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_1",
       "y": 180
     },
-    "facing=west": {
-      "model": "sakana_delight:block/salmon_head",
+    "count=2,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_2",
+      "y": 180
+    },
+    "count=3,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_3",
+      "y": 180
+    },
+    "count=4,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_4",
+      "y": 180
+    },
+    "count=5,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_5",
+      "y": 180
+    },
+    "count=6,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_6",
+      "y": 180
+    },
+    "count=7,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_7",
+      "y": 180
+    },
+    "count=8,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_8",
+      "y": 180
+    },
+    "count=9,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_9",
+      "y": 180
+    },
+    "count=10,facing=south": {
+      "model": "sakana_delight:block/salmon_head_pyramid_10",
+      "y": 180
+    },
+    "count=1,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_1",
+      "y": 270
+    },
+    "count=2,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_2",
+      "y": 270
+    },
+    "count=3,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_3",
+      "y": 270
+    },
+    "count=4,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_4",
+      "y": 270
+    },
+    "count=5,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_5",
+      "y": 270
+    },
+    "count=6,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_6",
+      "y": 270
+    },
+    "count=7,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_7",
+      "y": 270
+    },
+    "count=8,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_8",
+      "y": 270
+    },
+    "count=9,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_9",
+      "y": 270
+    },
+    "count=10,facing=west": {
+      "model": "sakana_delight:block/salmon_head_pyramid_10",
       "y": 270
     }
   }

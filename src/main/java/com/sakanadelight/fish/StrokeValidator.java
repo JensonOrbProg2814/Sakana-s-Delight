@@ -62,8 +62,10 @@ public final class StrokeValidator {
             case FILLET_S1_LOWER, FILLET_S2_LOWER -> new float[] {1.0F, 0.0F};
             // Collar chop: straight across the neck from dorsal (+Z) toward ventral (-Z)
             case SEPARATE_HEAD -> new float[] {0.0F, -1.0F};
-            // Cod Head midline split: straight lengthwise from snout (+X) toward collar (-X)
+            // Cod/Salmon Head midline split: straight lengthwise from snout (+X) toward collar (-X)
             case SPLIT_HEAD -> new float[] {-1.0F, 0.0F};
+            // Paper-thin Hizu nasal cartilage slicing: crisp downward cuts across the cartilage (+Z -> -Z)
+            case SLICE_CARTILAGE -> new float[] {0.0F, -1.0F};
             default -> new float[] {0.0F, 0.0F};
         };
     }
@@ -90,6 +92,7 @@ public final class StrokeValidator {
                 yield new float[] {collarX, 2.8F, collarX, -2.8F};
             }
             case SPLIT_HEAD -> new float[] {4.0F, 0.0F, -4.0F, 0.0F};
+            case SLICE_CARTILAGE -> new float[] {0.0F, 2.6F, 0.0F, -2.6F};
             default -> new float[] {0.0F, 0.0F, 0.0F, 0.0F};
         };
     }

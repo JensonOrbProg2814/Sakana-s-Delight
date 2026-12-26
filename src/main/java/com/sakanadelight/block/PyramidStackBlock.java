@@ -46,7 +46,9 @@ public class PyramidStackBlock extends Block implements SimpleWaterloggedBlock {
 
     public enum Mode {
         COD_HEAD,
-        RAW_COD
+        RAW_COD,
+        SALMON_HEAD,
+        RAW_SALMON
     }
 
     private final Mode mode;
@@ -139,18 +141,20 @@ public class PyramidStackBlock extends Block implements SimpleWaterloggedBlock {
         int count = state.getValue(COUNT);
         int[] layers = pyramidLayerCounts(count);
 
-        if (mode == Mode.COD_HEAD) {
-            // Full-size Cod Head: torso width 3.2px (3.8px pitch), height 6.4px, length 8.32px (4.0..12.32)
-            double layerH = 6.4;
+        if (mode == Mode.COD_HEAD || mode == Mode.SALMON_HEAD) {
+            boolean salmon = mode == Mode.SALMON_HEAD;
+            double layerH = salmon ? 7.25 : 6.4;
+            double pitch = salmon ? 4.6 : 3.8;
+            double headW = salmon ? 4.4 : 3.4;
             VoxelShape shape = Shapes.empty();
             for (int lvl = 0; lvl < 4; lvl++) {
                 int n = layers[lvl];
                 if (n <= 0) {
                     continue;
                 }
-                double halfW = ((n - 1) * 3.8 + 3.4) * 0.5;
-                double minAcross = Math.max(0.4, 8.0 - halfW);
-                double maxAcross = Math.min(15.6, 8.0 + halfW);
+                double halfW = ((n - 1) * pitch + headW) * 0.5;
+                double minAcross = Math.max(0.0, 8.0 - halfW);
+                double maxAcross = Math.min(16.0, 8.0 + halfW);
                 double y0 = lvl * layerH;
                 double y1 = y0 + layerH;
                 if (clampCollision && y0 >= 24.0) {
@@ -164,19 +168,21 @@ public class PyramidStackBlock extends Block implements SimpleWaterloggedBlock {
                         : Block.box(minAcross, y0, 3.8, maxAcross, y1, 12.4);
                 shape = Shapes.or(shape, box);
             }
-            return shape.isEmpty() ? Block.box(4.5, 0.0, 3.8, 11.5, 6.4, 12.4) : shape;
+            return shape.isEmpty() ? Block.box(4.5, 0.0, 3.8, 11.5, layerH, 12.4) : shape;
         }
 
-        // RAW_COD: full-size head-matched Cod lying on its side (length 24.0px = 1.5 blocks, body width 6.4px,
-        // pitch 6.6px along Z, thickness 3.2px matching Cod Head's exact 3.2x6.4 cross-section!)
-        double layerH = 3.2;
+        // RAW_COD (3.2px thick, 6.4px wide) and RAW_SALMON (4.35px thick, 7.25px wide) — exact 1:1 head-matched scale!
+        boolean salmon = mode == Mode.RAW_SALMON;
+        double layerH = salmon ? 4.35 : 3.2;
+        double pitch = salmon ? 7.4 : 6.6;
+        double bodyW = salmon ? 7.25 : 6.4;
         VoxelShape shape = Shapes.empty();
         for (int lvl = 0; lvl < 4; lvl++) {
             int n = layers[lvl];
             if (n <= 0) {
                 continue;
             }
-            double halfW = ((n - 1) * 6.6 + 6.4) * 0.5;
+            double halfW = ((n - 1) * pitch + bodyW) * 0.5;
             double minAcross = Math.max(0.0, 8.0 - halfW);
             double maxAcross = Math.min(16.0, 8.0 + halfW);
             double y0 = lvl * layerH;
@@ -186,7 +192,7 @@ public class PyramidStackBlock extends Block implements SimpleWaterloggedBlock {
                     : Block.box(0.0, y0, minAcross, 16.0, y1, maxAcross);
             shape = Shapes.or(shape, box);
         }
-        return shape.isEmpty() ? Block.box(0.0, 0.0, 4.8, 16.0, 3.2, 11.2) : shape;
+        return shape.isEmpty() ? Block.box(0.0, 0.0, 4.4, 16.0, layerH, 11.6) : shape;
     }
 
     @Override

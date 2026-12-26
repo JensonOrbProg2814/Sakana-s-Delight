@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.3,
+  "ingredients": [
+    {
+      "item": "sakana_delight:salmon_milt"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "sakana_delight:sake_shirako_ponzu"
+  },
+  "container": {
+    "item": "minecraft:bowl"
+  }
+}

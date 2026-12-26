@@ -71,10 +71,11 @@ public final class ModCreativeTab {
                             out.accept(ModItems.SALMON_SCALES);
                             out.accept(ModItems.FUGU_SKIN);
 
-                            // Cod Head Cut Parts & Cod Organs
+                            // Cod Head Cut Parts, Grilled Heart & Cod Organs
                             out.accept(ModItems.CUT_COD_HEAD);
                             out.accept(ModItems.GRILLED_CUT_COD_HEAD);
                             out.accept(ModItems.COD_EYE);
+                            out.accept(ModItems.GRILLED_COD_HEART);
                             out.accept(ModItems.COD_LIVER);
                             out.accept(ModItems.COD_SHIRAKO);
                             out.accept(ModItems.COD_TARAKO);
@@ -84,12 +85,29 @@ public final class ModCreativeTab {
                             out.accept(ModItems.COD_SWIM_BLADDER);
                             out.accept(ModItems.COD_GALL_BLADDER);
 
-                            // Salmon Organs (5)
+                            // Salmon Head Parts, Cartilage, Spinal Cord & Salmon Organs
+                            out.accept(ModItems.CUT_SALMON_HEAD);
+                            out.accept(ModItems.SALMON_EYE);
+                            out.accept(ModItems.SALMON_GILLS);
+                            out.accept(ModItems.SALMON_BRAIN_BOTTLE);
+                            out.accept(ModItems.SALMON_NASAL_CARTILAGE);
+                            out.accept(ModItems.THIN_SALMON_CARTILAGE);
+                            out.accept(ModItems.BOTTLED_SALMON_CARTILAGE);
+                            out.accept(ModItems.SALMON_SPINAL_CORD);
+                            out.accept(ModItems.GRILLED_SALMON_HEART);
                             out.accept(ModItems.SALMON_ROE);
+                            out.accept(ModItems.SALMON_MILT);
                             out.accept(ModItems.SALMON_KIDNEY);
                             out.accept(ModItems.SALMON_LIVER);
                             out.accept(ModItems.SALMON_HEART);
                             out.accept(ModItems.SALMON_STOMACH);
+                            out.accept(ModItems.SALMON_INTESTINES);
+                            out.accept(ModItems.SALMON_PYLORIC_CAECA);
+                            out.accept(ModItems.SALMON_SWIM_BLADDER);
+                            out.accept(ModItems.SALMON_GALL_BLADDER);
+                            out.accept(ModItems.SALMON_SPLEEN);
+                            out.accept(ModItems.SALMON_ULTIMOBRANCHIAL_GLAND);
+                            out.accept(ModItems.SALMON_HEAD_KIDNEY);
 
                             // Pufferfish / Fugu Organs (4)
                             out.accept(ModItems.FUGU_POISON_SAC);
@@ -108,6 +126,7 @@ public final class ModCreativeTab {
                             out.accept(ModItems.RAW_FISH_HEART_SKEWER);
                             out.accept(ModItems.TARA_NABE);
                             out.accept(ModItems.COD_FISH_HEAD_STICK);
+                            out.accept(ModItems.COD_HEARTS_ON_A_STICK);
                             out.accept(ModItems.FISH_EYE_SOUP);
                             out.accept(ModItems.TARA_KIMO_PONZU);
                             out.accept(ModItems.SHIRAKO_PONZU);
@@ -119,6 +138,15 @@ public final class ModCreativeTab {
                             out.accept(ModItems.MEFUN);
                             out.accept(ModItems.SAKE_KIMO_SHIGURENI);
                             out.accept(ModItems.SAKE_MOTSU_NIKOMI);
+                            out.accept(ModItems.SAKE_SHIRAKO_PONZU);
+                            out.accept(ModItems.SAKE_MOTSU_YAKI);
+                            out.accept(ModItems.SALMON_HEART_ON_A_STICK);
+                            out.accept(ModItems.YUMONSUI_SHIO_NI);
+                            out.accept(ModItems.SAKE_UKIBUKURO_SUIMONO);
+                            out.accept(ModItems.SAKE_KABUTO_NI);
+                            out.accept(ModItems.SAKE_MEDAMA_NI);
+                            out.accept(ModItems.SAKE_ERA_KARAAGE);
+                            out.accept(ModItems.HIZU_NAMASU);
                             out.accept(ModItems.TESSA_PLATTER);
                             out.accept(ModItems.FUGU_KAWA_PONZU);
                             out.accept(ModItems.YAKI_SHIRAKO);

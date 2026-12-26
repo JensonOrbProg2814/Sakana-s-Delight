@@ -9,6 +9,7 @@ import com.sakanadelight.fish.FishKillHelper;
 import com.sakanadelight.fish.FishSpecies;
 import com.sakanadelight.fish.PrepStage;
 import com.sakanadelight.fish.StrokeValidator;
+import com.sakanadelight.item.AgingBottleItem;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +39,8 @@ class SakanaDelightTest {
         assertEquals(PrepStage.DESCALE_SIDE_1, PrepStage.byId("descale"));
         assertEquals(PrepStage.FILLET_S1_UPPER, PrepStage.byId("fillet_dorsal"));
         assertEquals(PrepStage.FILLET_S1_LOWER, PrepStage.byId("fillet_ventral"));
+        assertEquals(PrepStage.SLICE_CARTILAGE, PrepStage.byId("slice_cartilage"));
+        assertEquals(PrepStage.EXTRACT_SPINAL_CORD, PrepStage.byId("extract_spinal_cord"));
         assertEquals(PrepStage.EMPTY, PrepStage.byId(""));
         assertEquals(PrepStage.EMPTY, PrepStage.byId(null));
         assertEquals(PrepStage.EMPTY, PrepStage.byId("unknown_stage"));
@@ -78,15 +81,18 @@ class SakanaDelightTest {
         float[] s2Up = StrokeValidator.guideSegment(PrepStage.FILLET_S2_UPPER, FishSpecies.COD);
         assertTrue(s1Up[1] > 0.0F && s2Up[1] < 0.0F, "Side 2 upper guide should flip to -Z dorsal side");
 
-        // 5. Collar separation: across the neck (+Z -> -Z)
+        // 5. Collar separation & cartilage slicing: vertical across Z
         float[] collar = StrokeValidator.requiredDirection(PrepStage.SEPARATE_HEAD);
         assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(2.1F, 2.5F, 2.1F, -2.5F, collar[0], collar[1]));
         assertEquals(StrokeValidator.Result.WRONG_DIRECTION, StrokeValidator.validate(-3.0F, 0.0F, 3.0F, 0.0F, collar[0], collar[1]));
+
+        float[] cart = StrokeValidator.requiredDirection(PrepStage.SLICE_CARTILAGE);
+        assertEquals(StrokeValidator.Result.VALID, StrokeValidator.validate(0.0F, 2.5F, 0.0F, -2.5F, cart[0], cart[1]));
     }
 
     @Test
-    void fishSpeciesAnatomyFinsAndOrganMasks() {
-        // Cod has 7 organs: Heart, Liver, Gall Bladder (BILE), Shirako/Tarako (50/50 sex), Swim Bladder, Stomach, Intestines
+    void fishSpeciesAnatomyFinsSexesAndOrganMasks() {
+        // Cod: 7 organs with 50/50 Shirako (male) vs Tarako (female) + delicate Gall Bladder
         assertEquals(7, FishSpecies.COD.organs().size());
         assertEquals(0b1111111, FishSpecies.COD.fullOrganMask());
         assertEquals(2, FishSpecies.COD.fins().size());
@@ -98,15 +104,40 @@ class SakanaDelightTest {
         assertTrue(FishSpecies.COD.organsFor(true).stream().noneMatch(o -> "cod_shirako".equals(o.id())));
         assertTrue(FishSpecies.COD.organsFor(true).stream().anyMatch(o -> "cod_intestines".equals(o.id())));
         assertTrue(FishSpecies.COD.organsFor(true).stream().anyMatch(o -> "cod_gall_bladder".equals(o.id()) && o.isBile() && o.toxic()));
-        assertEquals(2, FishSpecies.COD_EYES.size());
-        assertEquals(0b11, FishSpecies.fullCodEyeMask());
+        assertEquals(2, FishSpecies.COD.headParts().size());
+        assertEquals(0b11, FishSpecies.COD.fullHeadPartsMask());
 
-        assertEquals(5, FishSpecies.SALMON.organs().size());
-        assertEquals(0b11111, FishSpecies.SALMON.fullOrganMask());
+        // Salmon: 12 organs with 50/50 Salmon Milt (male) vs Salmon Roe (female),
+        // delicate Gall Bladder (BILE) + Spleen (SPLEEN), Pyloric Caeca, Swim Bladder,
+        // Intestines, Ultimobranchial Gland, and Head Kidney!
+        assertEquals(12, FishSpecies.SALMON.organs().size());
+        assertEquals(0b111111111111, FishSpecies.SALMON.fullOrganMask());
         assertEquals(2, FishSpecies.SALMON.fins().size());
         assertEquals(0b11, FishSpecies.SALMON.fullFinMask());
-        assertTrue(FishSpecies.SALMON.organs().stream().noneMatch(FishSpecies.OrganDef::toxic));
+        assertEquals(1L, FishSpecies.SALMON.organs().stream().filter(FishSpecies.OrganDef::isBile).count());
+        assertEquals(1L, FishSpecies.SALMON.organs().stream().filter(FishSpecies.OrganDef::isSpleen).count());
+        assertEquals(2L, FishSpecies.SALMON.organs().stream().filter(FishSpecies.OrganDef::toxic).count());
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_milt".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().noneMatch(o -> "salmon_roe".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(true).stream().anyMatch(o -> "salmon_roe".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(true).stream().noneMatch(o -> "salmon_milt".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_pyloric_caeca".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_swim_bladder".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_intestines".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_ultimobranchial_gland".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.organsFor(false).stream().anyMatch(o -> "salmon_head_kidney".equals(o.id())));
 
+        // Salmon Head split yields 5 parts: 2 Eyes, Gills, Brain (REQUIRES GLASS BOTTLE!), and Nasal Cartilage!
+        assertEquals(5, FishSpecies.SALMON.headParts().size());
+        assertEquals(0b11111, FishSpecies.SALMON.fullHeadPartsMask());
+        assertEquals(1L, FishSpecies.SALMON.headParts().stream().filter(FishSpecies.OrganDef::requiresBottle).count());
+        assertTrue(FishSpecies.SALMON.headParts().stream().anyMatch(o -> "salmon_brain".equals(o.id()) && o.requiresBottle()));
+        assertTrue(FishSpecies.SALMON.headParts().stream().anyMatch(o -> "salmon_gills".equals(o.id())));
+        assertTrue(FishSpecies.SALMON.headParts().stream().anyMatch(o -> "salmon_nasal_cartilage".equals(o.id())));
+        assertEquals(1, FishSpecies.SALMON_SPINAL_CORD_PARTS.size());
+        assertTrue(FishSpecies.SALMON_SPINAL_CORD_PARTS.get(0).requiresBottle());
+
+        // Pufferfish
         assertEquals(4, FishSpecies.PUFFERFISH.organs().size());
         assertEquals(0b1111, FishSpecies.PUFFERFISH.fullOrganMask());
         assertEquals(2, FishSpecies.PUFFERFISH.fins().size());
@@ -134,6 +165,17 @@ class SakanaDelightTest {
     }
 
     @Test
+    void agingBottleProgressTicksCleanly() {
+        ItemStack stack = new ItemStack(Items.GLASS_BOTTLE);
+        assertEquals(0, AgingBottleItem.getAgeTicks(stack));
+        assertEquals(0.0F, AgingBottleItem.progress(stack, AgingBottleItem.DEFAULT_CURE_TICKS), 0.001F);
+        AgingBottleItem.setAgeTicks(stack, AgingBottleItem.DEFAULT_CURE_TICKS / 2);
+        assertEquals(0.5F, AgingBottleItem.progress(stack, AgingBottleItem.DEFAULT_CURE_TICKS), 0.001F);
+        AgingBottleItem.setAgeTicks(stack, AgingBottleItem.DEFAULT_CURE_TICKS);
+        assertEquals(1.0F, AgingBottleItem.progress(stack, AgingBottleItem.DEFAULT_CURE_TICKS), 0.001F);
+    }
+
+    @Test
     void swordKillMarkingAndWeaponDetection() {
         ItemStack cod = new ItemStack(Items.COD);
         assertFalse(FishKillHelper.isSlain(cod));
@@ -158,7 +200,7 @@ class SakanaDelightTest {
             SceneDefinition scene = parsed.result().get();
             assertTrue(scene.idleVisible(), "Manaita scene should be idle_visible");
             assertTrue(scene.nodes().stream().anyMatch(n -> "work_zone".equals(n.id())), "Missing work_zone node");
-            for (int i = 0; i < 7; i++) {
+            for (int i = 0; i < 12; i++) {
                 String nid = "organ_" + i;
                 assertTrue(scene.nodes().stream().anyMatch(n -> nid.equals(n.id())), "Missing " + nid + " node");
             }
@@ -173,9 +215,15 @@ class SakanaDelightTest {
     @Test
     void all3dFindrekFishHeadFinOrganPyramidAndFeastModelsExistAndParse() throws Exception {
         for (FishSpecies species : FishSpecies.values()) {
-            // Every stage 3D model (including flipped Side 2 descaling, filleting, and Cod Head split stages!)
+            // Every stage 3D model
             for (PrepStage stage : PrepStage.values()) {
-                if (stage == PrepStage.EMPTY || (stage.isHeadPrep() && species != FishSpecies.COD)) {
+                if (stage == PrepStage.EMPTY) {
+                    continue;
+                }
+                if (stage.isHeadPrep() && species == FishSpecies.PUFFERFISH) {
+                    continue;
+                }
+                if ((stage == PrepStage.SLICE_CARTILAGE || stage == PrepStage.EXTRACT_SPINAL_CORD) && species != FishSpecies.SALMON) {
                     continue;
                 }
                 assertModelValid("assets/" + species.stageModel(stage).getNamespace()
@@ -196,39 +244,63 @@ class SakanaDelightTest {
             // Exact Findrek 3D Fish Head & Whole Skeleton block models
             assertModelValid("assets/sakana_delight/models/block/" + species.id() + "_head.json");
             assertModelValid("assets/sakana_delight/models/block/" + species.id() + "_skeleton.json");
-            // Every 3D blocky organ Diegesis model + crisp 2D sprite inventory item model (including Female Cod Tarako!)
+            // Every 3D blocky organ Diegesis model + crisp 2D sprite inventory item model!
             for (FishSpecies.OrganDef organ : species.allOrganDefs()) {
                 assertModelValid("assets/" + organ.modelId().getNamespace()
                         + "/models/" + organ.modelId().getPath() + ".json");
-                try (InputStream in = getClass().getClassLoader()
-                        .getResourceAsStream("assets/sakana_delight/models/item/" + organ.id() + ".json")) {
-                    assertNotNull(in, "Missing 2D item model for organ " + organ.id());
-                    JsonElement el = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-                    assertEquals("minecraft:item/generated",
-                            el.getAsJsonObject().get("parent").getAsString(),
-                            "Organ inventory icon must use 2D generated sprite to prevent slot overflow");
-                }
+                assert2dGeneratedItemModel(organ.id());
             }
         }
 
-        // Cod Eye 3D Diegesis model + 2D item model + Cod Head splitting models
-        assertModelValid("assets/sakana_delight/models/diegesis/organ_cod_eye.json");
-        assertModelValid("assets/sakana_delight/models/diegesis/cod_head_whole.json");
-        assertModelValid("assets/sakana_delight/models/diegesis/cod_head_split.json");
+        // Cod & Salmon Head split parts + Cartilage + Spinal Cord 3D Diegesis models
+        for (String m : new String[] {
+                "organ_cod_eye", "cod_head_whole", "cod_head_split",
+                "organ_salmon_eye", "organ_salmon_gills", "organ_salmon_brain", "organ_salmon_nasal_cartilage",
+                "organ_salmon_spinal_cord",
+                "salmon_head_whole", "salmon_head_split", "salmon_cartilage_whole", "salmon_bones_cord"
+        }) {
+            assertModelValid("assets/sakana_delight/models/diegesis/" + m + ".json");
+        }
 
-        // Full-size 4-3-2-1 Pyramid models for Cod Head (1..10) & Raw Cod (1..10)
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("assets/sakana_delight/blockstates/cod_head.json"));
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("assets/sakana_delight/blockstates/cod_pile.json"));
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/loot_tables/blocks/cod_pile.json"));
+        // Crisp 2D item models for all new Cod Polish & Salmon Update items
+        for (String itemId : new String[] {
+                "grilled_cod_heart", "cod_hearts_on_a_stick",
+                "cut_salmon_head", "salmon_eye", "salmon_gills", "salmon_brain_bottle",
+                "salmon_nasal_cartilage", "thin_salmon_cartilage", "bottled_salmon_cartilage",
+                "salmon_spinal_cord", "grilled_salmon_heart",
+                "sake_shirako_ponzu", "sake_motsu_yaki", "salmon_heart_on_a_stick",
+                "yumonsui_shio_ni", "sake_ukibukuro_suimono", "sake_kabuto_ni",
+                "sake_medama_ni", "sake_era_karaage", "hizu_namasu"
+        }) {
+            assert2dGeneratedItemModel(itemId);
+        }
+
+        // Full-size 1:1 head-matched 4-3-2-1 Pyramid models for Cod & Salmon Heads and Raw Cod & Salmon (1..10)
+        for (String b : new String[] {"cod_head", "cod_pile", "salmon_head", "salmon_pile"}) {
+            assertNotNull(getClass().getClassLoader().getResourceAsStream("assets/sakana_delight/blockstates/" + b + ".json"));
+            assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/loot_tables/blocks/" + b + ".json"));
+        }
         for (int c = 1; c <= 10; c++) {
             assertModelValid("assets/sakana_delight/models/block/cod_head_pyramid_" + c + ".json");
             assertModelValid("assets/sakana_delight/models/block/cod_pile_" + c + ".json");
+            assertModelValid("assets/sakana_delight/models/block/salmon_head_pyramid_" + c + ".json");
+            assertModelValid("assets/sakana_delight/models/block/salmon_pile_" + c + ".json");
         }
 
-        // New Cod Update recipes (Skillet campfire_cooking, Cod Fish Head Stick, Fish Eye Soup, 9-item Tara Nabe Pot!)
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/grilled_cut_cod_head_campfire.json"));
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/cod_fish_head_stick.json"));
-        assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/cooking/fish_eye_soup.json"));
+        // Cod & Salmon Update recipes
+        for (String r : new String[] {
+                "grilled_cut_cod_head_campfire.json", "cod_fish_head_stick.json",
+                "grilled_cod_heart_campfire.json", "cod_hearts_on_a_stick.json",
+                "grilled_salmon_heart_campfire.json", "salmon_heart_on_a_stick.json",
+                "sake_era_karaage_campfire.json", "bottled_salmon_cartilage.json", "salmon_spinal_cord.json",
+                "cutting/thin_salmon_cartilage.json",
+                "cooking/fish_eye_soup.json", "cooking/sake_shirako_ponzu.json", "cooking/sake_motsu_yaki.json",
+                "cooking/yumonsui_shio_ni.json", "cooking/sake_ukibukuro_suimono.json",
+                "cooking/sake_kabuto_ni.json", "cooking/sake_medama_ni.json"
+        }) {
+            assertNotNull(getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/" + r),
+                    "Missing recipe: " + r);
+        }
         try (InputStream in = getClass().getClassLoader().getResourceAsStream("data/sakana_delight/recipes/tara_nabe_pot.json")) {
             assertNotNull(in, "Missing tara_nabe_pot.json recipe");
             JsonElement el = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
@@ -264,6 +336,17 @@ class SakanaDelightTest {
             assertTrue(com.sakanadelight.fish.LiveFishMotion.isHeadHit(species, p1.headX(), p1.headZ(), 1.35F, 0));
             // Striking far away from the current head position misses
             assertFalse(com.sakanadelight.fish.LiveFishMotion.isHeadHit(species, p1.headX() + 5.0F, p1.headZ() - 5.0F, 1.35F, 0));
+        }
+    }
+
+    private void assert2dGeneratedItemModel(String itemId) throws Exception {
+        try (InputStream in = getClass().getClassLoader()
+                .getResourceAsStream("assets/sakana_delight/models/item/" + itemId + ".json")) {
+            assertNotNull(in, "Missing 2D item model for " + itemId);
+            JsonElement el = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            assertEquals("minecraft:item/generated",
+                    el.getAsJsonObject().get("parent").getAsString(),
+                    "Item icon must use 2D generated sprite: " + itemId);
         }
     }
 

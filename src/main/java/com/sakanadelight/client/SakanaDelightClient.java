@@ -22,6 +22,7 @@ public final class SakanaDelightClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_HEAD, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_PILE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALMON_HEAD, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALMON_PILE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PUFFERFISH_HEAD, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.COD_SKELETON, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SALMON_SKELETON, RenderType.cutout());
@@ -39,6 +40,9 @@ public final class SakanaDelightClient implements ClientModInitializer {
                         .withStyle(ChatFormatting.GOLD));
                 if (stack.is(net.minecraft.world.item.Items.COD)) {
                     lines.add(Component.translatable("tooltip.sakana_delight.cod_pyramid")
+                            .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+                } else if (stack.is(net.minecraft.world.item.Items.SALMON)) {
+                    lines.add(Component.translatable("tooltip.sakana_delight.salmon_pyramid")
                             .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
                 }
             } else if (FishSpecies.isBucket(stack)) {

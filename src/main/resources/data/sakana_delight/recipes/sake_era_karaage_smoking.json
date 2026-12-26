@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "sakana_delight:salmon_gills"
+  },
+  "result": "sakana_delight:sake_era_karaage"
+}
